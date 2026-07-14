@@ -1,0 +1,32 @@
+{
+  "figure": "fig1_r2s_audit_schematic",
+  "layout": "two-tier temporal and state-contract audit schematic without subpanel labels",
+  "temporal_interface": [
+    "pre-anchor history",
+    "recommendation anchor t",
+    "search onset within horizon",
+    "downstream query surface"
+  ],
+  "state_contract": {
+    "official_state_bridge": "row-time prior labels",
+    "strict_observable_state": "labels resolved by anchor t",
+    "shared_endpoint": "onset prediction"
+  },
+  "source_localization_controls": [
+    "propensity",
+    "timing/state",
+    "label/content",
+    "semantic/query"
+  ],
+  "attribution_rule": "context credit only after controls",
+  "paper_readout": [
+    "the upper path encodes temporal order rather than feed-content causality",
+    "official and strict state contracts feed the same onset endpoint",
+    "source localization precedes downstream context attribution"
+  ],
+  "source_documents": [
+    "AUDIT_PAPER_SPEC.json",
+    "WRITING_NAMING_GUIDE.md",
+    "FIGURE_TABLE_SPEC.md"
+  ]
+}

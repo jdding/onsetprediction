@@ -1,0 +1,9 @@
+method_or_family,year,task_layer,artifact_status,artifact_decision
+NHP-OAM,2024,L0 direct R-to-S onset / open-app motivation,official code available,audited as the main direct-onset published method
+GREAT / KuaiRS,2025,L2 item or video to related query,public task data; official method code unavailable,"task-data-only, not reported as a method score"
+QueryQR,2019,L1/L3 query-centered interactive recommendation,public legacy code; native execution blocked by runtime/data gates,"related-work and future-port candidate, not current evidence"
+OneBar,2026,L1/L2 feed or content grounded query recommendation,no public runnable code found,pending author release
+AIGQ,2026,L3 query recommendation,no public runnable code found,pending author release
+QueryAgent-R1,2026,L3 query recommendation,no public runnable code found,pending author release
+LocalSUG,2026,L3 query suggestion,no public runnable code found,pending author release
+SASRec / TiSASRec / THP / SAHP,various,generic sequence or temporal architectures,runnable as same-endpoint comparators,"comparator only, not community R-to-S methods"

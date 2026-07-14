@@ -1,0 +1,98 @@
+{
+  "schema": "r2s_audit.paper_b_data_spec.v1",
+  "spec_id": "PB_WSDM2027_GLOBAL_Q70_COHORT_SPEC_20260710",
+  "date": "2026-07-10",
+  "status": "COMPLETED_PROMOTED_TO_PAPER",
+  "scope": "R2S audit Paper B Qilin global-q70 cohort robustness audit",
+  "completion": {
+    "promotion_status": "PROMOTE_GLOBAL_Q70_RESULTS",
+    "completed_at": "2026-07-10T11:55:17+08:00",
+    "promotion_report": "reports/pb_r2s41_global_q70/PB_R2S41_GLOBAL_Q70_PROMOTION_AUDIT.json",
+    "paper_reporting": "reports/pb_r2s41_global_q70/PB_R2S41_PAPER_REPORTING.json",
+    "public_evidence": "reports/pb_r2s41_global_q70/PB_R2S41_PUBLIC_EVIDENCE_INTEGRATION.json",
+    "paper_population": "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST",
+    "internal_only_prior_population": "QILIN_NHP_HISTORY_RICH_TEST"
+  },
+  "raw_provenance": {
+    "QILIN_ANCHORS_RAW": {
+      "path": "provenance/qilin_feed2search/work/qp1_feed_to_search_table.parquet",
+      "sha256": "37cc20e8bd132cdda791b0eea68eced72c33ea37b9c6e647e111dd6ffcd3e624"
+    },
+    "QILIN_EVENTS_RAW": {
+      "path": "provenance/qilin_feed2search/work/qp1_reconstructed_events.parquet",
+      "sha256": "efdafa2142df978a0286f586a017b14e15d2167588c16aba3151b88018a1c2db"
+    }
+  },
+  "split_contract": {
+    "id": "GLOBAL_Q60_Q70_THEN_HISTORY_FILTER",
+    "order": [
+      "compute q60 and q70 request-time cutoffs on all 94552 Qilin anchors",
+      "assign every anchor to train/valid/test",
+      "retain anchors with prior recommendation and prior search-result or query history within each split"
+    ],
+    "global_q60_request_time_ms": 1732695149600,
+    "global_q70_request_time_ms": 1732701948000,
+    "history_eligibility": "history_rec_count > 0 and (history_src_count > 0 or history_query_count > 0)",
+    "forbidden": [
+      "recompute split quantiles after history filtering",
+      "move anchors across global split boundaries",
+      "reuse 7339-row candidate-q70 scores as global-q70 results"
+    ]
+  },
+  "populations": {
+    "QILIN_F2S_ALL_ANCHORS": {
+      "rows": 94552,
+      "positives": 6172
+    },
+    "QILIN_F2S_Q70_FULL_TEST": {
+      "rows": 28363,
+      "positives": 3730,
+      "positive_rate": 0.13150936078694073
+    },
+    "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TRAIN": {
+      "rows": 7534,
+      "positives": 578,
+      "positive_rate": 0.07671887443589064,
+      "users": 1137
+    },
+    "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_VALID": {
+      "rows": 2998,
+      "positives": 581,
+      "positive_rate": 0.19379586390927284,
+      "users": 1173
+    },
+    "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST": {
+      "rows": 13934,
+      "positives": 2832,
+      "positive_rate": 0.2032438639299555,
+      "users": 3070
+    }
+  },
+  "required_closure_gates": {
+    "PB-R2S15B": {
+      "population": "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST",
+      "all_variants_same_rows": true
+    },
+    "PB-R2S17B": {
+      "population": "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST",
+      "all_variants_same_rows": true
+    },
+    "PB-R2S23": {
+      "population": "QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST",
+      "forbidden_prior_label_channels": true
+    }
+  },
+  "promotion_gate": {
+    "primary_readout": "official-state versus strict-observable contract contrast",
+    "required": [
+      "all paper-facing rows use the 13934-row test population",
+      "official-state ensemble minus transparent timing reference has a positive seed-aware interval",
+      "strict no-label and observed-label no-content rows remain below the transparent timing reference",
+      "official-state minus strict-observable contrast has a positive nested user-cluster and seed-aware interval",
+      "prior-label provenance reports unresolved slots under the same global-q70 bridge",
+      "no seed or variant is removed after observing results"
+    ],
+    "if_pass": "replace the 7339-row main-paper model tables and prose; retain old results internally only",
+    "if_fail": "block automatic manuscript replacement and reopen the claim boundary; do not hide a contradictory robustness result"
+  }
+}

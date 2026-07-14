@@ -1,0 +1,49 @@
+{
+  "anchors": [
+    {
+      "label": 1,
+      "request_time_ms": 3500,
+      "user_id": 7
+    },
+    {
+      "label": 0,
+      "request_time_ms": 5000,
+      "user_id": 7
+    }
+  ],
+  "expected_bridge_rows": [
+    {
+      "label": 1,
+      "query_pos": 1,
+      "rec_pos": 3,
+      "request_time_ms": 3500,
+      "src_pos": 1,
+      "user_id": 7
+    },
+    {
+      "label": 0,
+      "query_pos": 1,
+      "rec_pos": 4,
+      "request_time_ms": 5000,
+      "src_pos": 1,
+      "user_id": 7
+    }
+  ],
+  "histories": {
+    "7": {
+      "query_times_ms": [
+        1600,
+        6000
+      ],
+      "rec_times_ms": [
+        1000,
+        2000,
+        4000
+      ],
+      "src_times_ms": [
+        1500,
+        5000
+      ]
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "files": [
+    {
+      "bytes": 977,
+      "path": "ARTIFACT_MANIFEST.md",
+      "sha256": "289bd87506c796249d723c3d187cac4277ac6b19b1f62b676cb02a8f26e8fb8f"
+    },
+    {
+      "bytes": 464,
+      "path": "ARTIFACT_QUICKSTART.md",
+      "sha256": "9b444ede42a2db409e399b185f7f7577b229e71d6070789a1789a29575f78956"
+    },
+    {
+      "bytes": 4014,
+      "path": "PAPER_B_DATA_SPEC_20260618.json",
+      "sha256": "ab673e295782fee2fdde844557db33b066e20a94b3b83de5e9919e4aeed84d7d"
+    },
+    {
+      "bytes": 2489,
+      "path": "README.md",
+      "sha256": "de80e71e0ffaa3a7a3601b066fa3962727210ad4c4705395f46fcd0ba724c033"
+    },
+    {
+      "bytes": 483,
+      "path": "README_REVIEWER.md",
+      "sha256": "06ba7e62a9b2109e1a88df009d2ff444750f1c427407f9aa032982b93168dbc8"
+    },
+    {
+      "bytes": 257,
+      "path": "derived/bridge_fixture_rows.json",
+      "sha256": "0cbe7c5910535c9f03455f755fb8d8b9256a1eb266516379663865d8c1a4c05b"
+    },
+    {
+      "bytes": 586,
+      "path": "derived/fixture_prior_label_audit.json",
+      "sha256": "18719dc7aa75699d4d1963751bbec4ba28b95fed18d572c231c455467d220ecb"
+    },
+    {
+      "bytes": 291,
+      "path": "derived/key_readouts.csv",
+      "sha256": "61ca454b58467f334f6294d696883bd21b0ac3135cf33cbbc6a9ef7b25c5e97f"
+    },
+    {
+      "bytes": 570,
+      "path": "derived/model_contract_ladder_compact.csv",
+      "sha256": "c9f12ff5f20ed752192aa614e9aa4ef75c7d6ca849406261f63000e62b341c5b"
+    },
+    {
+      "bytes": 4014,
+      "path": "docs/frozen_data_spec.json",
+      "sha256": "ab673e295782fee2fdde844557db33b066e20a94b3b83de5e9919e4aeed84d7d"
+    },
+    {
+      "bytes": 1593,
+      "path": "docs/qilin_oamd_field_mapping.json",
+      "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
+    },
+    {
+      "bytes": 54,
+      "path": "requirements.txt",
+      "sha256": "c81c2cc80827c6a2e565de01b8592d56fe29845e9506013350d62d65f6e0972a"
+    },
+    {
+      "bytes": 1014,
+      "path": "results/figure_source/fig1_r2s_audit_schematic_source.json",
+      "sha256": "ecf64395c66f68d4b6c8169eeb94f951caf99c5d34be6c1c1e8e0cae88dd54c8"
+    },
+    {
+      "bytes": 830,
+      "path": "results/figure_source/fig2_predictable_attributable_source.csv",
+      "sha256": "7dbe37a2eed26faa9910461248fa7a108c0cb36d707727c08ca7024874f7c78c"
+    },
+    {
+      "bytes": 1007,
+      "path": "results/figure_source/fig3_semantic_hardening_source.csv",
+      "sha256": "161c831ca76b0324b664a53233cda72d0ca20b098a46e1360a52d17ae7077279"
+    },
+    {
+      "bytes": 1099,
+      "path": "results/method_universe_audit.csv",
+      "sha256": "3a2f30fac448efc2ef7b973697f23dd802e7ef042e68ba156c0dc2d950bdcffe"
+    },
+    {
+      "bytes": 545,
+      "path": "results/provenance/qilin_bridge_prior_label_observability.csv",
+      "sha256": "1dbdb241d3f409ff208824ff6dfdbeaa0a84669ef9efe9a20644012fc2a53e51"
+    },
+    {
+      "bytes": 317,
+      "path": "results/provenance/qilin_population_selection_audit.csv",
+      "sha256": "8035c9e62ef78976021b14477a4593cf9ae2ade3577e581762f4b5290581c873"
+    },
+    {
+      "bytes": 565,
+      "path": "results/provenance/qilin_session_contract_sensitivity.csv",
+      "sha256": "42d5a9ebf12a29e7f6b3ed550d8001b5ef4eccc560cebd9844af46f363c737c8"
+    },
+    {
+      "bytes": 2395,
+      "path": "results/provenance/transparent_and_stratified_contract_summary.json",
+      "sha256": "2795dfa0aef875fca2c8ed7112db1ca69c772a84f8738594b285354f406fa63c"
+    },
+    {
+      "bytes": 433,
+      "path": "results/table_source/adapter_native_sanity.csv",
+      "sha256": "56c37e7e620201ce41b9e4f1ff702f59f0117346612b4c53adafd7ec09eabb65"
+    },
+    {
+      "bytes": 446,
+      "path": "results/table_source/diagnostic_chain.csv",
+      "sha256": "c677c0da0b6561870a6c780c29d359ae6b2ca2d03a519c144756c4bfc0aae137"
+    },
+    {
+      "bytes": 3219,
+      "path": "results/table_source/model_contract_ladder.csv",
+      "sha256": "a1928b495e4330f8e13bf26e03f8006e13d3482ab82d5f63a805beb847d92d7e"
+    },
+    {
+      "bytes": 1040,
+      "path": "results/table_source/nhp_oam_seed_aware_reporting.csv",
+      "sha256": "786318b1ad30d0cd9bb772c07990cbabb941d8bf141643a5650b16c4f900b180"
+    },
+    {
+      "bytes": 3132,
+      "path": "results/table_source/onset_source_localization_card.csv",
+      "sha256": "62dd0af9754eea1f2ee3f5c55f16db34ee88a386e27fb17155e5d5f0aedd9141"
+    },
+    {
+      "bytes": 1574,
+      "path": "results/table_source/paper_b_r2s42_transparent_contract_deltas.csv",
+      "sha256": "84814ff88fe3a6818c1e4640b556911a8819f89fb8bb6a1ae1278cd16e065b35"
+    },
+    {
+      "bytes": 14658,
+      "path": "results/table_source/paper_b_r2s42_transparent_contract_probe.csv",
+      "sha256": "8ab1fe6a7a564f77cda540f69375daa3b3e4b75e021011dde2f5b6c5336a050e"
+    },
+    {
+      "bytes": 6104,
+      "path": "results/table_source/paper_b_r2s43_history_activity_deltas.csv",
+      "sha256": "e1a091acfb71cf228a516f9e4ca3a7f4abbd27c752479ba2c85d612d1117c916"
+    },
+    {
+      "bytes": 5341,
+      "path": "results/table_source/paper_b_r2s43_history_activity_stability.csv",
+      "sha256": "a0c57a06738fdc57c840614a6144def100a866fb5aa220d5355567be68e0ebcf"
+    },
+    {
+      "bytes": 6071,
+      "path": "results/table_source/paper_b_r2s44_audit_sensitivity_calibration.csv",
+      "sha256": "bd8f64dd72af6bfd14813b48d688568ee7b291582160d6c73d30f2033675488e"
+    },
+    {
+      "bytes": 1026,
+      "path": "results/table_source/paper_b_r2s44_stratified_sensitivity.csv",
+      "sha256": "5536154f00b8828380637480c2649b6a34ed164c8230eedf10b9c2792b771543"
+    },
+    {
+      "bytes": 513,
+      "path": "results/table_source/query_surface_controls.csv",
+      "sha256": "613eb4b280c1b2dce12d443fcbd76da5a5b65bdb9da9fd1179616c3589a72fd4"
+    },
+    {
+      "bytes": 1502,
+      "path": "results/table_source/semantic_hardening_ledger.csv",
+      "sha256": "025386ed6222a6012aaa8b747cf95731fd43252152f98352b07a5d5a9a9e6300"
+    },
+    {
+      "bytes": 711,
+      "path": "results/table_source/task_contract.csv",
+      "sha256": "e2092b338e08c44890d9b4b554357de1880180dfc6cf6f5573bc1858c73d46bd"
+    },
+    {
+      "bytes": 1057,
+      "path": "scripts/README_PROVENANCE.md",
+      "sha256": "99e0c98317e1fdb90f9c327d3df45d3603a27dcb961006ca0792a5f64b26e2d7"
+    },
+    {
+      "bytes": 3780,
+      "path": "scripts/audit_prior_label_observability.py",
+      "sha256": "4bb6b0aaf06d70732be60f9051a8aa80e00ab29070341ee0320c87a83089edfd"
+    },
+    {
+      "bytes": 32401,
+      "path": "scripts/build_qilin_oamd_bridge.py",
+      "sha256": "7503d43bbeb7539320bd4fc448015befd09b5fd089b20625cf3ed77862dc23e2"
+    },
+    {
+      "bytes": 6916,
+      "path": "scripts/check_artifact.py",
+      "sha256": "927619cf4cc233ca4e5136942824d4712deb9b067ea32825872ecf4ffb60d76f"
+    },
+    {
+      "bytes": 2362,
+      "path": "scripts/make_summary_tables.py",
+      "sha256": "aa110ad2c77e8631fc33393bf40acf66a5ea213c931f5c3461d703eba9dc4cd1"
+    },
+    {
+      "bytes": 1157,
+      "path": "scripts/replay_bridge_fixture.py",
+      "sha256": "38eb1d2a01b91868cc1c87c505345f282a51e8122780ef09f64112b3cc73dc8a"
+    },
+    {
+      "bytes": 18652,
+      "path": "scripts/run_pb_r2s11_nhp_oam_bridge_smoke.py",
+      "sha256": "c7c7bb15b00c2c9f13520dae0c63400a4eff752d64c6528f5cf5447a4091bae1"
+    },
+    {
+      "bytes": 32401,
+      "path": "scripts/run_pb_r2s11_nhp_oam_full_audit.py",
+      "sha256": "7503d43bbeb7539320bd4fc448015befd09b5fd089b20625cf3ed77862dc23e2"
+    },
+    {
+      "bytes": 35224,
+      "path": "scripts/run_registered_nhp_oam_audit.py",
+      "sha256": "71875e7e4a0261b27d5c8b37b401c6c7912640a1f38d0c63f6413a1af8cf31c0"
+    },
+    {
+      "bytes": 397,
+      "path": "scripts/run_smoke.sh",
+      "sha256": "c31a5e35ee530c54970654af940284fe1070e621148f0b908a8bf4a3ba5ab005"
+    },
+    {
+      "bytes": 139,
+      "path": "tests/fixtures/prior_label_observability.csv",
+      "sha256": "e03958e2a940e78dbb3ed879cb4e1c8c8f71fa83bd263bbee85c6ebd897e3c4a"
+    },
+    {
+      "bytes": 736,
+      "path": "tests/fixtures/qilin_oamd_bridge_fixture.json",
+      "sha256": "607e4f75998f35906d01301ec9629ece340677c0e25b51a8637eb0133e99c899"
+    }
+  ],
+  "omitted": [
+    "manuscript PDF/source",
+    "raw user logs and external datasets",
+    "GPU checkpoints and remote run logs",
+    "private correspondence",
+    "local workspace metadata and agent traces"
+  ],
+  "package_fingerprint": "b1357fae9e420f32be30cfee5725928b5c95efbcbf8d4ff517ab87b685e1315c",
+  "package_name": "onsetprediction",
+  "reviewer_surface": "anonymous code and evidence package",
+  "schema": "onsetprediction.review_artifact_manifest.v1"
+}

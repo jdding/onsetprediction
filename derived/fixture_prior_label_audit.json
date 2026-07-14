@@ -1,0 +1,19 @@
+{
+  "anchors": "tests/fixtures/prior_label_observability.csv",
+  "history": "tests/fixtures/prior_label_observability.csv",
+  "observability_rule": "observable_time_ms <= current anchor time",
+  "results": {
+    "max_unresolved_slots_in_row": 1,
+    "positive_rate": 0.4,
+    "positive_rows": 2,
+    "row_unresolved_rate": 0.4,
+    "rows": 5,
+    "rows_with_prior": 3,
+    "rows_with_unresolved": 2,
+    "total_prior_label_slots": 4,
+    "unresolved_prior_label_slots": 2,
+    "unresolved_slot_rate": 0.5
+  },
+  "schema": "r2s_audit.prior_label_observability.v1",
+  "session_len": 10
+}

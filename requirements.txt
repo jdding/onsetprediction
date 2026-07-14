@@ -1,0 +1,1 @@
+# Smoke scripts use only the Python standard library.

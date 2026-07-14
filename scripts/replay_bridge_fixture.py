@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Replay strict pre-anchor OAMD positions on a tiny fixture."""
+
+import json
+from bisect import bisect_left
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+fixture = json.loads((root / "tests/fixtures/qilin_oamd_bridge_fixture.json").read_text())
+histories = fixture["histories"]
+actual = []
+for anchor in fixture["anchors"]:
+    user = str(anchor["user_id"])
+    time = anchor["request_time_ms"]
+    rec_prior = bisect_left(histories[user]["rec_times_ms"], time)
+    src_prior = bisect_left(histories[user]["src_times_ms"], time)
+    query_prior = bisect_left(histories[user]["query_times_ms"], time)
+    actual.append({
+        "user_id": anchor["user_id"], "request_time_ms": time,
+        "label": anchor["label"],
+        "rec_pos": rec_prior + 1 if rec_prior else 0,
+        "src_pos": src_prior, "query_pos": query_prior,
+    })
+if actual != fixture["expected_bridge_rows"]:
+    raise SystemExit(f"BRIDGE_FIXTURE_FAIL: {actual}")
+out = root / "derived/bridge_fixture_rows.json"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(json.dumps(actual, indent=2) + "\n")
+print("BRIDGE_FIXTURE_PASS")

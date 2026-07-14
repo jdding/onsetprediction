@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import ast
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_csv(rel: str) -> list[dict[str, str]]:
+    with (ROOT / rel).open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def approx(value: str, expected: float, tol: float = 5e-4) -> None:
+    actual = float(value)
+    if abs(actual - expected) > tol:
+        raise AssertionError(f"expected {expected}, observed {actual}")
+
+
+def main() -> None:
+    bridge_source = (ROOT / "scripts/build_qilin_oamd_bridge.py").read_text()
+    runner_source = (ROOT / "scripts/run_registered_nhp_oam_audit.py").read_text()
+    assert 'split_contract == "global_q70_then_history"' in bridge_source
+    assert 'bridge["request_time_ms"].quantile([0.60, 0.70])' in bridge_source
+    assert '--split-contract' in runner_source
+    assert 'default="global_q70_then_history"' in runner_source
+    assert 'PB_WSDM2027_GLOBAL_Q70_COHORT_SPEC_20260710' in runner_source
+    frozen_spec = json.loads((ROOT / "docs/frozen_data_spec.json").read_text())
+    assert frozen_spec["populations"]["QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST"]["rows"] == 13934
+    task = read_csv("results/table_source/task_contract.csv")
+    assert {row["dataset"] for row in task} == {"KuaiSAR", "Qilin", "Qilin eligible"}
+    model = {row["display"]: row for row in read_csv("results/table_source/model_contract_ladder.csv")}
+    approx(model["NHP-OAM ens."]["ap"], 0.718546)
+    approx(model["Timing ref."]["ap"], 0.430712)
+    approx(model["Strict time, obs. label"]["ap"], 0.261227)
+    card = {row["field"]: row for row in read_csv("results/table_source/onset_source_localization_card.csv")}
+    assert "bridge-count HGBDT AP=0.354" in card["propensity control"]["value"]
+    assert "official=0.741" in card["transparent contract probe"]["value"]
+    assert "strict=0.262" in card["transparent contract probe"]["value"]
+    assert "point direction=8/8" in card["stratified stability"]["value"]
+    assert "delta=+0.020 AP" in card["audit sensitivity calibration"]["value"]
+    transparent = {
+        (row["model"], row["feature_set"]): row
+        for row in read_csv("results/table_source/paper_b_r2s42_transparent_contract_probe.csv")
+    }
+    approx(transparent[("logistic", "official_state_only")]["ap"], 0.740742)
+    approx(transparent[("logistic", "strict_state_only")]["ap"], 0.262057)
+    approx(transparent[("logistic", "permuted_state_only")]["ap"], 0.218607)
+    transparent_delta = next(
+        row for row in read_csv("results/table_source/paper_b_r2s42_transparent_contract_deltas.csv")
+        if row["model"] == "logistic" and row["contrast"] == "official_minus_strict"
+    )
+    approx(transparent_delta["delta_ap"], 0.360260)
+    assert ast.literal_eval(transparent_delta["delta_ap_ci95"])[0] > 0
+    stability = read_csv("results/table_source/paper_b_r2s43_history_activity_stability.csv")
+    stability_map = {
+        (row["axis"], row["stratum"], row["score_name"]): float(row["ap"])
+        for row in stability
+    }
+    strata = sorted({(row["axis"], row["stratum"]) for row in stability})
+    assert len(strata) == 8
+    assert all(
+        stability_map[(*key, "official_ensemble")]
+        > stability_map[(*key, "strict_rank_observed_label")]
+        for key in strata
+    )
+    assert sum(
+        stability_map[(*key, "official_ensemble")]
+        > stability_map[(*key, "timing_reference")]
+        > stability_map[(*key, "strict_rank_observed_label")]
+        for key in strata
+    ) == 6
+    stability_deltas = read_csv("results/table_source/paper_b_r2s43_history_activity_deltas.csv")
+    assert sum(
+        ast.literal_eval(row["delta_ap_ci95"])[0] > 0
+        for row in stability_deltas
+        if row["contrast"] == "official_minus_strict"
+    ) == 7
+    followup = json.loads((ROOT / "results/provenance/transparent_and_stratified_contract_summary.json").read_text())
+    assert followup["transparent_probe"]["status"] == "PROMOTE_TRANSPARENT_CONTRACT_PROBE"
+    assert followup["stratified_stability"]["status"] == "PASS_STRATIFIED_STATE_CONTRACT_STABILITY"
+    calibration = followup["audit_sensitivity_calibration"]
+    assert calibration["status"] == "PROMOTE_MATCHED_LINEAR_AUDIT_SENSITIVITY_CALIBRATION"
+    assert calibration["gate_summary"]["positive_stratum_intervals"] == "8/8"
+    delta = calibration["primary_result"]["test_intact_minus_shuffled_ap"]
+    ci = calibration["primary_result"]["test_ci95"]
+    assert abs(delta - 0.02024588126270582) < 1e-12
+    assert ci[0] > 0
+    diag = {row["diagnostic"]: row for row in read_csv("results/table_source/diagnostic_chain.csv")}
+    approx(diag["Qilin behavior+text vs behavior"]["delta"], 0.005, 1e-6)
+    query = {row["comparison"]: row for row in read_csv("results/table_source/query_surface_controls.csv")}
+    approx(query["MRR: slate vs. user recent"]["estimate"], 0.096873)
+    approx(query["MRR: slate vs. user recent"]["ci_low"], 0.082782)
+    approx(query["MRR: slate vs. shuffled slate"]["estimate"], 0.083049)
+    approx(query["Semantic margin: true vs. same-user swap"]["estimate"], 0.004809)
+    approx(query["Semantic margin: true vs. same-user swap"]["ci_low"], -0.001970)
+    qilin = read_csv("results/provenance/qilin_bridge_prior_label_observability.csv")
+    test_row = next(row for row in qilin if row["split"] == "test")
+    assert test_row["unresolved_prior_slots"] == "68718"
+    selection = {row["population"]: row for row in read_csv("results/provenance/qilin_population_selection_audit.csv")}
+    assert selection["full Qilin test"]["n"] == "28363"
+    approx(selection["full Qilin test"]["behavior_summary_ap"], 0.359111)
+    assert selection["history-eligible audit population"]["n"] == "13934"
+    approx(selection["history-eligible audit population"]["behavior_summary_ap"], 0.400358)
+    assert selection["excluded: missing required history"]["n"] == "14429"
+    approx(selection["excluded: missing required history"]["behavior_summary_ap"], 0.192791)
+    sensitivity = {row["window_minutes"]: row for row in read_csv("results/provenance/qilin_session_contract_sensitivity.csv")}
+    assert sensitivity["30"]["label_mismatches_vs_frozen"] == "0"
+    assert sensitivity["30"]["unresolved_prior_label_slots"] == "68718"
+    assert all(float(row["unresolved_slot_rate"]) > 0.5 for row in sensitivity.values())
+    fixture = json.loads((ROOT / "derived/fixture_prior_label_audit.json").read_text())
+    assert fixture["results"]["rows"] == 5
+    assert fixture["results"]["total_prior_label_slots"] == 4
+    assert fixture["results"]["unresolved_prior_label_slots"] == 2
+    method_rows = read_csv("results/method_universe_audit.csv")
+    assert any(row["method_or_family"] == "NHP-OAM" and "audited" in row["artifact_decision"] for row in method_rows)
+    print("ARTIFACT_SMOKE_PASS")
+
+
+if __name__ == "__main__":
+    main()

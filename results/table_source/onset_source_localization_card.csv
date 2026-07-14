@@ -1,0 +1,15 @@
+field,value,permits,forbids
+endpoint,R->S onset after recommendation/feed anchor,learnability claim if label permutation collapses,downstream query-quality or S->R transfer claims
+population,QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_TEST; 24466 eligible anchors split 7534/2998/13934; test positives=2832; prevalence=0.203,global-split history-eligible source localization,full Qilin coverage
+main model,"five-seed NHP-OAM score-vector ensemble AP=0.719; AUC=0.879; delta vs timing ref=+0.288 with seed-aware CI [+0.209,+0.340]; single-seed AP mean=0.640 [0.604,0.682]",quantified official-state score under the global-q70 bridge contract,same-information model win or feed-content trigger without state provenance
+strongest transparent null,clean observable timing ref AP=0.431; AUC=0.714,same-population timing comparison,comparison only with prevalence
+label/state control,label perm AP=0.235; no labels AP=0.258; observed labels AP=0.255,official prior-label state is load-bearing,mechanism claim without naming prior-label observability
+transparent contract probe,"logistic state-only AP official=0.741; strict=0.262; permuted=0.219; timing+state official-strict delta=+0.360 CI=[+0.323,+0.390]",architecture-independent state-contract source localization on the same population,calling the transparent reader a second R2S method or legal online use of unresolved labels
+stratified stability,official>strict point direction=8/8; positive CI=7/8; official>timing>strict=6/8,broad within-population contract sensitivity,"formal activity interaction, causal moderation, or full-Qilin model coverage"
+audit sensitivity calibration,"semi-synthetic matched linear context delta=+0.020 AP; nested seed/user CI=[+0.016,+0.025]; positive CI=8/8 strata",the registered audit can recover and localize this known pre-anchor context effect,natural-label Qilin attribution or sensitivity to arbitrary nonlinear/semantic triggers
+prior-label provenance,official unresolved slots=68718; rows affected=11726/13934,official-state contract diagnostic,strict pre-anchor legality for official prior-label state
+content/state cross,official no-content AP=0.717/0.740; strict no-content AP=0.259-0.314,official no-content strength localizes to the prior-label/state channel,strict pre-anchor content-independence claim
+propensity control,full-Qilin behavior summary AP=0.359; same-population bridge-count HGBDT AP=0.354,separate full-coverage and same-population transparent controls,calling the bridge-count row a behavior-summary model
+adapter sanity,SASRec native Hit@10=0.172 and TiSASRec native Hit@10=0.688 vs random 0.099,adapter code paths are not inert,native-leaderboard or mechanism claims from adapted R2S AP
+downstream query surface,"1504 first-search targets; slate-vs-recent delta MRR=+0.097 CI=[+0.083,+0.112]; slate-vs-shuffle=+0.083 [+0.070,+0.097]; true-vs-same-user-swap margin=+0.005 [-0.002,+0.012]",downstream slate text carries ranking utility after simple nulls,query-specific current-feed attribution
+cross-log calibration,KuaiSAR GBDT-frequency delta AP=0.019,same-direction R->S calibration,cross-log source-attribution agreement

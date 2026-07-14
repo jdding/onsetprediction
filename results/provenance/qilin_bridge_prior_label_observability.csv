@@ -1,0 +1,4 @@
+contract,split,rows,rows_with_any_official_prior,rows_with_any_unresolved_prior,official_prior_slots,observed_prior_slots,unresolved_prior_slots,unresolved_slot_rate,status
+qilin_bridge_prior_label_state_audit,train,7534,6397,6244,40348,1850,38498,0.9541489045305839,OBSERVABILITY_HAZARD_PRESENT
+qilin_bridge_prior_label_state_audit,valid,2998,2462,2397,15960,1133,14827,0.9290100250626566,OBSERVABILITY_HAZARD_PRESENT
+qilin_bridge_prior_label_state_audit,test,13934,12185,11726,81625,12907,68718,0.8418744257274119,OBSERVABILITY_HAZARD_PRESENT

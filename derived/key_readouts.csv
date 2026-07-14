@@ -1,0 +1,4 @@
+readout,n,point,reference,delta,ci95
+KuaiSAR GBDT vs frequency,180000,0.028000,0.009000,0.019000,"[0.011000, 0.023000]"
+Qilin rich state vs prior,28363,0.360000,0.291000,0.070000,"[0.005000, 0.132000]"
+Qilin behavior+text vs behavior,28363,0.364000,0.359000,0.005000,"[-0.011000, 0.021000]"

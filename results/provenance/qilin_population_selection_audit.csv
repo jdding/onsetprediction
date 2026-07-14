@@ -1,0 +1,4 @@
+population,n,positives,positive_rate,behavior_summary_ap,behavior_summary_auc,coverage_rate
+full Qilin test,28363,3730,0.131509,0.359111,0.776970,1.000000
+history-eligible audit population,13934,2832,0.203244,0.400358,0.704825,0.491274
+excluded: missing required history,14429,898,0.062236,0.192791,0.771640,0.508726

@@ -1,0 +1,13 @@
+panel,dataset,measure,kind,low,high,point,readout,variant
+a,KuaiSAR,behavior arm vs frequency,ci,0.011,0.023,0.019,learnable,
+a,Qilin,behavior summary vs prior,point,,,0.07,learnable,
+b,Qilin,"Official
+state",source_ap,,,0.7185456364088941,official OAMD state contract,actual_repro
+b,Qilin,"Timing
+ref.",source_ap,,,0.430712278006305,clean observable timing reference,pb_r2s23:clean_timing_ref
+b,Qilin,"Strict obs.
+(no content)",source_ap,0.2592921294730164,0.3144090660570737,0.28536588352926096,strict no-label or anchor-observed no-content rows,strict_observable_range
+b,Qilin,"Label
+perm.",source_ap,,,0.2346956029900042,label alignment broken,strict_label_perm_all_data
+c,KuaiSAR,residual beyond strong GBDT,ci,-0.004,0.009,0.002,absorbed / not hard,
+c,Qilin,text residual vs behavior,ci,-0.011,0.021,0.005,directional only,

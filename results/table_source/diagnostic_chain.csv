@@ -1,0 +1,6 @@
+diagnostic,n,main,null,delta,ci_low,ci_high
+KuaiSAR GBDT vs frequency,180000,0.028000,0.009000,0.019000,0.011000,0.023000
+Qilin rich state vs prior,28363,0.360000,0.291000,0.070000,0.005000,0.132000
+KuaiSAR residual vs GBDT,180000,0.033000,0.032000,0.002000,-0.004000,0.009000
+Qilin behavior+text vs behavior,28363,0.364000,0.359000,0.005000,-0.011000,0.021000
+Qilin context hazard vs shuffle,28363,0.342000,0.354000,-0.011000,-0.027000,0.002000

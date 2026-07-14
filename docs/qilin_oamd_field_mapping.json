@@ -1,0 +1,48 @@
+{
+  "conversion_function": "build_qilin_oamd_bridge.py::build_registered_bridge_files",
+  "fields": [
+    {
+      "oamd": "user_id",
+      "qilin": "user_idx",
+      "rule": "integer user key"
+    },
+    {
+      "oamd": "request_time_ms",
+      "qilin": "begin_time",
+      "rule": "floor(seconds * 1000)"
+    },
+    {
+      "oamd": "label",
+      "qilin": "label_next_search",
+      "rule": "later search in same 30-minute-inactivity reconstructed session"
+    },
+    {
+      "oamd": "rec_pos",
+      "qilin": "clicked recommendation results strictly before anchor",
+      "rule": "bisect_left count plus one because official Dataset subtracts one"
+    },
+    {
+      "oamd": "src_pos",
+      "qilin": "clicked search results strictly before anchor",
+      "rule": "bisect_left count"
+    },
+    {
+      "oamd": "query_pos",
+      "qilin": "search queries strictly before anchor",
+      "rule": "bisect_left count"
+    },
+    {
+      "oamd": "session_label",
+      "qilin": "prior bridge-row target labels",
+      "rule": "official Dataset selects same-user request_time_ms < current time, takes last ten, and adds one"
+    },
+    {
+      "qilin": "time_to_next_search or frozen negative horizon",
+      "rule": "retain prior target only when its resolution time is not later than current anchor",
+      "strict": "observable prior label"
+    }
+  ],
+  "population_rule": "global chronological split first; history eligibility second",
+  "registered_entrypoint": "run_registered_nhp_oam_audit.py --split-contract global_q70_then_history",
+  "schema": "r2s_audit.qilin_oamd_field_mapping.v1"
+}
