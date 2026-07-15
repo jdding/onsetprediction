@@ -8,6 +8,10 @@
   frozen 13,934-anchor Qilin contract.
 - A preregistered semi-synthetic audit-sensitivity calibration with
   matched context-shuffle and stratified readouts.
+- A query-swap selection ledger showing slate-utility direction in
+  eligible and ineligible target populations.
+- A fillable onset/source-localization card schema, template, and
+  populated Qilin instance.
 - Method-universe scoping table for direct onset and adjacent
   recommendation-context-to-query methods.
 - Standard-library smoke, summary, and observability-counting scripts.

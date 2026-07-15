@@ -2,8 +2,11 @@
 
 1. Unzip the artifact and enter the package root.
 2. Run `bash scripts/run_smoke.sh`.
-3. Inspect `derived/key_readouts.csv` and
-   `derived/model_contract_ladder_compact.csv`.
+3. Inspect `derived/key_readouts.csv`,
+   `derived/model_contract_ladder_compact.csv`, and the populated
+   `results/table_source/onset_source_localization_card.csv`.
+4. Reuse `docs/onset_source_localization_card_template.csv` with the
+   field definitions in `docs/onset_source_localization_card_schema.json`.
 
 No GPU, private dataset, or third-party Python package is required
 for the shipped smoke test.  To recompute provenance on external

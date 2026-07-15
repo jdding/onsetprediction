@@ -39,7 +39,7 @@ def main() -> None:
             )
     write_csv("key_readouts.csv", ["readout", "n", "point", "reference", "delta", "ci95"], key)
     compact = []
-    keep = {"Label perm.", "Timing ref.", "NHP-OAM ens.", "Strict rank, no label", "Strict rank, obs. label", "Strict time, no label", "Strict time, obs. label"}
+    keep = {"Label perm.", "Observable timing ref.", "Official NHP-OAM ens.", "No-content rank, no labels", "No-content rank, resolved labels", "No-content timing, no labels", "No-content timing, resolved labels"}
     for row in model:
         if row["display"] in keep:
             compact.append(

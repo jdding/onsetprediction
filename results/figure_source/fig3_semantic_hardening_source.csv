@@ -1,12 +1,13 @@
 group,label,delta,ci_low,ci_high,status,claim_impact,color
-Semantic gate,"Behavior+text
-vs behavior",0.005,-0.011,0.021,INCONCLUSIVE,directional but not confirmatory,#D97706
-Encoder swap,"BGE-M3
-encoder swap",0.003,,,ENCODER_INDEPENDENT_NULL,ENCODER_INDEPENDENT_NULL: both E5 and BGE-M3 show no semantic lift (|C4-C3 AP| < 0.005); C2/C3 strengthened as encoder-independent | WARNING: BGE-M3 C4-C5 shuffle gap non-positive - embeddings may be broken,#D97706
-Feature attribution,"Direct semantic
-alignment",-0.003,-0.008,0.001,DIRECTIONAL_NON_ATTRIBUTABLE,direct alignment does not explain movement,#DC2626
-Feature attribution,"Last-query
-PCA",0.016,-0.003,0.034,DIRECTIONAL_NON_ATTRIBUTABLE,"largest point movement, not direct alignment",#D97706
+Semantic gate,"Text gain
+(E5)",0.005,-0.011,0.021,INCONCLUSIVE,directional but not confirmatory,#D97706
+Encoder swap,"Text gain
+(BGE-M3)",0.003,,,ENCODER_INDEPENDENT_NULL,ENCODER_INDEPENDENT_NULL: both E5 and BGE-M3 show no semantic lift (|C4-C3 AP| < 0.005); C2/C3 strengthened as encoder-independent | WARNING: BGE-M3 C4-C5 shuffle gap non-positive - embeddings may be broken,#D97706
+Feature attribution,"Alignment-cosine
+features",-0.003,-0.008,0.001,DIRECTIONAL_NON_ATTRIBUTABLE,direct alignment does not explain movement,#DC2626
+Feature attribution,"Last-query PCA
+(feature screen)",0.016,-0.003,0.034,DIRECTIONAL_NON_ATTRIBUTABLE,"largest point movement, not direct alignment",#D97706
 Falsifier suite,"Last-query PCA
-(real)",0.014,-0.001,0.029,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,bounded semantic-specificity evidence,#059669
-Falsifier suite,Max falsifier,-0.003,,,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,falsifiers are non-positive,#DC2626
+(falsifier suite)",0.014,-0.001,0.029,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,bounded semantic-specificity evidence,#059669
+Falsifier suite,"Max
+falsifier",-0.003,,,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,falsifiers are non-positive,#DC2626

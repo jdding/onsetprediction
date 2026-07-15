@@ -33,15 +33,20 @@ def main() -> None:
     task = read_csv("results/table_source/task_contract.csv")
     assert {row["dataset"] for row in task} == {"KuaiSAR", "Qilin", "Qilin eligible"}
     model = {row["display"]: row for row in read_csv("results/table_source/model_contract_ladder.csv")}
-    approx(model["NHP-OAM ens."]["ap"], 0.718546)
-    approx(model["Timing ref."]["ap"], 0.430712)
-    approx(model["Strict time, obs. label"]["ap"], 0.261227)
+    approx(model["Official NHP-OAM ens."]["ap"], 0.718546)
+    approx(model["Observable timing ref."]["ap"], 0.430712)
+    approx(model["No-content timing, resolved labels"]["ap"], 0.261227)
     card = {row["field"]: row for row in read_csv("results/table_source/onset_source_localization_card.csv")}
     assert "bridge-count HGBDT AP=0.354" in card["propensity control"]["value"]
     assert "official=0.741" in card["transparent contract probe"]["value"]
     assert "strict=0.262" in card["transparent contract probe"]["value"]
     assert "point direction=8/8" in card["stratified stability"]["value"]
     assert "delta=+0.020 AP" in card["audit sensitivity calibration"]["value"]
+    assert "+0.068" in card["query-swap selection stability"]["value"]
+    schema = json.loads((ROOT / "docs/onset_source_localization_card_schema.json").read_text())
+    template = read_csv("docs/onset_source_localization_card_template.csv")
+    assert schema["schema"] == "r2s_audit.onset_source_localization_card.v1"
+    assert [row["field"] for row in template] == [row["field"] for row in card.values()]
     transparent = {
         (row["model"], row["feature_set"]): row
         for row in read_csv("results/table_source/paper_b_r2s42_transparent_contract_probe.csv")
@@ -97,6 +102,18 @@ def main() -> None:
     approx(query["MRR: slate vs. shuffled slate"]["estimate"], 0.083049)
     approx(query["Semantic margin: true vs. same-user swap"]["estimate"], 0.004809)
     approx(query["Semantic margin: true vs. same-user swap"]["ci_low"], -0.001970)
+    query_selection = {
+        (row["comparison"], row["metric"]): row
+        for row in read_csv("results/table_source/query_swap_selection_stability.csv")
+    }
+    eligible = query_selection[("swap_eligible", "slate_minus_shuffle_mrr")]
+    ineligible = query_selection[("swap_ineligible", "slate_minus_shuffle_mrr")]
+    assert eligible["n_rows"] == "1023"
+    assert ineligible["n_rows"] == "481"
+    approx(eligible["estimate"], 0.068325)
+    approx(ineligible["estimate"], 0.113503)
+    assert float(eligible["ci_low"]) > 0
+    assert float(ineligible["ci_low"]) > 0
     qilin = read_csv("results/provenance/qilin_bridge_prior_label_observability.csv")
     test_row = next(row for row in qilin if row["split"] == "test")
     assert test_row["unresolved_prior_slots"] == "68718"

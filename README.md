@@ -21,7 +21,8 @@ email threads, checkpoints, or internal writing history.
 - `scripts/`: smoke validation, compact summary generation,
   prior-label counting, a bridge fixture, registered full-run
   orchestration, conversion source, and shared parsing helpers.
-- `docs/`: the field mapping and frozen data specification.
+- `docs/`: the field mapping, frozen data specification, and a
+  fillable onset/source-localization card schema and template.
 
 ## Quick Start
 
