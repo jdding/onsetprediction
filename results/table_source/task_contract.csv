@@ -1,4 +1,4 @@
 dataset,direction,anchor_event,label,total_rows_or_anchors,pretest_rows,test_rows,test_positives,test_users,positive_rate,paper_use
-KuaiSAR,recommendation-to-search,feed/recommendation event,dataset-native enter_search_signal on the recommendation anchor,540000,360000,180000,673,9846,0.003739,calibration
+KuaiSAR,recommendation-to-search,feed/recommendation event,dataset-native enter_search_signal on the recommendation anchor,540000,360000,180000,673,9846,0.003739,reduced scalar source localization
 Qilin,recommendation-to-search,feed note impression event,later search in the same 30-minute-inactivity reconstructed session,94552,66189,28363,3730,7289,0.131509,full-coverage learnability
 Qilin eligible,recommendation-to-search,history-eligible feed note impression event,later search in the same reconstructed session under the global-Q70 split,24466,10532,13934,2832,3070,0.203240,source localization

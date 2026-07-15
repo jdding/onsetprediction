@@ -1,0 +1,77 @@
+{
+  "schema": "onsetcheck.paper_b_data_spec_r2s47c.v1",
+  "contract": "PB_R2S47C_POST_HOLD_LABEL_NULL_ADJUDICATION",
+  "date": "2026-07-15",
+  "purpose": "Adjudicate the single-draw label-permutation HOLD without changing PB-R2S47B or its heuristic threshold.",
+  "source_hold": {
+    "result": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+    "sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74",
+    "status": "HOLD_KUAISAR_REDUCED_SOURCE_LOCALIZATION",
+    "original_runner": "scripts/run_pb_r2s47b_kuaisar_reduced_audit.py",
+    "original_runner_sha256": "ba7752ea826d3bad73b43d9947ddb2935f5c10769d0bcafb42480faf13366152"
+  },
+  "datasets": [
+    {
+      "id": "KUAISAR_F2S_PRIMARY_CHRONOLOGICAL",
+      "path": "provenance/kuaisar_feed2search/data/processed/r146_feed_to_search_dataset.parquet",
+      "sha256": "b70a2318b403e7adc1bac090ca224a665b3c01c786b09a70b33fcf7de16d6fbe",
+      "actual_scores": "reports/pb_r2s47b/scores_kuaisar_f2s_primary_chronological.csv.gz",
+      "actual_scores_sha256": "39a0ddb59b2f86d906fb2fa5356a794ed810f4c124cac181bf7a8507dcbe5d30"
+    },
+    {
+      "id": "KUAISAR_F2S_SECOND_CHRONOLOGICAL",
+      "path": "provenance/kuaisar_feed2search/data/processed/r148_second_split_dataset.parquet",
+      "sha256": "b85ad2f5d5d4dabc8ed21d76d83d27c6d4acb42b8d4cf72100dfaec0fde2e9bf",
+      "actual_scores": "reports/pb_r2s47b/scores_kuaisar_f2s_second_chronological.csv.gz",
+      "actual_scores_sha256": "89c7f919c3648c8f07dfd1a994feb834461157fc8424f8f5829fbf11a3161a68"
+    }
+  ],
+  "frozen_contract": {
+    "features": "state_plus_context from PB-R2S47B",
+    "category_vocabulary": "training split only with one unknown bucket",
+    "selected_configs": "read unchanged from the frozen PB-R2S47B result",
+    "model_seed_formula": "20260715 + partition_index",
+    "test_labels_and_actual_scores": "read unchanged from the frozen PB-R2S47B score exports",
+    "xgboost_version": "2.1.4",
+    "scikit_learn_version": "1.6.1",
+    "pandas_version": "2.3.3",
+    "numpy_version": "1.26.4",
+    "threads": 1
+  },
+  "null_families": [
+    {
+      "id": "global_train_label_permutation",
+      "replicates": 99,
+      "seed_formula": "20260716 + 2 * replicate_index + partition_index",
+      "preserves": "global training positive count",
+      "breaks": "training-row feature-label alignment"
+    },
+    {
+      "id": "within_user_cyclic_label_shift",
+      "replicates": 99,
+      "seed_formula": "20270716 + 2 * replicate_index + partition_index",
+      "preserves": "per-user training positive count and event membership",
+      "breaks": "within-user chronological feature-label alignment by a nonzero cyclic shift"
+    }
+  ],
+  "registered_statistics": [
+    "AP and ROC AUC for every null fit",
+    "AP divided by test prevalence",
+    "actual minus null AP",
+    "null mean, standard deviation, median, range, and 5/25/75/90/95/99 percentiles",
+    "Monte Carlo p=(1+count(null AP >= actual AP))/100",
+    "old heuristic-threshold exceedance frequency with exact binomial 95% interval",
+    "training-label hash, positive count, and changed-label fraction"
+  ],
+  "decision_rule": {
+    "per_partition_per_family": "PASS only when Monte Carlo p <= 0.05 and actual AP is strictly above the empirical null 95th percentile.",
+    "overall": "PASS_POST_HOLD_LABEL_NULL_SEPARATION only when both null families pass on the primary partition and the dependent sensitivity partition.",
+    "old_threshold": "Report AP <= max(2 * prevalence, prevalence + 0.003) exceedance only; never use it as the R2S47C pass gate.",
+    "failed_runs": "Rerun the same deterministic seed; never exclude or replace a completed seed."
+  },
+  "claim_boundary": {
+    "permits_if_pass": "The frozen KuaiSAR reader is separated from two training-label null distributions; the original single-draw threshold miss is not evidence that shuffled labels generally preserve performance.",
+    "forbids": "Retroactively calling PB-R2S47B PASS, validating its unregistered threshold, independent replication, training-seed uncertainty, causal triggering, semantic mechanisms, or raw cross-log AP comparison.",
+    "paper_role": "Explicitly post-HOLD secondary evidence only."
+  }
+}

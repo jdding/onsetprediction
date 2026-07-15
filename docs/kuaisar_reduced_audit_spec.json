@@ -1,0 +1,105 @@
+{
+  "schema": "onsetcheck.paper_b_data_spec_r2s47.v1",
+  "contract": "PB_R2S47_KUAISAR_REDUCED_SOURCE_LOCALIZATION",
+  "date": "2026-07-15",
+  "purpose": "Test whether the onset/source-localization audit transfers to the sparse KuaiSAR logging contract without claiming Qilin-equivalent state or semantic evidence.",
+  "datasets": [
+    {
+      "id": "KUAISAR_F2S_PRIMARY_CHRONOLOGICAL",
+      "path": "provenance/kuaisar_feed2search/data/processed/r146_feed_to_search_dataset.parquet",
+      "sha256": "b70a2318b403e7adc1bac090ca224a665b3c01c786b09a70b33fcf7de16d6fbe",
+      "expected_split_rows": {"train": 180000, "validation": 180000, "test": 180000},
+      "expected_test_positives": 673
+    },
+    {
+      "id": "KUAISAR_F2S_SECOND_CHRONOLOGICAL",
+      "path": "provenance/kuaisar_feed2search/data/processed/r148_second_split_dataset.parquet",
+      "sha256": "b85ad2f5d5d4dabc8ed21d76d83d27c6d4acb42b8d4cf72100dfaec0fde2e9bf",
+      "expected_split_rows": {"train": 180000, "validation": 180000, "test": 180000},
+      "expected_test_positives": 680
+    }
+  ],
+  "partition_relationship": "Both chronological partitions are sampled from the same underlying KuaiSAR event log. Their exact allowed-feature test-row overlap must be quantified; the second partition is a temporal/sampling sensitivity check, not an independent dataset replication.",
+  "endpoint": {
+    "anchor": "recommendation event/context",
+    "label": "label_enter: the dataset-provided enter_search_signal on the recommendation anchor; time_to_next_search_min is not used to reconstruct the endpoint",
+    "primary_metric": "average precision",
+    "secondary_metric": "ROC AUC"
+  },
+  "allowed_features": {
+    "frequency": [
+      "past_search_log",
+      "past_rec_log",
+      "past_search_rate",
+      "minutes_since_last_search_log"
+    ],
+    "observable_state": [
+      "past_search_log",
+      "past_rec_log",
+      "past_search_rate",
+      "minutes_since_last_search_log",
+      "recent_rec_30m_log",
+      "recent_search_24h_log",
+      "hour_sin",
+      "hour_cos",
+      "source_profile_max_log"
+    ],
+    "current_context": [
+      "current_positive",
+      "current_cat",
+      "cat_profile_log"
+    ]
+  },
+  "forbidden_features": [
+    "next_search_observed",
+    "next_source",
+    "next_cat",
+    "next_query_id",
+    "time_to_next_search_min"
+  ],
+  "reader": {
+    "family": "XGBoost binary classifier",
+    "selection": "Select one configuration on the full-actual validation split separately for each chronological partition, then freeze it for every control in that partition.",
+    "random_seed": 20260715,
+    "label_permutation_seed": 20260716,
+    "context_shuffle_seed": 20260717,
+    "seed_derivation": "Add the zero-based partition index to label_permutation_seed; add 10 times the partition index plus the split offset to context_shuffle_seed. Model and bootstrap seeds use documented deterministic offsets from random_seed."
+  },
+  "registered_variants": [
+    "frequency_only",
+    "observable_state_only",
+    "current_context_only",
+    "state_plus_context",
+    "state_plus_matched_context_shuffle",
+    "state_plus_context_train_label_permutation"
+  ],
+  "matched_context_shuffle": {
+    "unit": "joint current-context row vector",
+    "matching": "within split by training-derived quartiles of past_search_log and recent_rec_30m_log plus four hour quadrants",
+    "preserves": ["split", "state/activity cell", "joint context marginal within cell"],
+    "breaks": "row-level alignment between current recommendation context and onset label",
+    "minimum_actual_context_change_fraction": 0.5
+  },
+  "feature_provenance": {
+    "builder": "provenance/kuaisar_feed2search/tools/r146_feed_to_search_method_gate.py",
+    "builder_sha256": "1b1cab894a4bfb9d441d962cc594a366cc0df0c904713fa242131c7a3648caa1",
+    "history_rule": "All frequency and observable-state counters are read before the current event and updated only after the anchor row is emitted.",
+    "current_context_rule": "current_positive and current_cat come from the anchor recommendation event; cat_profile_log reads only the pre-anchor category profile.",
+    "label_rule": "label_enter copies the anchor event's enter_search_signal. Future next-search fields are retained only for unrelated provenance analyses and are forbidden here.",
+    "horizon_censoring_rule": "Not applicable to PB-R2S47: the registered endpoint is not reconstructed from time_to_next_search_min."
+  },
+  "uncertainty": {
+    "unit": "user cluster",
+    "bootstrap_iterations": 500,
+    "paired_contrasts": [
+      "observable_state_only - frequency_only",
+      "state_plus_context - observable_state_only",
+      "state_plus_context - state_plus_matched_context_shuffle",
+      "state_plus_context - state_plus_context_train_label_permutation"
+    ]
+  },
+  "claim_boundary": {
+    "permits": "KuaiSAR protocol portability and sparse-log source localization under the frozen scalar state/context surface, with the second partition reported as a sensitivity check.",
+    "forbids": "Qilin-equivalent prior-label, semantic, model-family, causal-trigger, or raw cross-log AP claims."
+  }
+}

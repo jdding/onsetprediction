@@ -65,7 +65,7 @@
     },
     {
       "field": "cross-log calibration",
-      "purpose": "State the role of additional logs without comparing raw AP."
+      "purpose": "State the audit depth supported by additional logs without comparing raw AP."
     }
   ],
   "schema": "r2s_audit.onset_source_localization_card.v1"

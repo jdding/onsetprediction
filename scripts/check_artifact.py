@@ -43,6 +43,7 @@ def main() -> None:
     assert "point direction=8/8" in card["stratified stability"]["value"]
     assert "delta=+0.020 AP" in card["audit sensitivity calibration"]["value"]
     assert "+0.068" in card["query-swap selection stability"]["value"]
+    assert "state-frequency delta AP=+0.016" in card["cross-log calibration"]["value"]
     schema = json.loads((ROOT / "docs/onset_source_localization_card_schema.json").read_text())
     template = read_csv("docs/onset_source_localization_card_template.csv")
     assert schema["schema"] == "r2s_audit.onset_source_localization_card.v1"
@@ -95,7 +96,19 @@ def main() -> None:
     assert abs(delta - 0.02024588126270582) < 1e-12
     assert ci[0] > 0
     diag = {row["diagnostic"]: row for row in read_csv("results/table_source/diagnostic_chain.csv")}
+    approx(diag["KuaiSAR observable state vs frequency"]["delta"], 0.015716)
+    approx(diag["KuaiSAR context vs matched shuffle"]["delta"], 0.011314)
     approx(diag["Qilin behavior+text vs behavior"]["delta"], 0.005, 1e-6)
+    kuaisar = {
+        (row["role"], row["readout"]): row
+        for row in read_csv("results/table_source/kuaisar_reduced_source_localization.csv")
+    }
+    approx(kuaisar[("primary", "state_minus_frequency")]["delta_ap"], 0.015716)
+    approx(kuaisar[("primary", "context_minus_matched_shuffle")]["delta_ap"], 0.011314)
+    nulls = read_csv("results/provenance/kuaisar_label_null_summary.csv")
+    assert len(nulls) == 4
+    assert all(row["replicates"] == "99" for row in nulls)
+    assert all(row["monte_carlo_p"] == "0.010" for row in nulls)
     query = {row["comparison"]: row for row in read_csv("results/table_source/query_surface_controls.csv")}
     approx(query["MRR: slate vs. user recent"]["estimate"], 0.096873)
     approx(query["MRR: slate vs. user recent"]["ci_low"], 0.082782)

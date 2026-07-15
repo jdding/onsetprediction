@@ -8,6 +8,8 @@
   frozen 13,934-anchor Qilin contract.
 - A preregistered semi-synthetic audit-sensitivity calibration with
   matched context-shuffle and stratified readouts.
+- A reduced KuaiSAR scalar source-localization ledger plus its
+  explicitly post-HOLD empirical label-null adjudication.
 - A query-swap selection ledger showing slate-utility direction in
   eligible and ineligible target populations.
 - A fillable onset/source-localization card schema, template, and
