@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""PB-R2S15B: NHP-OAM hardening variants for WSDM risk closure.
+"""Run registered NHP-OAM state-contract variants on the frozen Qilin cohort.
 
-This runner keeps the official NHP-OAM model but builds hardened bridge inputs
-for the exact QILIN_NHP_HISTORY_RICH_TEST population fixed by
-PAPER_B_DATA_SPEC_20260618. It is intended for AutoDL GPU execution after local
-smoke and independent code review.
+The runner preserves the official NHP-OAM model while rebuilding bridge inputs
+under explicit content, timing, and prior-label observability contracts.
 """
 
 from __future__ import annotations

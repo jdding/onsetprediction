@@ -23,8 +23,8 @@
 - Manuscript PDF/source and final rendered figure binaries.
 - Raw Qilin, KuaiSAR, KuaiRS, and OAMD data.
 - GPU run directories, checkpoints, caches, and remote logs.
-- Private correspondence and internal simulated-review notes.
-- Local workspace metadata and agent/tool traces.
+- Private correspondence and internal drafting materials.
+- Local workspace metadata.
 
 The artifact is intended as a reviewer-facing evidence package, not
 as a full private research workspace dump.

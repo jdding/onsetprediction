@@ -1,9 +1,9 @@
 {
   "files": [
     {
-      "bytes": 1305,
+      "bytes": 1279,
       "path": "ARTIFACT_MANIFEST.md",
-      "sha256": "9515ebf7450dbb7380ca4754d7f5dfee7ab4efd046f0a5998db453b14fae35d5"
+      "sha256": "c53634cef20fa768915682a832fe1b95799a45798641b4a70264ea5a60616041"
     },
     {
       "bytes": 947,
@@ -96,9 +96,9 @@
       "sha256": "f3e9f6a69b6d4921a70e4fa66ace66fff6ee082f495292c54297ad9c5c794712"
     },
     {
-      "bytes": 1099,
+      "bytes": 1607,
       "path": "results/method_universe_audit.csv",
-      "sha256": "3a2f30fac448efc2ef7b973697f23dd802e7ef042e68ba156c0dc2d950bdcffe"
+      "sha256": "87b80587cdf85d3ce6de8bf9d2a794a7067829d32ed715323d42989d39eb234d"
     },
     {
       "bytes": 576,
@@ -216,9 +216,9 @@
       "sha256": "4bb6b0aaf06d70732be60f9051a8aa80e00ab29070341ee0320c87a83089edfd"
     },
     {
-      "bytes": 32401,
+      "bytes": 32408,
       "path": "scripts/build_qilin_oamd_bridge.py",
-      "sha256": "7503d43bbeb7539320bd4fc448015befd09b5fd089b20625cf3ed77862dc23e2"
+      "sha256": "b41512d8c8d00ef378e338c95484edd21d130c224eb6afab3a2c790c673538c0"
     },
     {
       "bytes": 8720,
@@ -241,14 +241,14 @@
       "sha256": "c7c7bb15b00c2c9f13520dae0c63400a4eff752d64c6528f5cf5447a4091bae1"
     },
     {
-      "bytes": 32401,
+      "bytes": 32408,
       "path": "scripts/run_pb_r2s11_nhp_oam_full_audit.py",
-      "sha256": "7503d43bbeb7539320bd4fc448015befd09b5fd089b20625cf3ed77862dc23e2"
+      "sha256": "b41512d8c8d00ef378e338c95484edd21d130c224eb6afab3a2c790c673538c0"
     },
     {
-      "bytes": 35219,
+      "bytes": 35129,
       "path": "scripts/run_registered_nhp_oam_audit.py",
-      "sha256": "db26dbd12f6119862e6952893c90dab650bacb800192427cdab033db0518a360"
+      "sha256": "a55dc07a7bb46face36a0f03243de7b98ea94505c52bd66d3f9a8af170d5172e"
     },
     {
       "bytes": 397,
@@ -276,9 +276,9 @@
     "raw user logs and external datasets",
     "GPU checkpoints and remote run logs",
     "private correspondence",
-    "local workspace metadata and agent traces"
+    "local workspace metadata"
   ],
-  "package_fingerprint": "58a4b49008e3ede5267b5463fbca3ba8c44c5a2e0398e8481d61c1a353906bd8",
+  "package_fingerprint": "bf187df37f10881aca1ea756cf70a151adc387ac64848dd05010d412d7dc1061",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"

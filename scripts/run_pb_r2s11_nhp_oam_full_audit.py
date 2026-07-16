@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PB-R2S11a: full NHP-OAM audit wrapper for R2S audit.
+"""Build and run the registered Qilin-to-NHP-OAM audit bridge.
 
 This is a wrapper around the official NHP-OAM OAMD Dataset/model code. It
 formats Qilin feed-to-search artifacts into the official input layout, imports
