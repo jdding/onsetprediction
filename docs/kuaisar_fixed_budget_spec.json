@@ -1,0 +1,85 @@
+{
+  "schema": "onsetcheck.paper_b_data_spec_r2s49.v1",
+  "contract": "PB_R2S49_KUAISAR_FIXED_BUDGET_DECISION_AUDIT",
+  "date": "2026-07-20",
+  "effort_profile": {
+    "name": "standard",
+    "reason": "This is a new paper-facing decision readout over a frozen model and data contract."
+  },
+  "purpose": "Translate the frozen KuaiSAR onset scores into fixed-budget targeting quality without changing the R2S47 models, features, splits, or endpoint.",
+  "source_contract": {
+    "data_spec": "PAPER_B_DATA_SPEC_R2S47_20260715.json",
+    "data_spec_sha256": "65d39283e2448fb8af984425c8904900cb575ea32cd18c2cb8e25e335253c144",
+    "runner": "scripts/run_pb_r2s47b_kuaisar_reduced_audit.py",
+    "runner_sha256": "ba7752ea826d3bad73b43d9947ddb2935f5c10769d0bcafb42480faf13366152",
+    "frozen_result": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+    "frozen_result_sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74",
+    "label_null_adjudication": "reports/pb_r2s47c/PB_R2S47C_LABEL_NULL_ADJUDICATION.json",
+    "label_null_adjudication_sha256": "5225de820dc59c9178dbe15433b86df9e6babdbc9f8410124269225bc4fc4d70",
+    "score_export_dir": "reports/pb_r2s49_score_exports",
+    "score_manifest": "reports/pb_r2s49_score_exports/PB_R2S49_SCORE_EXPORT_MANIFEST.json"
+  },
+  "partitions": [
+    {
+      "id": "KUAISAR_F2S_PRIMARY_CHRONOLOGICAL",
+      "role": "primary",
+      "expected_rows": 180000,
+      "expected_positives": 673
+    },
+    {
+      "id": "KUAISAR_F2S_SECOND_CHRONOLOGICAL",
+      "role": "dependent_sensitivity",
+      "expected_rows": 180000,
+      "expected_positives": 680
+    }
+  ],
+  "budgets": [0.005, 0.01, 0.03, 0.05],
+  "primary_budget": 0.01,
+  "variants": [
+    "frequency_only",
+    "observable_state_only",
+    "state_plus_context",
+    "state_plus_matched_context_shuffle"
+  ],
+  "contrasts": [
+    {
+      "id": "observable_state_minus_frequency",
+      "left": "observable_state_only",
+      "right": "frequency_only",
+      "role": "registered_primary"
+    },
+    {
+      "id": "aligned_context_minus_matched_shuffle",
+      "left": "state_plus_context",
+      "right": "state_plus_matched_context_shuffle",
+      "role": "descriptive_source_localization"
+    }
+  ],
+  "selection": {
+    "rule": "Target ceil(budget * test_rows) anchors by descending frozen score.",
+    "tie_policy": "Include all rows above the boundary score and fractionally allocate the boundary tie block so its expected selected mass equals the target. Apply the same rule to every user-cluster bootstrap draw.",
+    "metrics": ["precision", "recall", "lift_over_prevalence"]
+  },
+  "uncertainty": {
+    "unit": "user cluster",
+    "bootstrap_iterations": 500,
+    "seed": 20260720,
+    "method": "Resample users with replacement; preserve all anchors per sampled user and evaluate the same fixed score ordering at each weighted budget."
+  },
+  "promotion_gate": {
+    "registered_primary": "At the 1% budget, observable_state_only minus frequency_only has a positive paired user-cluster precision CI on the primary partition and a positive point difference on the dependent sensitivity partition.",
+    "required_support": [
+      "Every score export exactly matches the frozen R2S47 row and positive counts.",
+      "Every requested score column is finite and aligned to unique anchor fingerprints.",
+      "The fixed-score AP and AUC values reproduce the frozen R2S47 report.",
+      "All reported precision, recall, and lift values are finite."
+    ],
+    "paper_use_if_pass": "Report fixed-budget targeting quality as a decision interpretation of KuaiSAR learnability. Do not claim online utility or economic value.",
+    "paper_use_if_hold": "Keep the analysis internal and retain the existing AP/AUC learnability claim without a deployment interpretation."
+  },
+  "source_verdict_boundary": "The R2S47B overall HOLD remains unchanged because its single-draw label-permutation heuristic failed. R2S49 reuses only the frozen state-versus-frequency scores after R2S47C established separation from two 99-replicate label-null families; it cannot rewrite the R2S47B verdict.",
+  "claim_boundary": {
+    "permits": "Fixed-budget offline targeting quality for frozen KuaiSAR readers under the registered sparse-transition contract.",
+    "forbids": "Online intervention benefit, economic utility, causal feed triggering, independent cross-platform replication, or threshold selection after viewing test results."
+  }
+}

@@ -3,6 +3,9 @@
 Anonymous reviewer artifact for *Recommendation-to-Search Onset Is
 Learnable but State-Contract Sensitive*.
 
+Anonymous review mirror:
+`https://anonymous.4open.science/r/onsetprediction-53ED/`.
+
 Recommendation-to-search (R-to-S) systems often evaluate what query
 or item should be produced after recommendation exposure. This work
 first audits the upstream transition: whether search onset is
@@ -62,8 +65,9 @@ The smoke test normally completes in a few seconds on a CPU.
 | Is the effect architecture-specific? | `results/table_source/paper_b_r2s42_transparent_contract_probe.csv` | Transparent official-versus-strict readers |
 | Is it stable across user/history regimes? | `results/table_source/paper_b_r2s43_history_activity_stability.csv` | Preregistered stratified contrasts |
 | Can the audit recover a known effect? | `results/table_source/paper_b_r2s44_audit_sensitivity_calibration.csv` | Matched semi-synthetic positive control |
+| Does sparse-log learnability support fixed-budget prioritization? | `results/table_source/kuaisar_fixed_budget_metrics.csv` and `kuaisar_fixed_budget_contrasts.csv` | Registered offline precision, recall, and lift curves |
 | What survives on the query surface? | `results/table_source/query_surface_controls.csv`, `query_swap_selection_stability.csv`, and `semantic_hardening_ledger.csv` | Query utility, selection stability, and bounded semantic attribution |
-| Which methods were eligible for direct audit? | `results/method_universe_audit.csv` | No-year-limit endpoint/code/contract screen |
+| Which methods were eligible for direct audit? | `docs/method_universe_protocol.md`, `results/method_screening_ledger.jsonl`, and `results/method_universe_audit.csv` | No-year-limit retrieval, candidate decisions, and endpoint/code/contract screen |
 | How should a result be reported? | `results/table_source/onset_source_localization_card.csv` | Populated audit card linking scores to contracts and controls |
 
 Figure source data are under `results/figure_source/`.
@@ -127,7 +131,9 @@ before model evaluation is accepted.
 The no-year-limit method screen identified one published, runnable
 direct-onset target with a rebuildable state contract; adjacent
 sequence and query-surface methods are included only in their stated
-diagnostic roles. KuaiSAR provides reduced scalar source
+diagnostic roles. The complete screening protocol and candidate
+ledger are in `docs/method_universe_protocol.md` and
+`results/method_screening_ledger.jsonl`. KuaiSAR provides reduced scalar source
 localization, while the richer prior-label and semantic audit is
 performed on Qilin.
 

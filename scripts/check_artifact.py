@@ -109,6 +109,28 @@ def main() -> None:
     assert len(nulls) == 4
     assert all(row["replicates"] == "99" for row in nulls)
     assert all(row["monte_carlo_p"] == "0.010" for row in nulls)
+    budget_metrics = {
+        (row["role"], row["variant"], row["budget"]): row
+        for row in read_csv("results/table_source/kuaisar_fixed_budget_metrics.csv")
+    }
+    primary_frequency = budget_metrics[("primary", "frequency_only", "0.01")]
+    primary_state = budget_metrics[("primary", "observable_state_only", "0.01")]
+    approx(primary_frequency["precision"], 0.020000)
+    approx(primary_state["precision"], 0.055000)
+    approx(primary_state["recall"], 0.147103)
+    budget_contrasts = {
+        (row["role"], row["contrast"], row["budget"]): row
+        for row in read_csv("results/table_source/kuaisar_fixed_budget_contrasts.csv")
+    }
+    primary_budget_delta = budget_contrasts[
+        ("primary", "observable_state_minus_frequency", "0.01")
+    ]
+    approx(primary_budget_delta["precision_delta"], 0.035000)
+    assert float(primary_budget_delta["precision_delta_ci_low"]) > 0
+    dependent_budget_delta = budget_contrasts[
+        ("dependent_sensitivity", "observable_state_minus_frequency", "0.01")
+    ]
+    assert float(dependent_budget_delta["precision_delta"]) > 0
     query = {row["comparison"]: row for row in read_csv("results/table_source/query_surface_controls.csv")}
     approx(query["MRR: slate vs. user recent"]["estimate"], 0.096873)
     approx(query["MRR: slate vs. user recent"]["ci_low"], 0.082782)
@@ -147,6 +169,18 @@ def main() -> None:
     assert fixture["results"]["unresolved_prior_label_slots"] == 2
     method_rows = read_csv("results/method_universe_audit.csv")
     assert any(row["method_or_family"] == "NHP-OAM" and "audited" in row["artifact_decision"] for row in method_rows)
+    ledger_rows = [
+        json.loads(line)
+        for line in (ROOT / "results/method_screening_ledger.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    assert len(ledger_rows) == 30
+    primary_targets = [
+        row for row in ledger_rows
+        if row["decision"] == "main_direct_onset_target"
+    ]
+    assert [row["id"] for row in primary_targets] == ["nhp_oam"]
+    assert (ROOT / "docs/method_universe_protocol.md").is_file()
     print("ARTIFACT_SMOKE_PASS")
 
 
