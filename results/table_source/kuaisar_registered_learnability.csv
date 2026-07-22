@@ -1,5 +1,3 @@
 partition,role,readout,n_test,positives,main_ap,reference_ap,delta_ap,ci_low,ci_high
 KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,primary,state_minus_frequency,180000,673,0.026297,0.010582,0.015716,0.010808,0.022370
-KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,primary,context_minus_matched_shuffle,180000,673,0.035628,0.024314,0.011314,0.005410,0.021133
 KUAISAR_F2S_SECOND_CHRONOLOGICAL,dependent sensitivity,state_minus_frequency,180000,680,0.032747,0.011358,0.021389,0.012428,0.033343
-KUAISAR_F2S_SECOND_CHRONOLOGICAL,dependent sensitivity,context_minus_matched_shuffle,180000,680,0.037119,0.027740,0.009379,0.003744,0.016604

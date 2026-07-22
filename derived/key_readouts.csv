@@ -1,5 +1,6 @@
 readout,n,point,reference,delta,ci95
 KuaiSAR observable state vs frequency,180000,0.026297,0.010582,0.015716,"[0.010808, 0.022370]"
 Qilin rich state vs prior,28363,0.360000,0.291000,0.070000,"[0.005000, 0.132000]"
-KuaiSAR context vs matched shuffle,180000,0.035628,0.024314,0.011314,"[0.005410, 0.021133]"
+KuaiSAR cardinality vs matched cardinality shuffle,180000,0.053905,0.027379,0.026526,"[0.018031, 0.038965]"
+KuaiSAR context vs exact-cardinality shuffle,180000,0.058549,0.054120,0.004428,"[-0.003762, 0.012247]"
 Qilin behavior+text vs behavior,28363,0.364000,0.359000,0.005000,"[-0.011000, 0.021000]"

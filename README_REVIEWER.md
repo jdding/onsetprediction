@@ -14,8 +14,9 @@ Expected markers are `BRIDGE_FIXTURE_PASS` and
 1. `derived/key_readouts.csv` for the compact result index;
 2. `derived/model_contract_ladder_compact.csv` for the Qilin
    official-versus-strict evidence chain;
-3. `results/table_source/kuaisar_reduced_source_localization.csv`
-   for the reduced cross-log audit; and
+3. `results/table_source/kuaisar_registered_learnability.csv` and
+   `kuaisar_delivery_policy_controls.csv` for the reduced cross-log
+   audit; and
 4. `results/table_source/onset_source_localization_card.csv` for the
    filled reporting unit.
 

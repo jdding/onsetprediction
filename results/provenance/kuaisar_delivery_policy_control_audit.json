@@ -1,0 +1,1140 @@
+{
+  "bootstrap_iterations": 2000,
+  "cardinality_input": {
+    "checks": {
+      "builder_hash_matches_provenance": true,
+      "expected_groups_match": true,
+      "output_hash_matches_provenance": true,
+      "source_hash_matches_spec": true,
+      "spec_hash_matches_provenance": true
+    },
+    "path": "provenance/kuaisar_feed2search/data/processed/pb_r2s50_synchronized_recommendation_group_cardinality.parquet",
+    "provenance": "provenance/kuaisar_feed2search/data/processed/pb_r2s50_synchronized_recommendation_group_cardinality.provenance.json",
+    "provenance_sha256": "f29daaa85cdf79f876cbb37deecd47973ce58943a8b5687048ac11a7ef36f49c",
+    "sha256": "9bc50d3b6c3fe92fa4edc0a2e128f77fd645930f018b231d2a73ef3fa680adb9",
+    "summary": {
+      "keys_unique": true,
+      "maximum": 12,
+      "minimum": 1,
+      "multi_item_group_fraction": 0.9063285365097945,
+      "quantiles": {
+        "0.0": 1.0,
+        "0.25": 4.0,
+        "0.5": 5.0,
+        "0.75": 6.0,
+        "0.9": 6.0,
+        "0.95": 6.0,
+        "0.99": 7.0,
+        "1.0": 12.0
+      },
+      "unique_groups": 1626632
+    }
+  },
+  "claim_boundary": "This post-hoc sensitivity can localize KuaiSAR onset signal to observable state, synchronized recommendation-group cardinality, and a stricter current-context residual. It does not identify a causal effect of cardinality or recommendation content, establish native slate size, provide an independent second-platform replication, or alter the Qilin/NHP result.",
+  "contract": "PB_R2S50_KUAISAR_DELIVERY_POLICY_CONTROL",
+  "data_spec": "PAPER_B_DATA_SPEC_R2S50_20260722.json",
+  "data_spec_sha256": "3a1ae6e32b161f3786b68cbfa53e02089076903560d7f314cb9f1e0387b77b85",
+  "date": "2026-07-22",
+  "decision": {
+    "cardinality_established": true,
+    "context_residual_class": "BOUNDED",
+    "context_residual_survives": false,
+    "integrity_pass": true,
+    "paper_action": "integrate the policy step and report the context residual as directional but bounded",
+    "status": "PROMOTE_DELIVERY_POLICY_CONTEXT_BOUNDED"
+  },
+  "evidence_class": "post-hoc sensitivity motivated by an external cardinality audit; confirmation design frozen before the multi-seed run",
+  "frozen_r2s47_result": {
+    "path": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+    "sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74"
+  },
+  "mode": "full",
+  "partitions": [
+    {
+      "dataset_id": "KUAISAR_F2S_PRIMARY_CHRONOLOGICAL",
+      "ensemble_metrics": {
+        "observable_state_H": {
+          "ap": 0.02767532440055733,
+          "auc": 0.7911402870983587,
+          "p_at_0.01": 0.052222222222222225
+        },
+        "state_cardinality_context_HnC": {
+          "ap": 0.058548785882457696,
+          "auc": 0.8550407938891813,
+          "p_at_0.01": 0.09
+        },
+        "state_cardinality_matched_context_shuffle_HnC_null": {
+          "ap": 0.05412039059410334,
+          "auc": 0.8474273313004672,
+          "p_at_0.01": 0.085
+        },
+        "state_plus_cardinality_Hn": {
+          "ap": 0.05390460261504981,
+          "auc": 0.844979268740394,
+          "p_at_0.01": 0.08777777777777777
+        },
+        "state_plus_shuffled_cardinality_Hn_null": {
+          "ap": 0.027378527659854636,
+          "auc": 0.7913514903348677,
+          "p_at_0.01": 0.05388888888888889
+        }
+      },
+      "frozen_observable_state_reproduction_delta_ap": 0.0,
+      "group_unit_robustness": {
+        "aggregation": "max group label and mean group score",
+        "contrast_point_delta_ap": {
+          "cardinality_alignment": 0.024310719712682637,
+          "cardinality_minus_state": 0.024036116478366717,
+          "context_alignment_given_cardinality": 0.004271379274898998
+        },
+        "groups": 139163,
+        "metrics": {
+          "observable_state_H": {
+            "ap": 0.03193688073803936,
+            "auc": 0.7894868047062433,
+            "p_at_0.01": 0.0617816091954023
+          },
+          "state_cardinality_context_HnC": {
+            "ap": 0.06036858962430583,
+            "auc": 0.8459641909083032,
+            "p_at_0.01": 0.10057471264367816
+          },
+          "state_cardinality_matched_context_shuffle_HnC_null": {
+            "ap": 0.05609721034940683,
+            "auc": 0.8397835759789081,
+            "p_at_0.01": 0.09698275862068965
+          },
+          "state_plus_cardinality_Hn": {
+            "ap": 0.05597299721640608,
+            "auc": 0.8373060754088979,
+            "p_at_0.01": 0.09985632183908046
+          },
+          "state_plus_shuffled_cardinality_Hn_null": {
+            "ap": 0.03166227750372344,
+            "auc": 0.7897662249360613,
+            "p_at_0.01": 0.0610632183908046
+          }
+        },
+        "mixed_label_group_fraction": 0.0010778727104187177,
+        "mixed_label_groups": 150,
+        "positives": 671,
+        "row_anchors": 180000
+      },
+      "integrity_checks": {
+        "cardinality_null_valid": true,
+        "context_null_valid": true,
+        "finite_metrics": true,
+        "join_coverage_exact": true,
+        "observable_state_reproduced": true,
+        "score_bank_complete": true
+      },
+      "join_audit": {
+        "coverage": 1.0,
+        "maximum": 12,
+        "minimum": 1,
+        "missing": 0,
+        "multi_item_anchor_fraction": 0.9792462962962963,
+        "rows": 540000
+      },
+      "paired_seed_rows": [
+        20260715,
+        20260722,
+        20260723,
+        20260724,
+        20260725
+      ],
+      "path": "provenance/kuaisar_feed2search/data/processed/r146_feed_to_search_dataset.parquet",
+      "population_role": "primary confirmation population",
+      "positives": {
+        "test": 673,
+        "train": 808,
+        "validation": 792
+      },
+      "rows": {
+        "test": 180000,
+        "train": 180000,
+        "validation": 180000
+      },
+      "selected_config_reused": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.035,
+        "max_depth": 4,
+        "min_child_weight": 8,
+        "n_estimators": 220,
+        "reg_lambda": 3.0,
+        "subsample": 0.85
+      },
+      "sha256": "b70a2318b403e7adc1bac090ca224a665b3c01c786b09a70b33fcf7de16d6fbe",
+      "shuffle_audits": [
+        {
+          "base_seed": 20260715,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6839444444444445,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123110
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6817222222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122710
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6635722222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119443
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990222222222223,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179824
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9986388888888889,
+              "cells": 483,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9998777777777778,
+              "rows": 180000,
+              "rows_reassigned": 179978,
+              "rows_with_actual_context_change": 179755
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990333333333333,
+              "cells": 460,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999166666666667,
+              "rows": 180000,
+              "rows_reassigned": 179985,
+              "rows_with_actual_context_change": 179826
+            }
+          },
+          "model_seed": 20260715
+        },
+        {
+          "base_seed": 20260722,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6828833333333333,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122919
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6817944444444445,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122723
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6631166666666667,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119361
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990611111111111,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179831
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9984833333333333,
+              "cells": 483,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9998777777777778,
+              "rows": 180000,
+              "rows_reassigned": 179978,
+              "rows_with_actual_context_change": 179727
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990666666666667,
+              "cells": 460,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999166666666667,
+              "rows": 180000,
+              "rows_reassigned": 179985,
+              "rows_with_actual_context_change": 179832
+            }
+          },
+          "model_seed": 20260722
+        },
+        {
+          "base_seed": 20260723,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6821777777777778,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122792
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6841722222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123151
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6647166666666666,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119649
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9989444444444444,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179810
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9986055555555555,
+              "cells": 483,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9998777777777778,
+              "rows": 180000,
+              "rows_reassigned": 179978,
+              "rows_with_actual_context_change": 179749
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9989388888888889,
+              "cells": 460,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999166666666667,
+              "rows": 180000,
+              "rows_reassigned": 179985,
+              "rows_with_actual_context_change": 179809
+            }
+          },
+          "model_seed": 20260723
+        },
+        {
+          "base_seed": 20260724,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6845888888888889,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123226
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6820277777777778,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122765
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6636277777777778,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119453
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990666666666667,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179832
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9985611111111111,
+              "cells": 483,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9998777777777778,
+              "rows": 180000,
+              "rows_reassigned": 179978,
+              "rows_with_actual_context_change": 179741
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9989888888888889,
+              "cells": 460,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999166666666667,
+              "rows": 180000,
+              "rows_reassigned": 179985,
+              "rows_with_actual_context_change": 179818
+            }
+          },
+          "model_seed": 20260724
+        },
+        {
+          "base_seed": 20260725,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6821222222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122782
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6828722222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122917
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6648666666666667,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119676
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9991277777777777,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179843
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9986777777777778,
+              "cells": 483,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9998777777777778,
+              "rows": 180000,
+              "rows_reassigned": 179978,
+              "rows_with_actual_context_change": 179762
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990444444444444,
+              "cells": 460,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999166666666667,
+              "rows": 180000,
+              "rows_reassigned": 179985,
+              "rows_with_actual_context_change": 179828
+            }
+          },
+          "model_seed": 20260725
+        }
+      ],
+      "test_prevalence": 0.003738888888888889,
+      "test_users": 9846,
+      "uncertainty": {
+        "cardinality_alignment": {
+          "ensemble_point_delta_ap": 0.026526074955195177,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_plus_cardinality_Hn",
+          "nested_random_seed_ci95": [
+            0.018030962431162322,
+            0.03896489649702598
+          ],
+          "nested_random_seed_mean": 0.027815375906724046,
+          "right": "state_plus_shuffled_cardinality_Hn_null",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.028593912095445834,
+          "single_seed_delta_mean": 0.026857817968583574,
+          "single_seed_delta_min": 0.024861314548391966,
+          "single_seed_delta_std": 0.0014406265758040934,
+          "unit": "user cluster plus random paired seed row",
+          "users": 9846
+        },
+        "cardinality_minus_state": {
+          "ensemble_point_delta_ap": 0.02622927821449248,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_plus_cardinality_Hn",
+          "nested_random_seed_ci95": [
+            0.017878890012866792,
+            0.038228937027338976
+          ],
+          "nested_random_seed_mean": 0.027337006310545562,
+          "right": "observable_state_H",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.02762764757565738,
+          "single_seed_delta_mean": 0.026472872310494288,
+          "single_seed_delta_min": 0.02447582649786022,
+          "single_seed_delta_std": 0.001189348580244037,
+          "unit": "user cluster plus random paired seed row",
+          "users": 9846
+        },
+        "context_alignment_given_cardinality": {
+          "ensemble_point_delta_ap": 0.004428395288354356,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_cardinality_context_HnC",
+          "nested_random_seed_ci95": [
+            -0.003761823692132096,
+            0.012247404995606136
+          ],
+          "nested_random_seed_mean": 0.004326213686472731,
+          "right": "state_cardinality_matched_context_shuffle_HnC_null",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.007727046105598566,
+          "single_seed_delta_mean": 0.004322880159872808,
+          "single_seed_delta_min": 0.00030512778285262526,
+          "single_seed_delta_std": 0.0028291131969681474,
+          "unit": "user cluster plus random paired seed row",
+          "users": 9846
+        }
+      }
+    },
+    {
+      "dataset_id": "KUAISAR_F2S_SECOND_CHRONOLOGICAL",
+      "ensemble_metrics": {
+        "observable_state_H": {
+          "ap": 0.028715940207369384,
+          "auc": 0.760687392568002,
+          "p_at_0.01": 0.05611111111111111
+        },
+        "state_cardinality_context_HnC": {
+          "ap": 0.06597290464664035,
+          "auc": 0.8285527064662581,
+          "p_at_0.01": 0.09777777777777778
+        },
+        "state_cardinality_matched_context_shuffle_HnC_null": {
+          "ap": 0.0637335984029721,
+          "auc": 0.8228328751754996,
+          "p_at_0.01": 0.095
+        },
+        "state_plus_cardinality_Hn": {
+          "ap": 0.06142263269095584,
+          "auc": 0.8215423790528927,
+          "p_at_0.01": 0.09277777777777778
+        },
+        "state_plus_shuffled_cardinality_Hn_null": {
+          "ap": 0.027834148473422568,
+          "auc": 0.7599414331592551,
+          "p_at_0.01": 0.05555555555555555
+        }
+      },
+      "frozen_observable_state_reproduction_delta_ap": 0.0,
+      "group_unit_robustness": {
+        "aggregation": "max group label and mean group score",
+        "contrast_point_delta_ap": {
+          "cardinality_alignment": 0.029401852147227042,
+          "cardinality_minus_state": 0.02851463687809022,
+          "context_alignment_given_cardinality": 0.0021994084478176718
+        },
+        "groups": 147118,
+        "metrics": {
+          "observable_state_H": {
+            "ap": 0.03434701305527091,
+            "auc": 0.7593273154598071,
+            "p_at_0.01": 0.06589673913043478
+          },
+          "state_cardinality_context_HnC": {
+            "ap": 0.06726314497293183,
+            "auc": 0.8208248113837004,
+            "p_at_0.01": 0.109375
+          },
+          "state_cardinality_matched_context_shuffle_HnC_null": {
+            "ap": 0.06506373652511416,
+            "auc": 0.8167342604298662,
+            "p_at_0.01": 0.10394021739130435
+          },
+          "state_plus_cardinality_Hn": {
+            "ap": 0.06286164993336113,
+            "auc": 0.8155333946731811,
+            "p_at_0.01": 0.10529891304347826
+          },
+          "state_plus_shuffled_cardinality_Hn_null": {
+            "ap": 0.03345979778613409,
+            "auc": 0.7589309236985626,
+            "p_at_0.01": 0.06657608695652174
+          }
+        },
+        "mixed_label_group_fraction": 0.0009652115988526217,
+        "mixed_label_groups": 142,
+        "positives": 677,
+        "row_anchors": 180000
+      },
+      "integrity_checks": {
+        "cardinality_null_valid": true,
+        "context_null_valid": true,
+        "finite_metrics": true,
+        "join_coverage_exact": true,
+        "observable_state_reproduced": true,
+        "score_bank_complete": true
+      },
+      "join_audit": {
+        "coverage": 1.0,
+        "maximum": 12,
+        "minimum": 1,
+        "missing": 0,
+        "multi_item_anchor_fraction": 0.9799888888888889,
+        "rows": 540000
+      },
+      "paired_seed_rows": [
+        20260715,
+        20260722,
+        20260723,
+        20260724,
+        20260725
+      ],
+      "path": "provenance/kuaisar_feed2search/data/processed/r148_second_split_dataset.parquet",
+      "population_role": "dependent chronological sensitivity population",
+      "positives": {
+        "test": 680,
+        "train": 785,
+        "validation": 758
+      },
+      "rows": {
+        "test": 180000,
+        "train": 180000,
+        "validation": 180000
+      },
+      "selected_config_reused": {
+        "colsample_bytree": 0.9,
+        "learning_rate": 0.045,
+        "max_depth": 3,
+        "min_child_weight": 10,
+        "n_estimators": 180,
+        "reg_lambda": 1.0,
+        "subsample": 0.9
+      },
+      "sha256": "b85ad2f5d5d4dabc8ed21d76d83d27c6d4acb42b8d4cf72100dfaec0fde2e9bf",
+      "shuffle_audits": [
+        {
+          "base_seed": 20260715,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6834888888888889,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123028
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6836444444444445,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123056
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.66075,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 118935
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990444444444444,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999333333333333,
+              "rows": 180000,
+              "rows_reassigned": 179988,
+              "rows_with_actual_context_change": 179828
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9985944444444445,
+              "cells": 476,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999,
+              "rows": 180000,
+              "rows_reassigned": 179982,
+              "rows_with_actual_context_change": 179747
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9991444444444444,
+              "cells": 453,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179846
+            }
+          },
+          "model_seed": 20260716
+        },
+        {
+          "base_seed": 20260722,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6812277777777778,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122621
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6857888888888889,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123442
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6597444444444445,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 118754
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9991055555555556,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999333333333333,
+              "rows": 180000,
+              "rows_reassigned": 179988,
+              "rows_with_actual_context_change": 179839
+            },
+            "train": {
+              "actual_context_change_fraction": 0.99865,
+              "cells": 476,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999,
+              "rows": 180000,
+              "rows_reassigned": 179982,
+              "rows_with_actual_context_change": 179757
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990944444444444,
+              "cells": 453,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179837
+            }
+          },
+          "model_seed": 20260723
+        },
+        {
+          "base_seed": 20260723,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6835833333333333,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123045
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6849555555555555,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123292
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6597555555555555,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 118756
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990555555555556,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999333333333333,
+              "rows": 180000,
+              "rows_reassigned": 179988,
+              "rows_with_actual_context_change": 179830
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9985555555555555,
+              "cells": 476,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999,
+              "rows": 180000,
+              "rows_reassigned": 179982,
+              "rows_with_actual_context_change": 179740
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990888888888889,
+              "cells": 453,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179836
+            }
+          },
+          "model_seed": 20260724
+        },
+        {
+          "base_seed": 20260724,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6846,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123228
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6837555555555556,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123076
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6618888888888889,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119140
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9990444444444444,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999333333333333,
+              "rows": 180000,
+              "rows_reassigned": 179988,
+              "rows_with_actual_context_change": 179828
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9984555555555555,
+              "cells": 476,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999,
+              "rows": 180000,
+              "rows_reassigned": 179982,
+              "rows_with_actual_context_change": 179722
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9990777777777777,
+              "cells": 453,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179834
+            }
+          },
+          "model_seed": 20260725
+        },
+        {
+          "base_seed": 20260725,
+          "cardinality_null": {
+            "test": {
+              "actual_value_change_fraction": 0.6817777777777778,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 122720
+            },
+            "train": {
+              "actual_value_change_fraction": 0.6858888888888889,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 123460
+            },
+            "validation": {
+              "actual_value_change_fraction": 0.6617722222222222,
+              "cells": 48,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_marginal_preserved": true,
+              "reassigned_fraction": 1.0,
+              "rows": 180000,
+              "rows_reassigned": 180000,
+              "rows_with_actual_value_change": 119119
+            }
+          },
+          "context_null": {
+            "test": {
+              "actual_context_change_fraction": 0.9989055555555556,
+              "cells": 461,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999333333333333,
+              "rows": 180000,
+              "rows_reassigned": 179988,
+              "rows_with_actual_context_change": 179803
+            },
+            "train": {
+              "actual_context_change_fraction": 0.9985388888888889,
+              "cells": 476,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999,
+              "rows": 180000,
+              "rows_reassigned": 179982,
+              "rows_with_actual_context_change": 179737
+            },
+            "validation": {
+              "actual_context_change_fraction": 0.9991444444444444,
+              "cells": 453,
+              "donor_cardinality_mismatch_rows": 0,
+              "donor_cell_mismatch_rows": 0,
+              "per_cell_joint_marginal_preserved": true,
+              "reassigned_fraction": 0.9999444444444444,
+              "rows": 180000,
+              "rows_reassigned": 179990,
+              "rows_with_actual_context_change": 179846
+            }
+          },
+          "model_seed": 20260726
+        }
+      ],
+      "test_prevalence": 0.003777777777777778,
+      "test_users": 10792,
+      "uncertainty": {
+        "cardinality_alignment": {
+          "ensemble_point_delta_ap": 0.03358848421753327,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_plus_cardinality_Hn",
+          "nested_random_seed_ci95": [
+            0.022973718268746727,
+            0.0461380001138341
+          ],
+          "nested_random_seed_mean": 0.033465852800595955,
+          "right": "state_plus_shuffled_cardinality_Hn_null",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.034989256431000364,
+          "single_seed_delta_mean": 0.03256263454755314,
+          "single_seed_delta_min": 0.031071139973617955,
+          "single_seed_delta_std": 0.0015339949260676296,
+          "unit": "user cluster plus random paired seed row",
+          "users": 10792
+        },
+        "cardinality_minus_state": {
+          "ensemble_point_delta_ap": 0.03270669248358646,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_plus_cardinality_Hn",
+          "nested_random_seed_ci95": [
+            0.020512679084462592,
+            0.04603205342401318
+          ],
+          "nested_random_seed_mean": 0.0323330615708826,
+          "right": "observable_state_H",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.03518002562436439,
+          "single_seed_delta_mean": 0.03156614851738242,
+          "single_seed_delta_min": 0.027671842316017603,
+          "single_seed_delta_std": 0.0027953730976476372,
+          "unit": "user cluster plus random paired seed row",
+          "users": 10792
+        },
+        "context_alignment_given_cardinality": {
+          "ensemble_point_delta_ap": 0.0022393062436682487,
+          "iterations_finite": 2000,
+          "iterations_requested": 2000,
+          "left": "state_cardinality_context_HnC",
+          "nested_random_seed_ci95": [
+            -0.006525375273557107,
+            0.015805156756673416
+          ],
+          "nested_random_seed_mean": 0.005146011948656166,
+          "right": "state_cardinality_matched_context_shuffle_HnC_null",
+          "seed_rows": 5,
+          "single_seed_delta_max": 0.00918456096936962,
+          "single_seed_delta_mean": 0.0051007108046522654,
+          "single_seed_delta_min": -0.0020425765413520924,
+          "single_seed_delta_std": 0.005230685810011622,
+          "unit": "user cluster plus random paired seed row",
+          "users": 10792
+        }
+      }
+    }
+  ],
+  "run_gate": {
+    "builder_sha256": "f3ee9b980f7a25ca26bafe1c161496570d51787e6184a1c9fa2704ad91266577",
+    "checks": {
+      "batch_ready": true,
+      "independent_review_pass": true,
+      "minimal_bundle_ready": true,
+      "no_blocking_mismatches": true,
+      "review_json_pass": true,
+      "reviewed_hashes_match": true
+    },
+    "frozen_r2s47_result_sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74",
+    "runner_sha256": "b6939567ae33b701acf438bd26497d78ee5c6d27b7efac3783853a458b48e3b4",
+    "spec_sha256": "3a1ae6e32b161f3786b68cbfa53e02089076903560d7f314cb9f1e0387b77b85",
+    "status": "PASS_PB_R2S50_FULL_RUN_GATE",
+    "tests_sha256": "4d9d022f1e2bfb5e1c9d7c4e6d55f88f33a5e219648f69ba0060597eb1676a0c"
+  },
+  "runtime_seconds": 101.59648013114929,
+  "schema": "onsetcheck.pb_r2s50_delivery_policy_control_audit.v1"
+}

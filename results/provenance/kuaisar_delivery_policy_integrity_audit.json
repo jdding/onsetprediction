@@ -1,0 +1,48 @@
+{
+  "schema": "axiomdesk.experiment_integrity_audit.v1",
+  "project": "OnsetCheck",
+  "experiment_id": "PB-R2S50",
+  "date": "2026-07-22",
+  "overall_verdict": "PASS_FOR_BOUNDED_PROMOTION",
+  "integrity_status": "pass",
+  "promotion_status": "PROMOTE_DELIVERY_POLICY_CONTEXT_BOUNDED",
+  "evaluation_type": "real_gt_observational_offline_sensitivity",
+  "blockers": [],
+  "checks": {
+    "source_and_dataset_hashes": "PASS",
+    "row_and_positive_counts": "PASS",
+    "cardinality_reconstruction": "PASS_EXACT",
+    "score_export_keys_shapes_and_finiteness": "PASS",
+    "ensemble_reconstruction_max_error": 0.0,
+    "metric_recomputation_max_error": 1e-16,
+    "nested_bootstrap_recomputation_max_error": 0.0,
+    "frozen_observable_state_reproduction": "PASS_EXACT",
+    "null_preservation_and_change_thresholds": "PASS",
+    "unit_and_adversarial_tests": "PASS_11_OF_11"
+  },
+  "primary_contrasts": {
+    "cardinality_minus_state": {
+      "delta_ap": 0.02622927821449248,
+      "ci95": [0.017878890012866792, 0.038228937027338976],
+      "group_unit_delta_ap": 0.024036116478366717
+    },
+    "cardinality_alignment": {
+      "delta_ap": 0.026526074955195177,
+      "ci95": [0.018030962431162322, 0.03896489649702598],
+      "group_unit_delta_ap": 0.024310719712682637
+    },
+    "context_alignment_given_cardinality": {
+      "delta_ap": 0.004428395288354356,
+      "ci95": [-0.003761823692132096, 0.012247404995606136],
+      "group_unit_delta_ap": 0.004271379274898998
+    }
+  },
+  "claims": {
+    "delivery_policy_cardinality_signal": "supported",
+    "context_residual_direction": "positive_but_bounded",
+    "context_residual_survives": "unsupported",
+    "causal_cardinality_effect": "forbidden",
+    "native_slate_size_claim": "forbidden",
+    "independent_replication": "forbidden"
+  }
+}

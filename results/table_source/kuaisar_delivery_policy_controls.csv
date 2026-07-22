@@ -1,0 +1,7 @@
+dataset_id,population_role,n_test,positives,paired_seeds,contrast,ensemble_delta_ap,nested_ci_low,nested_ci_high,single_seed_delta_mean,single_seed_delta_std,group_unit_delta_ap
+KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,primary confirmation population,180000,673,5,cardinality_minus_state,0.026229,0.017879,0.038229,0.026473,0.001189,0.024036
+KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,primary confirmation population,180000,673,5,cardinality_alignment,0.026526,0.018031,0.038965,0.026858,0.001441,0.024311
+KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,primary confirmation population,180000,673,5,context_alignment_given_cardinality,0.004428,-0.003762,0.012247,0.004323,0.002829,0.004271
+KUAISAR_F2S_SECOND_CHRONOLOGICAL,dependent chronological sensitivity population,180000,680,5,cardinality_minus_state,0.032707,0.020513,0.046032,0.031566,0.002795,0.028515
+KUAISAR_F2S_SECOND_CHRONOLOGICAL,dependent chronological sensitivity population,180000,680,5,cardinality_alignment,0.033588,0.022974,0.046138,0.032563,0.001534,0.029402
+KUAISAR_F2S_SECOND_CHRONOLOGICAL,dependent chronological sensitivity population,180000,680,5,context_alignment_given_cardinality,0.002239,-0.006525,0.015805,0.005101,0.005231,0.002199

@@ -26,7 +26,7 @@ def main() -> None:
     model = read_csv("results/table_source/model_contract_ladder.csv")
     key = []
     for row in diagnostic:
-        if row["diagnostic"] in {"KuaiSAR observable state vs frequency", "KuaiSAR context vs matched shuffle", "Qilin rich state vs prior", "Qilin behavior+text vs behavior"}:
+        if row["diagnostic"] in {"KuaiSAR observable state vs frequency", "KuaiSAR cardinality vs matched cardinality shuffle", "KuaiSAR context vs exact-cardinality shuffle", "Qilin rich state vs prior", "Qilin behavior+text vs behavior"}:
             key.append(
                 {
                     "readout": row["diagnostic"],

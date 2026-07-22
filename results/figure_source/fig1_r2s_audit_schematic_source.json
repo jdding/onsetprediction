@@ -8,8 +8,8 @@
     "downstream query surface"
   ],
   "state_contract": {
-    "official_state_bridge": "row-time prior labels",
-    "strict_observable_state": "labels resolved by anchor t",
+    "official_contract": "row-time prior labels",
+    "strict_contract": "labels resolved by anchor t",
     "shared_endpoint": "onset prediction"
   },
   "source_localization_controls": [

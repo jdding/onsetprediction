@@ -7,7 +7,7 @@ Feature attribution,"Alignment-cosine
 features",-0.003,-0.008,0.001,DIRECTIONAL_NON_ATTRIBUTABLE,direct alignment does not explain movement,#DC2626
 Feature attribution,"Last-query PCA
 (feature screen)",0.016,-0.003,0.034,DIRECTIONAL_NON_ATTRIBUTABLE,"largest point movement, not direct alignment",#D97706
-Falsifier suite,"Last-query PCA
-(falsifier suite)",0.014,-0.001,0.029,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,bounded semantic-specificity evidence,#059669
-Falsifier suite,"Max
-falsifier",-0.003,,,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,falsifiers are non-positive,#DC2626
+Control suite,"Last-query PCA
+(control suite)",0.014,-0.001,0.029,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,bounded semantic-specificity evidence,#059669
+Control suite,"Max
+control",-0.003,,,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,falsifiers are non-positive,#DC2626

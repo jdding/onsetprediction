@@ -1,9 +1,9 @@
 {
   "files": [
     {
-      "bytes": 1279,
+      "bytes": 1294,
       "path": "ARTIFACT_MANIFEST.md",
-      "sha256": "c53634cef20fa768915682a832fe1b95799a45798641b4a70264ea5a60616041"
+      "sha256": "d6a2c50343de5ecf5a8b6df51e224df1df9bea786ab69d8855390f5095761f0e"
     },
     {
       "bytes": 1032,
@@ -16,14 +16,14 @@
       "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458"
     },
     {
-      "bytes": 7362,
+      "bytes": 7500,
       "path": "README.md",
-      "sha256": "4de3a6255f788197ba22b3b5736527e7048a8da33c8a79d171d1677d7882ef61"
+      "sha256": "9559ef78755e4c796af8c866fbc62cf44cb35f412270357f2b3224eb31a2b648"
     },
     {
-      "bytes": 861,
+      "bytes": 903,
       "path": "README_REVIEWER.md",
-      "sha256": "7ea4c538037fcfe6b961faa83fb3220654a2feec086f317972505f09f0114f82"
+      "sha256": "d10d503dc5f5768f9cda325839db25247032a565477daa3500e058e821c7c1f1"
     },
     {
       "bytes": 257,
@@ -36,9 +36,9 @@
       "sha256": "18719dc7aa75699d4d1963751bbec4ba28b95fed18d572c231c455467d220ecb"
     },
     {
-      "bytes": 395,
+      "bytes": 514,
       "path": "derived/key_readouts.csv",
-      "sha256": "dc5c19f0f6b1aaa2753dcca1452d6417fde9bff35de7ce5fd4e79e3e29f005cf"
+      "sha256": "284466052f9438a3c378141c7625130bf678da7192f21144711c0978d3f43e4c"
     },
     {
       "bytes": 622,
@@ -51,19 +51,24 @@
       "sha256": "ab673e295782fee2fdde844557db33b066e20a94b3b83de5e9919e4aeed84d7d"
     },
     {
-      "bytes": 4460,
+      "bytes": 8947,
+      "path": "docs/kuaisar_delivery_policy_control_spec.json",
+      "sha256": "da4cb5897f78e2c08a95c9ba4555682b9bf57f125ad27ae2c52c276d74321adc"
+    },
+    {
+      "bytes": 416,
       "path": "docs/kuaisar_fixed_budget_spec.json",
-      "sha256": "dc9144009178e9072258ceedde6a984dc5768d6740ee77d07aeaac2f18658f45"
+      "sha256": "39f22eddfef316955188b59d044f7eab6ac6815e7912122491605bdd3dac1eb5"
     },
     {
-      "bytes": 4219,
+      "bytes": 408,
       "path": "docs/kuaisar_label_null_adjudication_spec.json",
-      "sha256": "52b0fa971564bcba4df72781667b58bca6087855a76f1131080d3c406d0aa260"
+      "sha256": "03d8dd73f3b694ecb406e3891232906a4d601151a1f4039958ae096a3dbf4ac4"
     },
     {
-      "bytes": 5145,
-      "path": "docs/kuaisar_reduced_audit_spec.json",
-      "sha256": "65d39283e2448fb8af984425c8904900cb575ea32cd18c2cb8e25e335253c144"
+      "bytes": 389,
+      "path": "docs/kuaisar_registered_learnability_spec.json",
+      "sha256": "32c8a9668bc80c50243c099dc575b94ebdee35ebc7d136091820ff374f2d8c4c"
     },
     {
       "bytes": 1832,
@@ -91,19 +96,19 @@
       "sha256": "c81c2cc80827c6a2e565de01b8592d56fe29845e9506013350d62d65f6e0972a"
     },
     {
-      "bytes": 1014,
+      "bytes": 1002,
       "path": "results/figure_source/fig1_r2s_audit_schematic_source.json",
-      "sha256": "ecf64395c66f68d4b6c8169eeb94f951caf99c5d34be6c1c1e8e0cae88dd54c8"
+      "sha256": "3b902cf3a64c11e72c3999059532f7116fb599dc97dc69e2e7fa355a6731a20d"
     },
     {
-      "bytes": 881,
+      "bytes": 1046,
       "path": "results/figure_source/fig2_predictable_attributable_source.csv",
-      "sha256": "b5d33c92dcf5fa00f7e0bd3cbeebd175a12f0f251ab27a83a5fbd3731267c308"
+      "sha256": "c50b52269ed82110dcb17736f172a0be4806e303212f0d66891667c437991a53"
     },
     {
-      "bytes": 1025,
+      "bytes": 1017,
       "path": "results/figure_source/fig3_semantic_hardening_source.csv",
-      "sha256": "f3e9f6a69b6d4921a70e4fa66ace66fff6ee082f495292c54297ad9c5c794712"
+      "sha256": "0e1e650b19b190df5d4faa96f2542d484ec599215e53e560517e3ed307e702e7"
     },
     {
       "bytes": 11141,
@@ -116,14 +121,19 @@
       "sha256": "87b80587cdf85d3ce6de8bf9d2a794a7067829d32ed715323d42989d39eb234d"
     },
     {
-      "bytes": 53785,
-      "path": "results/provenance/kuaisar_fixed_budget_audit.json",
-      "sha256": "7ad66ffd78ff2e88cb0d13ac69dc710756b8bfb30694311ed9ac53a67f5cfb2a"
+      "bytes": 43644,
+      "path": "results/provenance/kuaisar_delivery_policy_control_audit.json",
+      "sha256": "63b76846c0ba66e59a1141bd6064c6dc3c1583a64ecf063c3ec35143f4e6860a"
     },
     {
-      "bytes": 576,
+      "bytes": 1800,
+      "path": "results/provenance/kuaisar_delivery_policy_integrity_audit.json",
+      "sha256": "8986d200e22a2ececeaecf156e6c8c6e7dfc8ae64dee470194bde3e4a4bea7c9"
+    },
+    {
+      "bytes": 530,
       "path": "results/provenance/kuaisar_label_null_summary.csv",
-      "sha256": "213a93a37e34a7401be1f217db236a4800fbde98a0414b0eaf9b74f2a45a7173"
+      "sha256": "6d695f03a8256e33ff96ee17d3f8b1b0f94515f566ee09620472fbc8429a999a"
     },
     {
       "bytes": 545,
@@ -151,24 +161,29 @@
       "sha256": "56c37e7e620201ce41b9e4f1ff702f59f0117346612b4c53adafd7ec09eabb65"
     },
     {
-      "bytes": 467,
+      "bytes": 673,
       "path": "results/table_source/diagnostic_chain.csv",
-      "sha256": "18b8ce1cb5ad2ff2f7f9a55d0b6e5723bd5b24c09d9367425eb18e92332fb2d6"
+      "sha256": "43e497429b441dfd981d14bb9a6875b5d6fd2fde7ff3a3717ce02e72bba3ab5b"
     },
     {
-      "bytes": 4420,
+      "bytes": 1184,
+      "path": "results/table_source/kuaisar_delivery_policy_controls.csv",
+      "sha256": "c1edceffd8a896f58c35ec08b88d9a17fb510c0167499e3f99774726ebef1872"
+    },
+    {
+      "bytes": 2259,
       "path": "results/table_source/kuaisar_fixed_budget_contrasts.csv",
-      "sha256": "d973d6202b771adaf4f489a3bc0448049f577824e6a418634bb7efeca03e3328"
+      "sha256": "724d0d628bbff82e4f4de51eeb282bcf0a246032cb0ff4b287a1acc8df0e2e8b"
     },
     {
-      "bytes": 8718,
+      "bytes": 4381,
       "path": "results/table_source/kuaisar_fixed_budget_metrics.csv",
-      "sha256": "bbad10fd8cf6c94ad39461d28b1bf34577740edf13cfa30dd846a1e546da96b5"
+      "sha256": "f077be6954b347066909f478dc6ae0f86584793fd1f096deaeb0e110fb55f2b0"
     },
     {
-      "bytes": 607,
-      "path": "results/table_source/kuaisar_reduced_source_localization.csv",
-      "sha256": "5649400eaf4682b834fa6e69834c513a53bf659b0ee06cd82c710bf9206ec16a"
+      "bytes": 338,
+      "path": "results/table_source/kuaisar_registered_learnability.csv",
+      "sha256": "64825ea457115d114d99325f11cc00338cff23bb4e0b4994c51b98428a4a93d8"
     },
     {
       "bytes": 3299,
@@ -181,9 +196,9 @@
       "sha256": "786318b1ad30d0cd9bb772c07990cbabb941d8bf141643a5650b16c4f900b180"
     },
     {
-      "bytes": 3852,
+      "bytes": 4008,
       "path": "results/table_source/onset_source_localization_card.csv",
-      "sha256": "84bd026c52b25dd69c16c8d735fae5d1e87fe9e69343ecd7b45b5dd9b28c7bfd"
+      "sha256": "7b3734625294ee3b665b849ab815412787251a25c9d3fba089fd5fc933e3cae8"
     },
     {
       "bytes": 1574,
@@ -246,24 +261,34 @@
       "sha256": "4bb6b0aaf06d70732be60f9051a8aa80e00ab29070341ee0320c87a83089edfd"
     },
     {
+      "bytes": 6164,
+      "path": "scripts/build_kuaisar_group_cardinality.py",
+      "sha256": "f3ee9b980f7a25ca26bafe1c161496570d51787e6184a1c9fa2704ad91266577"
+    },
+    {
       "bytes": 32408,
       "path": "scripts/build_qilin_oamd_bridge.py",
       "sha256": "b41512d8c8d00ef378e338c95484edd21d130c224eb6afab3a2c790c673538c0"
     },
     {
-      "bytes": 10272,
+      "bytes": 11142,
       "path": "scripts/check_artifact.py",
-      "sha256": "f379cee143ee78a87bad8e8b16608be4424df7cf30a7e6a079f21ad76afaf005"
+      "sha256": "1a9c083348519830697c71b5026c1d8f91acad4af7532e0851e6265e7010aae5"
     },
     {
-      "bytes": 2464,
+      "bytes": 2528,
       "path": "scripts/make_summary_tables.py",
-      "sha256": "ecb3df7d2026e333d6acce6a17492851d2c2d81d52d14b7c79703af4025752be"
+      "sha256": "3b3b6a1e7cef98465807b2a1e2ed94d02a7310e6da529bf64811a7228d26b739"
     },
     {
       "bytes": 1157,
       "path": "scripts/replay_bridge_fixture.py",
       "sha256": "38eb1d2a01b91868cc1c87c505345f282a51e8122780ef09f64112b3cc73dc8a"
+    },
+    {
+      "bytes": 42208,
+      "path": "scripts/run_kuaisar_delivery_policy_control_audit.py",
+      "sha256": "1a1c9d7124b9e75aeb4559c2724341bdf557ac889844d3247844c7dce8dd00ff"
     },
     {
       "bytes": 18652,
@@ -281,9 +306,14 @@
       "sha256": "a55dc07a7bb46face36a0f03243de7b98ea94505c52bd66d3f9a8af170d5172e"
     },
     {
-      "bytes": 397,
+      "bytes": 459,
       "path": "scripts/run_smoke.sh",
-      "sha256": "c31a5e35ee530c54970654af940284fe1070e621148f0b908a8bf4a3ba5ab005"
+      "sha256": "a99d1c2cc57861bbb6473e5e9bc84e656109872f65a6955ec3eff345641b45e6"
+    },
+    {
+      "bytes": 7661,
+      "path": "scripts/test_kuaisar_delivery_policy_control_audit.py",
+      "sha256": "5bc6d48893cade5c914e89c80c6be513204d498e2655b4bfb6474ae97ef1ea82"
     },
     {
       "bytes": 2415,
@@ -308,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "7b5753d2006e7beca9b7dacbab26b829786781259b3494949fd8c6b4db63ff63",
+  "package_fingerprint": "1acbc3d105585b03e1b4d9065ff8683741f7fab071236f213b274bc64e58bc22",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"

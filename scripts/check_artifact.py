@@ -41,6 +41,7 @@ def main() -> None:
     assert "official=0.741" in card["transparent contract probe"]["value"]
     assert "strict=0.262" in card["transparent contract probe"]["value"]
     assert "point direction=8/8" in card["stratified stability"]["value"]
+    assert "delta=+0.006 AP" in card["audit sensitivity calibration"]["value"]
     assert "delta=+0.020 AP" in card["audit sensitivity calibration"]["value"]
     assert "+0.068" in card["query-swap selection stability"]["value"]
     assert "state-frequency delta AP=+0.016" in card["cross-log calibration"]["value"]
@@ -97,14 +98,25 @@ def main() -> None:
     assert ci[0] > 0
     diag = {row["diagnostic"]: row for row in read_csv("results/table_source/diagnostic_chain.csv")}
     approx(diag["KuaiSAR observable state vs frequency"]["delta"], 0.015716)
-    approx(diag["KuaiSAR context vs matched shuffle"]["delta"], 0.011314)
+    approx(diag["KuaiSAR cardinality vs observable state"]["delta"], 0.026229)
+    approx(diag["KuaiSAR cardinality vs matched cardinality shuffle"]["delta"], 0.026526)
+    approx(diag["KuaiSAR context vs exact-cardinality shuffle"]["delta"], 0.004428)
     approx(diag["Qilin behavior+text vs behavior"]["delta"], 0.005, 1e-6)
     kuaisar = {
         (row["role"], row["readout"]): row
-        for row in read_csv("results/table_source/kuaisar_reduced_source_localization.csv")
+        for row in read_csv("results/table_source/kuaisar_registered_learnability.csv")
     }
     approx(kuaisar[("primary", "state_minus_frequency")]["delta_ap"], 0.015716)
-    approx(kuaisar[("primary", "context_minus_matched_shuffle")]["delta_ap"], 0.011314)
+    policy = {
+        (row["population_role"], row["contrast"]): row
+        for row in read_csv("results/table_source/kuaisar_delivery_policy_controls.csv")
+    }
+    primary_role = "primary confirmation population"
+    approx(policy[(primary_role, "cardinality_alignment")]["ensemble_delta_ap"], 0.026526)
+    assert float(policy[(primary_role, "cardinality_alignment")]["nested_ci_low"]) > 0
+    approx(policy[(primary_role, "context_alignment_given_cardinality")]["ensemble_delta_ap"], 0.004428)
+    assert float(policy[(primary_role, "context_alignment_given_cardinality")]["nested_ci_low"]) < 0
+    assert float(policy[(primary_role, "context_alignment_given_cardinality")]["nested_ci_high"]) > 0
     nulls = read_csv("results/provenance/kuaisar_label_null_summary.csv")
     assert len(nulls) == 4
     assert all(row["replicates"] == "99" for row in nulls)

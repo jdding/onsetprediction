@@ -60,7 +60,7 @@ The smoke test normally completes in a few seconds on a CPU.
 |---|---|---|
 | What is the R-to-S endpoint? | `results/table_source/task_contract.csv` and `docs/frozen_data_spec.json` | Labels, populations, horizons, and allowed state |
 | Is onset learnable on both logs? | `results/table_source/diagnostic_chain.csv` | Within-log AP contrasts and uncertainty |
-| What does KuaiSAR localize? | `results/table_source/kuaisar_reduced_source_localization.csv` and `results/provenance/kuaisar_label_null_summary.csv` | State-over-frequency, matched-context, and empirical label-null readouts |
+| What does KuaiSAR localize? | `results/table_source/kuaisar_registered_learnability.csv`, `kuaisar_delivery_policy_controls.csv`, and `results/provenance/kuaisar_label_null_summary.csv` | Registered state headroom, a synchronized-group cardinality proxy, strict context residual, and empirical label nulls |
 | Why is the Qilin score contract-sensitive? | `results/table_source/model_contract_ladder.csv` and `results/provenance/qilin_bridge_prior_label_observability.csv` | Official-state, strict-observable, and prior-label controls |
 | Is the effect architecture-specific? | `results/table_source/paper_b_r2s42_transparent_contract_probe.csv` | Transparent official-versus-strict readers |
 | Is it stable across user/history regimes? | `results/table_source/paper_b_r2s43_history_activity_stability.csv` | Preregistered stratified contrasts |
@@ -133,9 +133,10 @@ direct-onset target with a rebuildable state contract; adjacent
 sequence and query-surface methods are included only in their stated
 diagnostic roles. The complete screening protocol and candidate
 ledger are in `docs/method_universe_protocol.md` and
-`results/method_screening_ledger.jsonl`. KuaiSAR provides reduced scalar source
-localization, while the richer prior-label and semantic audit is
-performed on Qilin.
+`results/method_screening_ledger.jsonl`. KuaiSAR provides reduced
+scalar source localization with an explicit synchronized-group
+cardinality control, while the richer prior-label and semantic audit
+is performed on Qilin.
 
 Raw Qilin, KuaiSAR, KuaiRS, and OAMD artifacts are not redistributed.
 They remain external datasets governed by their own access terms.
