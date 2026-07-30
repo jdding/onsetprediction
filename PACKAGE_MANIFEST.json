@@ -111,9 +111,9 @@
       "sha256": "0e1e650b19b190df5d4faa96f2542d484ec599215e53e560517e3ed307e702e7"
     },
     {
-      "bytes": 11141,
+      "bytes": 11628,
       "path": "results/method_screening_ledger.jsonl",
-      "sha256": "a237f61f6343fc57aeafda4613e4627ee411b52086aec3d66f110f4c5ac77ab2"
+      "sha256": "d1e785173a0dfbd99863c5674822189ddf5a6e124a1d912ef58b9b06f6ad4a23"
     },
     {
       "bytes": 1607,
@@ -273,7 +273,7 @@
     {
       "bytes": 11142,
       "path": "scripts/check_artifact.py",
-      "sha256": "1a9c083348519830697c71b5026c1d8f91acad4af7532e0851e6265e7010aae5"
+      "sha256": "77282fad571b96186c2103fe0b2361fca1cf84d49e3d7628effb564e43f5fcb7"
     },
     {
       "bytes": 2528,
@@ -338,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "1acbc3d105585b03e1b4d9065ff8683741f7fab071236f213b274bc64e58bc22",
+  "package_fingerprint": "72996a91bc86e33be7cfb9e7a4d5696cc0f62cc77ee2e122cf21436c6524e5b5",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
