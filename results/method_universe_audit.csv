@@ -4,7 +4,7 @@ MEIRec,2019,L1 pre-search intent recommendation,public code and released native 
 FINN / ZEUS,2021,L1 pre-search intent recommendation,paper only; no public method repository found,adjacent task boundary
 RWG / DV-Seq2Seq / TitIE,2019 / 2021,L2/L3 related-query generation and query feeds,public legacy code; native data or runtime constrained,"content-to-query boundary, not onset"
 GREAT / KuaiRS,2025,L2 item or video to related query,public task data; official method code unavailable,"task-data-only, not reported as a method score"
-OneSug / LaD,2025 / 2026,L3 query suggestion or completion,partial public artifacts,prefix-conditioned adjacent tasks
+PA-Bridge / OneSug / LaD,2025 / 2026,L3 query suggestion or completion,partial public artifacts,prefix-conditioned adjacent tasks
 CMAQ / ReList / OneBar / AIGQ,2025 / 2026,L1/L2 related or proactive query generation,no public runnable method release found,adjacent literature; release watch only
 QueryQR / CADE-QS / LocalSUG,2019 / 2026,L1/L3 interactive or session-aware query suggestion,"mixed; CADE-QS public, QueryQR legacy, LocalSUG paper only","query-surface boundary, not binary onset"
 UniSAR / UnifiedSSR / GenSAR / GEMS,2023--2026,L4 unified or bidirectional search and recommendation,mixed public artifacts,background only; objective differs from R-to-S onset

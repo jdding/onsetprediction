@@ -6,9 +6,8 @@ b,Qilin,"Official
 contract",source_ap,,,0.7185456364088941,official OAMD contract,actual_repro
 b,Qilin,"Timing
 ref.",source_ap,,,0.430712278006305,clean observable timing reference,pb_r2s23:clean_timing_ref
-b,Qilin,"Strict
-contract
-(no content)",source_ap,0.2592921294730164,0.3144090660570737,0.28536588352926096,strict no-label or resolved-label no-content rows,strict_observable_range
+b,Qilin,"Strict no-content
+(no/resolved labels)",source_ap,0.2592921294730164,0.3144090660570737,0.28536588352926096,strict no-label or resolved-label no-content rows,strict_observable_range
 b,Qilin,"Label
 perm.",source_ap,,,0.2346956029900042,label alignment broken,strict_label_perm_all_data
 c,KuaiSAR,current-anchor context vs exact-cardinality shuffle,ci,-0.003762,0.012247,0.0044283952883543,bounded after cardinality matching,

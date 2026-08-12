@@ -186,7 +186,7 @@ def main() -> None:
         for line in (ROOT / "results/method_screening_ledger.jsonl").read_text().splitlines()
         if line.strip()
     ]
-    assert len(ledger_rows) == 31
+    assert len(ledger_rows) == 32
     primary_targets = [
         row for row in ledger_rows
         if row["decision"] == "main_direct_onset_target"

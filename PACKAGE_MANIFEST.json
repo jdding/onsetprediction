@@ -101,24 +101,24 @@
       "sha256": "3b902cf3a64c11e72c3999059532f7116fb599dc97dc69e2e7fa355a6731a20d"
     },
     {
-      "bytes": 1046,
+      "bytes": 1056,
       "path": "results/figure_source/fig2_predictable_attributable_source.csv",
-      "sha256": "c50b52269ed82110dcb17736f172a0be4806e303212f0d66891667c437991a53"
+      "sha256": "d684da902dc97ced8799a4c685ab1b5297c6d16f2232a056d680bc6dbc7256cb"
     },
     {
-      "bytes": 1017,
+      "bytes": 735,
       "path": "results/figure_source/fig3_semantic_hardening_source.csv",
-      "sha256": "0e1e650b19b190df5d4faa96f2542d484ec599215e53e560517e3ed307e702e7"
+      "sha256": "7192e66be2f16d8b286030a52521638bbfcd7572b31a62b903383c8d517d2609"
     },
     {
-      "bytes": 11628,
+      "bytes": 12084,
       "path": "results/method_screening_ledger.jsonl",
-      "sha256": "d1e785173a0dfbd99863c5674822189ddf5a6e124a1d912ef58b9b06f6ad4a23"
+      "sha256": "3413abbcd0aae50428c37dc17f327791ed06a43e78f905ef73a4bcc077f261ea"
     },
     {
-      "bytes": 1607,
+      "bytes": 1619,
       "path": "results/method_universe_audit.csv",
-      "sha256": "87b80587cdf85d3ce6de8bf9d2a794a7067829d32ed715323d42989d39eb234d"
+      "sha256": "117560c89686783ed4075abc69812008fc2e90f8663178a64736e883bd296d48"
     },
     {
       "bytes": 43644,
@@ -241,9 +241,9 @@
       "sha256": "8609ea4f9b27294c20d1602f65a95806c9198377e4089e91d1b50e46f8a4cf34"
     },
     {
-      "bytes": 1502,
+      "bytes": 1231,
       "path": "results/table_source/semantic_hardening_ledger.csv",
-      "sha256": "025386ed6222a6012aaa8b747cf95731fd43252152f98352b07a5d5a9a9e6300"
+      "sha256": "e11c738326fdce6026e5d78217a993cdcd52d356df59ed20bfa7f05cab900d67"
     },
     {
       "bytes": 734,
@@ -273,7 +273,7 @@
     {
       "bytes": 11142,
       "path": "scripts/check_artifact.py",
-      "sha256": "77282fad571b96186c2103fe0b2361fca1cf84d49e3d7628effb564e43f5fcb7"
+      "sha256": "11b71954d150d55357e3e2502b9d490cf0ccc4332be7acaf0b3b1528e28dfc35"
     },
     {
       "bytes": 2528,
@@ -338,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "72996a91bc86e33be7cfb9e7a4d5696cc0f62cc77ee2e122cf21436c6524e5b5",
+  "package_fingerprint": "3a316703dbe2f2348d98c4dae668266fb9e0435aca24448c2f1e04bb2064d524",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
