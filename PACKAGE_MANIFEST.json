@@ -6,9 +6,9 @@
       "sha256": "d6a2c50343de5ecf5a8b6df51e224df1df9bea786ab69d8855390f5095761f0e"
     },
     {
-      "bytes": 1032,
+      "bytes": 947,
       "path": "ARTIFACT_QUICKSTART.md",
-      "sha256": "0e13d93a07af21cc443c919aacead4b392df1f1a99fc6e9425621c551f10cef5"
+      "sha256": "e053f5f283c106adfdb1d77096195bb65ada505a3225f62df7ffe2d321380ea3"
     },
     {
       "bytes": 1074,
@@ -16,9 +16,9 @@
       "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458"
     },
     {
-      "bytes": 7500,
+      "bytes": 6236,
       "path": "README.md",
-      "sha256": "9559ef78755e4c796af8c866fbc62cf44cb35f412270357f2b3224eb31a2b648"
+      "sha256": "f84eedbfc0666bdf1d0220ad8a157eed340e5d84e03a7c1052dc74e59099130b"
     },
     {
       "bytes": 903,
@@ -338,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "3a316703dbe2f2348d98c4dae668266fb9e0435aca24448c2f1e04bb2064d524",
+  "package_fingerprint": "85c0027720cd876ee141956a50fef01c7e94cc2c627af6ca0009fa54c7727775",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
