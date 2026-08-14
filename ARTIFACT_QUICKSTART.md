@@ -1,5 +1,8 @@
 # Artifact Quickstart
 
+Anonymous review mirror:
+https://anonymous.4open.science/r/onsetprediction-53ED/
+
 1. Unzip the artifact and enter the package root.
 2. Run `bash scripts/run_smoke.sh`.
 3. Inspect `derived/key_readouts.csv`,

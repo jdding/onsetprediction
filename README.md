@@ -4,6 +4,9 @@ Reviewer artifact for *What Predicts Search After
 Recommendation? Distinguishing User State from Recommendation
 Context*.
 
+Anonymous review mirror:
+https://anonymous.4open.science/r/onsetprediction-53ED/
+
 This repository supports the paper's recommendation-to-search (R2S)
 onset audit. It separates two questions: can future search be ranked
 before it occurs, and which prediction-time input carries that

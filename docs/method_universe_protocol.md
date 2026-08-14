@@ -31,10 +31,16 @@ Stage 1 assigns each candidate to an endpoint layer. Stage 2 admits a
 primary audit target only when all four conditions hold:
 
 - direct binary onset endpoint;
-- inputs available strictly before the prediction anchor;
+- a timestamp-preceding state interface whose prediction-time
+  observability can be audited;
 - public executable artifact;
 - state contract that can be reconstructed on the audit log without
   changing the endpoint.
+
+Eligibility requires an auditable interface, not a presumption that
+every imported field is strictly observable. The R2S Audit applies
+the resolution gate separately and reports any official--strict
+separation.
 
 Methods failing only the direct-onset condition remain adjacent
 query-surface work. Generic sequence and temporal models are

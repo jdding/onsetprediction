@@ -6,9 +6,9 @@
       "sha256": "d6a2c50343de5ecf5a8b6df51e224df1df9bea786ab69d8855390f5095761f0e"
     },
     {
-      "bytes": 947,
+      "bytes": 1029,
       "path": "ARTIFACT_QUICKSTART.md",
-      "sha256": "e053f5f283c106adfdb1d77096195bb65ada505a3225f62df7ffe2d321380ea3"
+      "sha256": "562b98cec7f23cc0c5561a90b758407c4243e21eeae0ab824b804a905f8bfa9d"
     },
     {
       "bytes": 1074,
@@ -16,9 +16,9 @@
       "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458"
     },
     {
-      "bytes": 6236,
+      "bytes": 6318,
       "path": "README.md",
-      "sha256": "f84eedbfc0666bdf1d0220ad8a157eed340e5d84e03a7c1052dc74e59099130b"
+      "sha256": "d9571f9c1ab25a21d089ec7a1b8818494952c0753a2c3dea9ee008ae281c29ac"
     },
     {
       "bytes": 903,
@@ -71,9 +71,9 @@
       "sha256": "32c8a9668bc80c50243c099dc575b94ebdee35ebc7d136091820ff374f2d8c4c"
     },
     {
-      "bytes": 1832,
+      "bytes": 2080,
       "path": "docs/method_universe_protocol.md",
-      "sha256": "73df3d82c7c39253bb307e9176fcc724122b37ea3c4f31d0e2f12c79bdf69607"
+      "sha256": "89005461e6e9bd5cc71315d071a300d9646dad0544c10e365e503b1619be500b"
     },
     {
       "bytes": 2367,
@@ -106,9 +106,9 @@
       "sha256": "d684da902dc97ced8799a4c685ab1b5297c6d16f2232a056d680bc6dbc7256cb"
     },
     {
-      "bytes": 664,
+      "bytes": 1031,
       "path": "results/figure_source/fig3_semantic_hardening_source.csv",
-      "sha256": "b304f17e0083a70faf62aef9f8c6846a8dca2abc323d980abd566e2ff7fa6d0c"
+      "sha256": "95cc2da94631bcd65ea92023f230da4fcb1e862809152d8f65001e2bfa3750e3"
     },
     {
       "bytes": 12084,
@@ -338,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "f3201fdf7d8fe1c40d929c5c8dbfbb5ee49e9529845d9125a9990af73d9b5d48",
+  "package_fingerprint": "48f399a5c5df637ae940ee8ce9325e66eb25d751cd82583ee94d28dd0a0f4eca",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
