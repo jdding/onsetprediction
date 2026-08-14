@@ -96,9 +96,9 @@
       "sha256": "c81c2cc80827c6a2e565de01b8592d56fe29845e9506013350d62d65f6e0972a"
     },
     {
-      "bytes": 1002,
+      "bytes": 1136,
       "path": "results/figure_source/fig1_r2s_audit_schematic_source.json",
-      "sha256": "3b902cf3a64c11e72c3999059532f7116fb599dc97dc69e2e7fa355a6731a20d"
+      "sha256": "249e3d8125c3856a32c638fc4837993e3292ea401c3cf36a10327b2f18e1b40c"
     },
     {
       "bytes": 1056,
@@ -338,7 +338,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "b2e1248911448c99981e1de925f5831e73c09c59a7d41e3e81a3017931e46baf",
+  "package_fingerprint": "f3201fdf7d8fe1c40d929c5c8dbfbb5ee49e9529845d9125a9990af73d9b5d48",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"

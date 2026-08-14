@@ -15,8 +15,14 @@
   "source_localization_controls": [
     "propensity",
     "timing/state",
+    "delivery policy",
     "label/content",
     "semantic/query"
+  ],
+  "evaluated_model_interfaces": [
+    "continuous time",
+    "sequence",
+    "transparent state readers"
   ],
   "attribution_rule": "context credit only after controls",
   "paper_readout": [
