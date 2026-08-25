@@ -6,7 +6,7 @@
 - Anonymized provenance summaries for state-contract observability.
 - Transparent-reader and history/activity stability ledgers for the
   frozen 13,934-anchor Qilin contract.
-- A preregistered semi-synthetic audit-sensitivity calibration with
+- A prespecified semi-synthetic audit-sensitivity calibration with
   matched context-shuffle and stratified readouts.
 - A reduced KuaiSAR learnability ledger, a five-seed cardinality-proxy
   control, and the registered empirical label-null adjudication.

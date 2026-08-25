@@ -5,7 +5,7 @@ a,Qilin,behavior summary vs prior,point,,,0.07,learnable,
 b,Qilin,"Official
 contract",source_ap,,,0.7185456364088941,official OAMD contract,actual_repro
 b,Qilin,"Timing
-ref.",source_ap,,,0.430712278006305,clean observable timing reference,pb_r2s23:clean_timing_ref
+ref.",source_ap,,,0.430712278006305,observable timing reference,pb_r2s23:clean_timing_ref
 b,Qilin,"Strict no-content
 (no/resolved labels)",source_ap,0.2592921294730164,0.3144090660570737,0.28536588352926096,strict no-label or resolved-label no-content rows,strict_observable_range
 b,Qilin,"Label

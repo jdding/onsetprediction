@@ -48,7 +48,7 @@ paper question to the relevant frozen ledger or provenance summary.
 | Is R2S onset learnable? | `results/table_source/diagnostic_chain.csv` | Within-log AP contrasts and user-clustered intervals on KuaiSAR and Qilin |
 | What explains the KuaiSAR headroom? | `results/table_source/kuaisar_registered_learnability.csv`; `kuaisar_delivery_policy_controls.csv` | Observable state, synchronized-group cardinality, and the matched context residual |
 | Why does the Qilin score change under strict inputs? | `results/table_source/model_contract_ladder.csv`; `results/provenance/qilin_bridge_prior_label_observability.csv` | Official-state, strict, label, timing, and provenance controls |
-| Does the Qilin gap depend on NHP-OAM's architecture? | `results/table_source/paper_b_r2s42_transparent_contract_probe.csv`; `paper_b_r2s43_history_activity_stability.csv` | Architecture-independent readers and preregistered activity/history strata |
+| Does the Qilin gap depend on NHP-OAM's architecture? | `results/table_source/paper_b_r2s42_transparent_contract_probe.csv`; `paper_b_r2s43_history_activity_stability.csv` | Architecture-independent readers and prespecified activity/history strata |
 | Does query utility establish current-feed attribution? | `results/table_source/query_surface_controls.csv`; `query_swap_selection_stability.csv`; `semantic_hardening_ledger.csv` | Ranking utility, same-user query swaps, and bounded semantic evidence |
 | Why was NHP-OAM the direct-onset audit target? | `docs/method_universe_protocol.md`; `results/method_screening_ledger.jsonl`; `results/method_universe_audit.csv` | Search protocol, candidate-level decisions, and code/endpoint/contract eligibility |
 

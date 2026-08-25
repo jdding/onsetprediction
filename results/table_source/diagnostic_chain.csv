@@ -6,3 +6,5 @@ KuaiSAR cardinality vs matched cardinality shuffle,180000,0.053905,0.027379,0.02
 KuaiSAR context vs exact-cardinality shuffle,180000,0.058549,0.054120,0.004428,-0.003762,0.012247
 Qilin behavior+text vs behavior,28363,0.364000,0.359000,0.005000,-0.011000,0.021000
 Qilin context hazard vs shuffle,28363,0.342000,0.354000,-0.011000,-0.027000,0.002000
+Qilin official NHP-OAM vs timing,13934,0.718546,0.430712,0.287833,0.209000,0.340000
+Qilin official vs strict state logistic timing,13934,0.689711,0.329450,0.360260,0.322715,0.389941

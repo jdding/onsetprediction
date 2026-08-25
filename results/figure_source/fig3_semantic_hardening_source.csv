@@ -1,8 +1,6 @@
 group,label,delta,ci_low,ci_high,status,claim_impact,color,panel,metric,value
-Absolute AP,Behavior,,,,DESCRIPTIVE_READOUT,absolute AP used in panel a,,a,AP,0.359
-Absolute AP,Behavior+text,,,,DESCRIPTIVE_READOUT,absolute AP used in panel a,,a,AP,0.364
-Absolute AP,Text shuffle,,,,DESCRIPTIVE_READOUT,absolute AP used in panel a,,a,AP,0.355
-Semantic gate,Text gain,0.005,-0.011,0.021,INCONCLUSIVE,directional but not confirmatory,#D97706,b,AP delta,0.005
+Semantic gate,Text vs behavior,0.005,-0.011,0.021,INCONCLUSIVE,directional but not confirmatory,#D97706,a,AP delta,0.005
+Semantic gate,Text vs shuffle,0.012,-0.008,0.033,INCONCLUSIVE,shuffle gap crosses zero,#D97706,a,AP delta,0.012
 Feature attribution,Alignment,-0.003,-0.008,0.001,DIRECTIONAL_NON_ATTRIBUTABLE,direct alignment does not explain movement,#DC2626,b,AP delta,-0.003
 Feature attribution,PCA screen,0.016,-0.003,0.034,DIRECTIONAL_NON_ATTRIBUTABLE,"largest point movement, not direct alignment",#D97706,b,AP delta,0.016
 Control suite,PCA control,0.014,-0.001,0.029,SEMANTIC_SPECIFICITY_SURVIVES_FALSIFIERS,bounded semantic-specificity evidence,#059669,b,AP delta,0.014

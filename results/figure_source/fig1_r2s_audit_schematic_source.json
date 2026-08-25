@@ -1,16 +1,16 @@
 {
   "figure": "fig1_r2s_audit_schematic",
-  "layout": "two-tier temporal and state-contract audit schematic without subpanel labels",
+  "layout": "two-tier unresolved-label timeline and state-contract audit path without subpanel labels",
   "temporal_interface": [
-    "pre-anchor history",
-    "recommendation anchor t",
-    "search onset within horizon",
-    "downstream query surface"
+    "prior feed anchor t_j",
+    "current recommendation anchor t_i",
+    "prior label resolution r_j after t_i",
+    "downstream query surface after source controls"
   ],
   "state_contract": {
-    "official_contract": "row-time prior labels",
-    "strict_contract": "labels resolved by anchor t",
-    "shared_endpoint": "onset prediction"
+    "official_contract": "admit prior-label state when t_j < t_i",
+    "strict_contract": "exclude the prior label when r_j > t_i",
+    "shared_endpoint": "onset prediction at t_i"
   },
   "source_localization_controls": [
     "propensity",
@@ -26,8 +26,8 @@
   ],
   "attribution_rule": "context credit only after controls",
   "paper_readout": [
-    "the upper path encodes temporal order rather than feed-content causality",
-    "official and strict state contracts feed the same onset endpoint",
+    "the upper path makes t_j < t_i < r_j explicit",
+    "official event-time and strict resolution rules are alternative state interfaces for the same onset endpoint",
     "source localization precedes downstream context attribution"
   ],
   "source_documents": [
