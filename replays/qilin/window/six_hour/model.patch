@@ -1,0 +1,140 @@
+--- a/dataset/dataset_ours_THP.py
++++ b/dataset/dataset_ours_THP.py
+@@ -8,2 +8,3 @@
+ import pytz
++from models.transformer.Constants import ANCHOR, UNKNOWN
+ 
+@@ -42,3 +43,3 @@
+ class MyDataset(Dataset):
+-    def __init__(self, main_file_path, all_file, session_len=10):
++    def __init__(self, main_file_path, all_file, session_len=11, reveal_unresolved=False):
+         self.df = pd.read_csv(main_file_path)
+@@ -50,2 +51,7 @@
+         self.session_len = session_len
++        self.reveal_unresolved = reveal_unresolved
++        self.history_by_user = {
++            uid: rows.sort_values("request_time_ms", kind="stable")
++            for uid, rows in self.all_df.groupby("user_id")
++        }
+ 
+@@ -81,4 +87,7 @@
+         const.ours_session_len = self.session_len
+-        filtered_df = self.all_df[(self.all_df['user_id'] == user_id) & (self.all_df['request_time_ms'] < time)]
+-        filtered_df = filtered_df.sort_values(by='request_time_ms')  # 按时间排序
++        history = self.history_by_user[user_id]
++        end = history['request_time_ms'].searchsorted(time, side='left')
++        lower = time - 6 * 3600 * 1000
++        start = history['request_time_ms'].searchsorted(lower, side='left')
++        filtered_df = history.iloc[start:end]
+ 
+@@ -90,4 +99,8 @@
+         query_poses.append(query_pos)
+-        session_time_list = filtered_df['request_time_ms'].values.tolist()  # 获取所有 rec_pos
+-        session_label = [label + 1 for label in filtered_df['label'].values.tolist()]  # 获取所有的 session_label，需要 padding 所以所有 label 都需要+1
++        session_time_list = filtered_df['request_time_ms'].tolist() + [time]
++        prior_labels = filtered_df['label'].to_numpy() + 1
++        known = filtered_df['observable_time_ms'].to_numpy() <= time
++        input_labels = prior_labels if self.reveal_unresolved else np.where(known, prior_labels, UNKNOWN)
++        session_label = input_labels.tolist() + [ANCHOR]
++        auxiliary_label = np.where(known, prior_labels, 0).tolist() + [0]
+         
+@@ -113,2 +126,16 @@
+         search_sessions_time = []  # 初始化 session 列表
++        # Clip every observed channel to the same half-open six-hour window.
++        from bisect import bisect_left
++        rec_start = bisect_left(rec_inter_time, lower)
++        search_start = bisect_left(search_inter_time, lower)
++        query_start = bisect_left(query_inter_time, lower)
++        rec_inter_history, rec_inter_time = rec_inter_history[rec_start:], rec_inter_time[rec_start:]
++        search_inter_history, search_inter_time = search_inter_history[search_start:], search_inter_time[search_start:]
++        query_inter_history, query_inter_time = query_inter_history[query_start:], query_inter_time[query_start:]
++        rec_poses = [max(0, pos - rec_start) for pos in rec_poses]
++        src_poses = [max(0, pos - search_start) for pos in src_poses]
++        query_poses = [max(0, pos - query_start) for pos in query_poses]
++        for times in (rec_inter_time, search_inter_time, query_inter_time, session_time_list[:-1]):
++            assert all(lower <= timestamp < time for timestamp in times)
++
+ 
+@@ -156,3 +183,3 @@
+             if i == 0:
+-                session_time = search_inter_time[:query_poses[0]]
++                session_time = search_inter_time[:src_poses[0]]
+             else:
+@@ -190,2 +217,3 @@
+         session_label_list = pad_or_truncate(session_label, const.ours_session_len)
++        auxiliary_label_list = pad_or_truncate(auxiliary_label, const.ours_session_len)
+ 
+@@ -224,3 +252,3 @@
+                 query_sessions_time_normalized, search_sessions_time_normalized, rec_sessions_time_normalized, session_time_list_normalized, \
+-                user_vocab[user_id], time, lag_time, label, session_label_list # session_label_list 这个个人感觉可以加上最后的 label 之后 prediction 不动，label 截取一下，把第一个扔了
++                user_vocab[user_id], time, lag_time, label, session_label_list, auxiliary_label_list
+ 
+@@ -284,3 +312,3 @@
+                 query_sessions_time_normalized, search_sessions_time_normalized, rec_sessions_time_normalized, session_time_list_normalized, \
+-                user_id, time, lag_time, label, session_label_list = zip(*batch)
++                user_id, time, lag_time, label, session_label_list, auxiliary_label_list = zip(*batch)
+     
+@@ -305,3 +333,3 @@
+             query_sessions_time_normalized, search_sessions_time_normalized, rec_sessions_time_normalized, session_time_list_normalized, \
+-            user_id, time,  lag_time, label, session_label_list
+-
++            user_id, time, lag_time, label, session_label_list, torch.tensor(auxiliary_label_list)
++
+--- a/models/NHP_OAM.py
++++ b/models/NHP_OAM.py
+@@ -96,3 +96,3 @@
+         self.transformer_layer = nn.TransformerEncoderLayer(d_model=item_dim, nhead=2, batch_first=True)
+-        self.transformer = nn.TransformerEncoder(self.transformer_layer, num_layers=2)
++        self.transformer = nn.TransformerEncoder(self.transformer_layer, num_layers=2, enable_nested_tensor=False)
+ 
+@@ -196,3 +196,3 @@
+             query_sessions_time_normalized, search_sessions_time_normalized, rec_sessions_time_normalized, session_time_list_normalized, 
+-            user_id, time, lag_time, label, session_label_list):
++            user_id, time, lag_time, label, session_label_list, auxiliary_label_list):
+         
+@@ -209,3 +209,3 @@
+         # negative log-likelihood
+-        event_ll, non_event_ll = utils.log_likelihood(self, enc_out, session_time_list_normalized, session_label_list, query_ratio=query_ratio)
++        event_ll, non_event_ll = utils.log_likelihood(self, enc_out, session_time_list_normalized, auxiliary_label_list, query_ratio=query_ratio)
+         # event_loss = -torch.mean(event_ll)
+--- a/models/transformer/Constants.py
++++ b/models/transformer/Constants.py
+@@ -2 +2,3 @@
+ 
++UNKNOWN = 3
++ANCHOR = 4
+--- a/models/transformer/Models.py
++++ b/models/transformer/Models.py
+@@ -81,4 +81,5 @@
+         tem_enc = self.temporal_enc(event_time, non_pad_mask)
+-        envent_emb = self.event_emb(event_type)
+-        enc_output = envent_emb+session_embedding
++        # UNKNOWN and ANCHOR are visible slots with no outcome embedding.
++        label_index = event_type.masked_fill(event_type.gt(self.event_emb.num_embeddings - 1), Constants.PAD)
++        enc_output = self.event_emb(label_index) + session_embedding
+ 
+@@ -235,3 +236,2 @@
+         non_pad_mask = get_non_pad_mask(event_type)
+-        non_pad_mask[:,:,-1] = 1
+ 
+--- a/models/utils.py
++++ b/models/utils.py
+@@ -38,6 +38,3 @@
+     # add 1e-9 in case some events have 0 likelihood
+-    event += math.pow(10, -9)
+-    event.masked_fill_(~non_pad_mask.bool(), 1.0)
+-
+-    result = torch.log(event)
++    result = torch.log((event + 1e-9).masked_fill(~non_pad_mask.bool(), 1.0))
+     return result
+@@ -48,6 +45,6 @@
+ 
+-    diff_time = (time[:, 1:] - time[:, :-1]) * non_pad_mask[:, 1:]
+-    diff_lambda = (all_lambda[:, 1:] + all_lambda[:, :-1]) * non_pad_mask[:, 1:]
+-
+-    biased_integral = diff_lambda * diff_time
++    valid_interval = non_pad_mask[:, 1:].bool() & non_pad_mask[:, :-1].bool()
++    diff_time = time[:, 1:] - time[:, :-1]
++    diff_lambda = all_lambda[:, 1:] + all_lambda[:, :-1]
++    biased_integral = (diff_lambda * diff_time).masked_fill(~valid_interval, 0.0)
+     result = 0.5 * biased_integral

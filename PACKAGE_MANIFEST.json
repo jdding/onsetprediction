@@ -6,9 +6,9 @@
       "sha256": "1ca5bc95bda4f229e56d1a988385a7db7f980ddacffcd4a72e038f1dd9cd4e08"
     },
     {
-      "bytes": 1029,
+      "bytes": 1224,
       "path": "ARTIFACT_QUICKSTART.md",
-      "sha256": "562b98cec7f23cc0c5561a90b758407c4243e21eeae0ab824b804a905f8bfa9d"
+      "sha256": "7bfde839245b85f29005a9fe12218f5ec26a9d52f0fe9380f2459f963bc241ca"
     },
     {
       "bytes": 1074,
@@ -16,9 +16,9 @@
       "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458"
     },
     {
-      "bytes": 6317,
+      "bytes": 6935,
       "path": "README.md",
-      "sha256": "35edfef946d0ea39c43385dbf9ed22b73fcc823ca68a1d1849782fdde5644281"
+      "sha256": "b45ca5a6013a4fc9c57abff56364dfb4e8299ee0c6d68784a2da3862484671f9"
     },
     {
       "bytes": 903,
@@ -91,9 +91,154 @@
       "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
     },
     {
-      "bytes": 54,
+      "bytes": 3773,
+      "path": "replays/README.md",
+      "sha256": "1db95c9e380249fc965c9a91d79d8eed212f7d0125bfff8c7d0b53291a4881a3"
+    },
+    {
+      "bytes": 3391,
+      "path": "replays/kuaisar/kuaisar_transfer_preflight.py",
+      "sha256": "6a6bf384761c2a490318d5df59d7c8fc1447b7116e62b17b761e7f6b550b3def"
+    },
+    {
+      "bytes": 3465,
+      "path": "replays/kuaisar/prepare_kuaisar_transfer.py",
+      "sha256": "039920abfc94fda2621f5a91a005bc9c68a69ba7f251d8ecf4556764f315d0e3"
+    },
+    {
+      "bytes": 3706,
+      "path": "replays/kuaisar/run_kuaisar_transfer.py",
+      "sha256": "c9b91001dbb44de991b2f5d9469c656dc4b2b5c6dc7fe1adad5e1f000c7d8e40"
+    },
+    {
+      "bytes": 7076,
+      "path": "replays/qilin/closure/audit_strata.py",
+      "sha256": "c5067f30f7cbea34feaf20d97de8ccf763a7e1ed9f73247fc0a5180abe5bcdd2"
+    },
+    {
+      "bytes": 3903,
+      "path": "replays/qilin/closure/summarize_six_hour.py",
+      "sha256": "d0059dc65d87e8aa5369d712d0d2bf79d62c70cac5a63cd52f62aca71e4bea8a"
+    },
+    {
+      "bytes": 6151,
+      "path": "replays/qilin/core/model.patch",
+      "sha256": "d62db7c4e52f9442a617c73822c15a69d709e8698909a351c9d28ed4d8be5fd6"
+    },
+    {
+      "bytes": 2462,
+      "path": "replays/qilin/core/model_hashes.json",
+      "sha256": "50a634262cd6289e6c4b18a39aa7b9b150373421d3430988ef2a805fb14b0888"
+    },
+    {
+      "bytes": 9696,
+      "path": "replays/qilin/core/run_pair.py",
+      "sha256": "3597eb6285fd355b154948b1352b4d48c5d1fa969b7872bdd64e3ff1cbd074fd"
+    },
+    {
+      "bytes": 4718,
+      "path": "replays/qilin/core/summarize_pair.py",
+      "sha256": "c3131c42462222b06cf61592f91a36f4271c8859a9958b2cc43e4a68d93aff8e"
+    },
+    {
+      "bytes": 5295,
+      "path": "replays/qilin/prepare_inputs.py",
+      "sha256": "ab1dcbbe80690263404a8f22aa1e6755e9e906a922b02cbd384416edf40285dc"
+    },
+    {
+      "bytes": 1337,
+      "path": "replays/qilin/prepare_model.py",
+      "sha256": "2221dab94b43c0d2568e0c825a33182cbf046d9e912c89702c98f21036d57f53"
+    },
+    {
+      "bytes": 3154,
+      "path": "replays/qilin/prepare_timing.py",
+      "sha256": "4944304e76de0662cba836027830f75f94ec63bfc396b1fe3e96a3a375fbd4b0"
+    },
+    {
+      "bytes": 7314,
+      "path": "replays/qilin/reconstruct_logs.py",
+      "sha256": "2d6e6577d25d4c65b25c3d372ff1b61f3d28afa139e75b60659eaa7257d1c3f3"
+    },
+    {
+      "bytes": 7384,
+      "path": "replays/qilin/window/six_hour/model.patch",
+      "sha256": "7cef91077f68dcb17d01f355a661ae7135e2e0f67ad5782b3c68a295f31e37b6"
+    },
+    {
+      "bytes": 2462,
+      "path": "replays/qilin/window/six_hour/model_hashes.json",
+      "sha256": "10d8c68eaaa2e0f2d6a6067a2a66146bc2307d1e59b784b4126b67a6dea457b5"
+    },
+    {
+      "bytes": 9763,
+      "path": "replays/qilin/window/six_hour/run_pair.py",
+      "sha256": "bfdb9fdc112c07a2e0289a410b62bf1646e782b36d748934c8a144900f244974"
+    },
+    {
+      "bytes": 49,
+      "path": "replays/requirements.txt",
+      "sha256": "b3a3e975c64cedc0ebefe546fb27cdd4ca73900c6733dcb3b598ccdd73e8fd92"
+    },
+    {
+      "bytes": 55,
       "path": "requirements.txt",
-      "sha256": "c81c2cc80827c6a2e565de01b8592d56fe29845e9506013350d62d65f6e0972a"
+      "sha256": "36e2db14759eacda6e79c123542e4c7aaed1472df81503b9876ca357a290076d"
+    },
+    {
+      "bytes": 1240,
+      "path": "results/current/fig2_predictable_attributable_source.csv",
+      "sha256": "eff027642593447cd7c9eba398391b04c8e1c85cb65ceba90fa6188bffc322c6"
+    },
+    {
+      "bytes": 4553,
+      "path": "results/current/kuaisar_features.json",
+      "sha256": "02463a09dac2282a8ee42cd0e5893acd51187e366a09d8e40922e45121ec561b"
+    },
+    {
+      "bytes": 1320,
+      "path": "results/current/kuaisar_fixed_horizon.json",
+      "sha256": "f94065564ccf84bcfee9dd391a3345e557bab45d594e9b29b4fe1a3f115a6f45"
+    },
+    {
+      "bytes": 3592,
+      "path": "results/current/qilin_features.json",
+      "sha256": "f65d373302f7db02f232fb564e46cf60b1cfda0c399f610d355532788ca06ea1"
+    },
+    {
+      "bytes": 2598,
+      "path": "results/current/qilin_full_test_tail.json",
+      "sha256": "7e9366e6d4700563bd19ac1f52081462c5f805f14cab795a9de0189bc229e8c9"
+    },
+    {
+      "bytes": 10898,
+      "path": "results/current/qilin_history_time_strata.json",
+      "sha256": "80e5e32ca710881fc32eb8055e3462c4e9bdbab028c2a8cae40b8b1813b369c5"
+    },
+    {
+      "bytes": 2775,
+      "path": "results/current/qilin_matched_pair.json",
+      "sha256": "9cb99d89c98f7e7b30770bf9bf44a1d92f5464d4007b2d84b6514d115ff6f67e"
+    },
+    {
+      "bytes": 1839,
+      "path": "results/current/qilin_sequence_models.json",
+      "sha256": "d3399d5739e43abfff4ef39b94854239ad44acfdf86393f57fe3d1327a12ec05"
+    },
+    {
+      "bytes": 1841,
+      "path": "results/current/qilin_six_hour.json",
+      "sha256": "074bd5c2da6148ae00015091a8c8a66583d0d8288a68fea746f4c55e33f9dcf7"
+    },
+    {
+      "bytes": 1147,
+      "path": "results/current/qilin_timestamp_tie.json",
+      "sha256": "eee5ff289b658f9eb3b74f076f42074c8842680e52f580357af7b8b955237e67"
+    },
+    {
+      "bytes": 1163,
+      "path": "results/current/query_ranking.json",
+      "sha256": "7b72e569d7ff335cb008bac399950d4c990d86e654b40b3f4fa6742071775804"
     },
     {
       "bytes": 1244,
@@ -276,6 +421,11 @@
       "sha256": "11b71954d150d55357e3e2502b9d490cf0ccc4332be7acaf0b3b1528e28dfc35"
     },
     {
+      "bytes": 1497,
+      "path": "scripts/check_current_evidence.py",
+      "sha256": "b62239f2f534d0c5c20e6bc24d0f8fd5ac08d37da017edccc52641c8eeaab79a"
+    },
+    {
       "bytes": 2528,
       "path": "scripts/make_summary_tables.py",
       "sha256": "3b3b6a1e7cef98465807b2a1e2ed94d02a7310e6da529bf64811a7228d26b739"
@@ -291,9 +441,9 @@
       "sha256": "1a1c9d7124b9e75aeb4559c2724341bdf557ac889844d3247844c7dce8dd00ff"
     },
     {
-      "bytes": 18652,
+      "bytes": 18637,
       "path": "scripts/run_pb_r2s11_nhp_oam_bridge_smoke.py",
-      "sha256": "c7c7bb15b00c2c9f13520dae0c63400a4eff752d64c6528f5cf5447a4091bae1"
+      "sha256": "9f9d35cdfd8a160e7a4212d4929cde846537b89b6ada96f32e6d1e03f1d2f24e"
     },
     {
       "bytes": 32408,
@@ -301,14 +451,29 @@
       "sha256": "b41512d8c8d00ef378e338c95484edd21d130c224eb6afab3a2c790c673538c0"
     },
     {
+      "bytes": 29577,
+      "path": "scripts/run_pb_r2s23_clean_state_time_baseline.py",
+      "sha256": "61a9d3cc7dbd7c196a3f505f8f7a44903b82b801e6cfebce84df6aabe783ee01"
+    },
+    {
+      "bytes": 19083,
+      "path": "scripts/run_pb_r2s55_asof_contract_replay.py",
+      "sha256": "f0622bae7c320a2e38d0e9996bd31b875f4b0987110c66442349be09308d2e98"
+    },
+    {
       "bytes": 35129,
       "path": "scripts/run_registered_nhp_oam_audit.py",
       "sha256": "a55dc07a7bb46face36a0f03243de7b98ea94505c52bd66d3f9a8af170d5172e"
     },
     {
-      "bytes": 459,
+      "bytes": 502,
       "path": "scripts/run_smoke.sh",
-      "sha256": "a99d1c2cc57861bbb6473e5e9bc84e656109872f65a6955ec3eff345641b45e6"
+      "sha256": "fae91042c1358b86c4435addbb16a8e781e9ac338c9aed74d5c7fb99cb9968a6"
+    },
+    {
+      "bytes": 7199,
+      "path": "scripts/summarize_pb_r2s61_mature_neural_replay.py",
+      "sha256": "a5cc2509683f954ee2d135db3a85ccfb7323baea7562861cd13eaa554c802c0b"
     },
     {
       "bytes": 7661,
@@ -338,7 +503,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "711bbb9c67416d529754bb615f620645328407b8549e141473ac31091c93f41d",
+  "package_fingerprint": "be1d35bdfe5a0677e157d7f1a36eb2a4e2338c74e6d31d12386a9ad0900a5628",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"

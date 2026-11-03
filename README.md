@@ -1,8 +1,6 @@
 # OnsetPrediction
 
-Reviewer artifact for *What Predicts Search After
-Recommendation? Distinguishing User State from Recommendation
-Context*.
+Reviewer artifact for *What Predicts Search After Recommendation? An Audit of Prediction-Time Evidence*.
 
 Anonymous review mirror:
 https://anonymous.4open.science/r/onsetprediction-53ED/
@@ -13,10 +11,22 @@ before it occurs, and which prediction-time input carries that
 signal? A **state contract** specifies exactly which fields are
 admissible when the prediction is made.
 
+## Current manuscript evidence
+
+Start with [the replay guide](replays/README.md) and [the aggregate results](results/current/).
+The corrected Qilin comparison holds the observed events fixed and varies the
+availability of their labels. The six-hour run uses a bounded Qilin cohort. The fixed-horizon KuaiSAR
+experiment uses a separate endpoint.
+
+The older ledgers and fixture checks below document the earlier WSDM snapshot.
+Use the current results directory for manuscript numbers. The earlier neural
+scores came from a loader whose attention mask could treat unresolved events
+as padding. The corrected scripts use a separate unresolved-label token.
+
 ## Reviewer Route
 
-The self-contained route requires Bash and Python 3. It uses no GPU,
-private dataset, or third-party Python package.
+The CPU-only fixture route requires Bash and the Python dependencies listed
+in `requirements.txt`.
 
 **1. Run the integrity and fixture checks.**
 

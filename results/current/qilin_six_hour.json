@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "seeds": [
+    20261028,
+    20261029,
+    20261030
+  ],
+  "bootstrap_replicates": 2000,
+  "window_hours": 6,
+  "min_observed_history_hours": 6,
+  "scope": "bounded inputs, minimum observed age, and eligible mature cohort",
+  "timing_sha256": "fb7b4499a301e91d449516e37543d712cddabc08d02fdc086de94b078c61aaeb",
+  "receipt_sha256": {
+    "official_20261028": "a0c750ce9543d5b8afcd9ae0b271396ca232d0e98d6788be478d3a9c99aefa44",
+    "official_20261029": "b1a4ed7aad6902834b70921fe212570df762e2185ecadef5a3ccb1a9c1ec4729",
+    "official_20261030": "150891f88a23e536d40af91f687b1e6de176c6a2ed064eb0e987d172bb8bbe0e",
+    "strict_20261028": "1e895cbff1ce169bd9fea6fe1497de75bd39845458107b042c35c7c34512df6d",
+    "strict_20261029": "af9ad5f4784938f9ff1ec3e9c5e61b49b3d8787275e258e954be1d84414c8266",
+    "strict_20261030": "3b64894b14defeac4230e7ec9039f27e5988c2582a1eb57b915b9fd0a50bdfda"
+  },
+  "n": 10335,
+  "positives": 2345,
+  "users": 2263,
+  "ap": {
+    "timing": 0.3361587560697433,
+    "official": 0.5916819644794039,
+    "strict": 0.26374654802719427
+  },
+  "per_seed_ap": {
+    "timing": [
+      0.3361587560697433
+    ],
+    "official": [
+      0.5707969426973643,
+      0.5907780700851321,
+      0.6134708806557155
+    ],
+    "strict": [
+      0.291547744462337,
+      0.2536011626023543,
+      0.24609073701689146
+    ]
+  },
+  "contrasts": {
+    "official_minus_strict": {
+      "delta": 0.32793541645220964,
+      "ci95": [
+        0.2894607567594166,
+        0.36247015921333264
+      ]
+    },
+    "official_minus_timing": {
+      "delta": 0.2555232084096606,
+      "ci95": [
+        0.2185397777776916,
+        0.2900903085418002
+      ]
+    },
+    "strict_minus_timing": {
+      "delta": -0.07241220804254905,
+      "ci95": [
+        -0.09954958618804002,
+        -0.04482939708946915
+      ]
+    }
+  }
+}

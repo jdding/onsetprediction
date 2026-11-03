@@ -1,5 +1,7 @@
 # Artifact Quickstart
 
+For the current manuscript, start with [the replay guide](replays/README.md) and [the aggregate results](results/current/). The compact ledgers listed below belong to the earlier WSDM snapshot.
+
 Anonymous review mirror:
 https://anonymous.4open.science/r/onsetprediction-53ED/
 

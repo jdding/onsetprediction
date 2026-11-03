@@ -1,0 +1,4 @@
+-r ../requirements.txt
+pyarrow
+pytz
+torch==2.7.1

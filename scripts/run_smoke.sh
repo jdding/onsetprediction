@@ -5,3 +5,5 @@ python3 scripts/audit_prior_label_observability.py --history tests/fixtures/prio
 python3 scripts/test_kuaisar_delivery_policy_control_audit.py
 python3 scripts/check_artifact.py
 python3 scripts/make_summary_tables.py
+
+python3 scripts/check_current_evidence.py

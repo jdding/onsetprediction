@@ -1,0 +1,162 @@
+{
+  "kuaisar_f2s_primary_chronological": {
+    "n": 180000,
+    "positives": 673,
+    "users": 9846,
+    "metrics": {
+      "observable_state_H": {
+        "ap": 0.02767532440055733,
+        "auc": 0.7911402870983587,
+        "precision_1pct": 0.052222222222222225,
+        "recall_1pct": 0.13967310549777118
+      },
+      "state_plus_cardinality_Hn": {
+        "ap": 0.05390460261504981,
+        "auc": 0.844979268740394
+      },
+      "state_plus_shuffled_cardinality_Hn_null": {
+        "ap": 0.027378527659854636,
+        "auc": 0.7913514903348677
+      },
+      "state_cardinality_context_HnC": {
+        "ap": 0.058548785882457696,
+        "auc": 0.8550407938891813
+      },
+      "state_cardinality_matched_context_shuffle_HnC_null": {
+        "ap": 0.05412039059410334,
+        "auc": 0.8474273313004672
+      },
+      "frequency": {
+        "ap": 0.011266256764344697,
+        "auc": 0.6894456034979919,
+        "precision_1pct": 0.023333333333333334,
+        "recall_1pct": 0.06240713224368499
+      }
+    },
+    "contrasts": {
+      "state_frequency": {
+        "main": "observable_state_H",
+        "ref": "frequency",
+        "delta": 0.016409067636212634,
+        "ci95": [
+          0.010650586872450813,
+          0.023849500414965058
+        ]
+      },
+      "cardinality_state": {
+        "main": "state_plus_cardinality_Hn",
+        "ref": "observable_state_H",
+        "delta": 0.02622927821449248,
+        "ci95": [
+          0.01819159455216373,
+          0.03697568818754278
+        ]
+      },
+      "cardinality_shuffle": {
+        "main": "state_plus_cardinality_Hn",
+        "ref": "state_plus_shuffled_cardinality_Hn_null",
+        "delta": 0.026526074955195177,
+        "ci95": [
+          0.018458091270324533,
+          0.03737550087115853
+        ]
+      },
+      "context_shuffle": {
+        "main": "state_cardinality_context_HnC",
+        "ref": "state_cardinality_matched_context_shuffle_HnC_null",
+        "delta": 0.004428395288354356,
+        "ci95": [
+          -0.001703788948798577,
+          0.009987153987257247
+        ]
+      }
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20261028,
+      "unit": "user",
+      "estimand": "AP of fixed mean prediction scores",
+      "training_variance": "per-seed AP separately"
+    }
+  },
+  "kuaisar_f2s_second_chronological": {
+    "n": 180000,
+    "positives": 680,
+    "users": 10792,
+    "metrics": {
+      "observable_state_H": {
+        "ap": 0.028715940207369384,
+        "auc": 0.760687392568002,
+        "precision_1pct": 0.05611111111111111,
+        "recall_1pct": 0.14852941176470588
+      },
+      "state_plus_cardinality_Hn": {
+        "ap": 0.06142263269095584,
+        "auc": 0.8215423790528927
+      },
+      "state_plus_shuffled_cardinality_Hn_null": {
+        "ap": 0.027834148473422568,
+        "auc": 0.7599414331592551
+      },
+      "state_cardinality_context_HnC": {
+        "ap": 0.06597290464664035,
+        "auc": 0.8285527064662581
+      },
+      "state_cardinality_matched_context_shuffle_HnC_null": {
+        "ap": 0.0637335984029721,
+        "auc": 0.8228328751754996
+      },
+      "frequency": {
+        "ap": 0.011270734573541639,
+        "auc": 0.6630520856569262,
+        "precision_1pct": 0.025,
+        "recall_1pct": 0.0661764705882353
+      }
+    },
+    "contrasts": {
+      "state_frequency": {
+        "main": "observable_state_H",
+        "ref": "frequency",
+        "delta": 0.017445205633827746,
+        "ci95": [
+          0.010936641800536539,
+          0.025975645724589384
+        ]
+      },
+      "cardinality_state": {
+        "main": "state_plus_cardinality_Hn",
+        "ref": "observable_state_H",
+        "delta": 0.03270669248358646,
+        "ci95": [
+          0.02298920657329785,
+          0.045326423764001464
+        ]
+      },
+      "cardinality_shuffle": {
+        "main": "state_plus_cardinality_Hn",
+        "ref": "state_plus_shuffled_cardinality_Hn_null",
+        "delta": 0.03358848421753327,
+        "ci95": [
+          0.02390911471660659,
+          0.04647875204227946
+        ]
+      },
+      "context_shuffle": {
+        "main": "state_cardinality_context_HnC",
+        "ref": "state_cardinality_matched_context_shuffle_HnC_null",
+        "delta": 0.0022393062436682487,
+        "ci95": [
+          -0.004892554070169455,
+          0.009677856279690252
+        ]
+      }
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20261028,
+      "unit": "user",
+      "estimand": "AP of fixed mean prediction scores",
+      "training_variance": "per-seed AP separately"
+    }
+  }
+}

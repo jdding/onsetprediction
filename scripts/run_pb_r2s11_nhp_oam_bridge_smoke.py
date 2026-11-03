@@ -32,7 +32,7 @@ from torch.utils.data import DataLoader
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_ANCHORS = PROJECT / "provenance/qilin_feed2search/work/qp1_feed_to_search_table.parquet"
 DEFAULT_EVENTS = PROJECT / "provenance/qilin_feed2search/work/qp1_reconstructed_events.parquet"
-DEFAULT_OFFICIAL = Path("/private/tmp/pb_r2s11_repos/NHP_OAM/NHP_OAM_OAMD")
+DEFAULT_OFFICIAL = PROJECT / "external/NHP_OAM/NHP_OAM_OAMD"
 DEFAULT_OUT = PROJECT / "data/processed/pb_r2s11_nhp_oam_smoke"
 DEFAULT_RESULT_JSON = PROJECT / "reports/PB_R2S11_NHP_OAM_BRIDGE_SMOKE.json"
 DEFAULT_RESULT_MD = PROJECT / "reports/PB_R2S11_NHP_OAM_BRIDGE_SMOKE.md"

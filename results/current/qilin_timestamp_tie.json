@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "equal_timestamp": {
+    "train": {
+      "slots": 3,
+      "anchors": 1
+    },
+    "valid": {
+      "slots": 0,
+      "anchors": 0
+    },
+    "test": {
+      "slots": 4,
+      "anchors": 1
+    }
+  },
+  "test_rows_after_excluding_tied": 13933,
+  "per_seed_ap": {
+    "timing": [
+      0.30231195057517324
+    ],
+    "official": [
+      0.6286221500132999,
+      0.5094533604632517,
+      0.6336406687421987
+    ],
+    "strict": [
+      0.2607407760102853,
+      0.22963075015347573,
+      0.2238193555272061
+    ]
+  },
+  "contrasts": {
+    "official_minus_strict": {
+      "mean_delta_ap": 0.3525084325092611,
+      "ci95": [
+        0.29952396367793044,
+        0.397998545122059
+      ]
+    },
+    "strict_minus_timing": {
+      "mean_delta_ap": -0.06424832334485087,
+      "ci95": [
+        -0.09859241663528878,
+        -0.03483325661274809
+      ]
+    },
+    "official_minus_timing": {
+      "mean_delta_ap": 0.28826010916441025,
+      "ci95": [
+        0.23369856929385915,
+        0.3396894939023709
+      ]
+    }
+  },
+  "bootstrap_replicates": 2000,
+  "scope": "evaluation sensitivity; fitted weights held fixed"
+}

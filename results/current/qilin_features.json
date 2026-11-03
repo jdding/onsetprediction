@@ -1,0 +1,157 @@
+{
+  "n": 28363,
+  "positives": 3730,
+  "users": 7289,
+  "metrics": {
+    "prior": {
+      "ap": 0.2444783504371523,
+      "auc": 0.6552804118888881,
+      "lift_5pct": 2.743663834554788
+    },
+    "behavior": {
+      "ap": 0.3276401256064655,
+      "auc": 0.7630956816032548,
+      "lift_5pct": 3.3438402983636477
+    },
+    "behavior_text": {
+      "ap": 0.32857091440336883,
+      "auc": 0.7630746000074662,
+      "lift_5pct": 3.199154900838298
+    },
+    "semantic_shuffle": {
+      "ap": 0.3255322750020043,
+      "auc": 0.7647873898753269,
+      "lift_5pct": 3.386710045778566
+    },
+    "label_permuted": {
+      "ap": 0.11249034373386421,
+      "auc": 0.427660392361475,
+      "lift_5pct": 0.685915958638697
+    },
+    "alignment": {
+      "ap": 0.32498375341061736,
+      "auc": 0.7632986014858987,
+      "lift_5pct": 3.365275172071107
+    },
+    "last_query_pca": {
+      "ap": 0.32793369283474044,
+      "auc": 0.76567448753601,
+      "lift_5pct": 3.386710045778566
+    },
+    "query_shuffle": {
+      "ap": 0.3266033342586589,
+      "auc": 0.7643633037004677,
+      "lift_5pct": 3.3491990167905126
+    },
+    "query_noise": {
+      "ap": 0.32480895029546036,
+      "auc": 0.7629438984670296,
+      "lift_5pct": 3.365275172071107
+    },
+    "all_text_shuffle": {
+      "ap": 0.3231388411675579,
+      "auc": 0.7644744908881685,
+      "lift_5pct": 3.3491990167905126
+    }
+  },
+  "contrasts": {
+    "behavior_prior": {
+      "main": "behavior",
+      "ref": "prior",
+      "delta": 0.0831617751693132,
+      "ci95": [
+        0.039516168150670855,
+        0.12781789977092237
+      ]
+    },
+    "text_behavior": {
+      "main": "behavior_text",
+      "ref": "behavior",
+      "delta": 0.0009307887969033368,
+      "ci95": [
+        -0.010450244553019428,
+        0.010335014870305267
+      ]
+    },
+    "text_shuffle": {
+      "main": "behavior_text",
+      "ref": "semantic_shuffle",
+      "delta": 0.003038639401364507,
+      "ci95": [
+        -0.006053612287983548,
+        0.01023768315628561
+      ]
+    },
+    "alignment_behavior": {
+      "main": "alignment",
+      "ref": "behavior",
+      "delta": -0.0026563721958481334,
+      "ci95": [
+        -0.005691795184044617,
+        0.0013205967218106348
+      ]
+    },
+    "last_query_pca_behavior": {
+      "main": "last_query_pca",
+      "ref": "behavior",
+      "delta": 0.0002935672282749491,
+      "ci95": [
+        -0.006089317122883714,
+        0.007089766154931807
+      ]
+    },
+    "query_shuffle_behavior": {
+      "main": "query_shuffle",
+      "ref": "behavior",
+      "delta": -0.0010367913478065982,
+      "ci95": [
+        -0.0034858749657661016,
+        0.0021895103202798556
+      ]
+    },
+    "query_noise_behavior": {
+      "main": "query_noise",
+      "ref": "behavior",
+      "delta": -0.0028311753110051296,
+      "ci95": [
+        -0.006043287711610432,
+        0.0014017805101678097
+      ]
+    },
+    "all_text_shuffle_behavior": {
+      "main": "all_text_shuffle",
+      "ref": "behavior",
+      "delta": -0.004501284438907571,
+      "ci95": [
+        -0.00950948998093695,
+        0.0004780185367838195
+      ]
+    }
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 20261028,
+    "unit": "user",
+    "estimand": "AP of fixed mean prediction scores",
+    "training_variance": "per-seed AP separately"
+  },
+  "counts": {
+    "train": {
+      "n": 52881,
+      "positive": 1152
+    },
+    "valid": {
+      "n": 5903,
+      "positive": 700
+    },
+    "test": {
+      "n": 28363,
+      "positive": 3730
+    }
+  },
+  "feature_dimensions": {
+    "prior": 5,
+    "behavior": 111,
+    "semantic": 61
+  }
+}

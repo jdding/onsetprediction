@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "excluded": 2,
+  "retained": 28361,
+  "bootstrap_draws": 1000,
+  "contrasts": {
+    "behavior_prior": {
+      "delta": 0.08316113027665908,
+      "ci95": [
+        0.03951616226831013,
+        0.1278169556459121
+      ],
+      "delta_change": -6.448926541113842e-07,
+      "same_directional_interval": true
+    },
+    "text_behavior": {
+      "delta": 0.0009308280181395956,
+      "ci95": [
+        -0.010450167230066755,
+        0.01033503046102142
+      ],
+      "delta_change": 3.92212362587685e-08,
+      "same_directional_interval": true
+    },
+    "text_shuffle": {
+      "delta": 0.0030385967914011713,
+      "ci95": [
+        -0.006053616110062866,
+        0.010237683156285505
+      ],
+      "delta_change": -4.260996333549372e-08,
+      "same_directional_interval": true
+    },
+    "alignment_behavior": {
+      "delta": -0.0026562694118305585,
+      "ci95": [
+        -0.005691782557639203,
+        0.0013207412700555778
+      ],
+      "delta_change": 1.027840175749084e-07,
+      "same_directional_interval": true
+    },
+    "last_query_pca_behavior": {
+      "delta": 0.00029359206393858583,
+      "ci95": [
+        -0.006089316770940379,
+        0.0070898654010094694
+      ],
+      "delta_change": 2.4835663636757488e-08,
+      "same_directional_interval": true
+    },
+    "query_shuffle_behavior": {
+      "delta": -0.0010367252268048688,
+      "ci95": [
+        -0.0034856740496632204,
+        0.0021895103202798014
+      ],
+      "delta_change": 6.612100172942448e-08,
+      "same_directional_interval": true
+    },
+    "query_noise_behavior": {
+      "delta": -0.002831166395442508,
+      "ci95": [
+        -0.00604326026548665,
+        0.0014017961795235144
+      ],
+      "delta_change": 8.91556262150317e-09,
+      "same_directional_interval": true
+    },
+    "all_text_shuffle_behavior": {
+      "delta": -0.004501283355644425,
+      "ci95": [
+        -0.00950949032242444,
+        0.0004780495268827552
+      ],
+      "delta_change": 1.0832631458512765e-09,
+      "same_directional_interval": true
+    }
+  },
+  "source_sha256": {
+    "data/processed/pb_r2s63_matched_baselines/qilin.npz": "548f62be9bf6db392840c1c1956d9bc3e7dce661fc223e1abc354ac3356a9a2f",
+    "reports/review_round2_20261028/R63_QILIN.json": "a497f33e911c08816a832a1487569b5fa84e4e1668c73deec80279b70a3cffe8",
+    "reports/review_round2_20261028/R64_ANCHOR_DIAGNOSTICS.parquet": "012b4be628c417a14dc152223c81624fb06cfb83e8ff81b9af815da32af3ecde",
+    "reports/pb_r2s55_asof_replay/PB_R2S55_ASOF_REPLAY.json": "fe39f4246cacbcd0528d75d4888deff241d3d40e32c0a7348997d433177da055"
+  }
+}
