@@ -1,7 +1,10 @@
 # Prediction-time replay
 
+For new paired neural runs, use the [locally tested repair candidate](qilin/local_repairs/).
+The original Qilin commands below reconstruct the archived implementation and its scores.
+
 Read [current implementation notes](../docs/current_implementation_notes.md)
-for the unresolved neural scoring/masking issues and the reconstruction scope.
+for repair status, pending paired runs and reconstruction scope.
 
 [Current aggregate results](../results/current/) contain the corrected neural
 comparison, the bounded-history run, the matched time and coverage strata,

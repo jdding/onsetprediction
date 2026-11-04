@@ -51,9 +51,9 @@
       "sha256": "cc586547d041b4395eb1afb5ff32357da8cf9db46c8f489de07bf9f63ad2d82a"
     },
     {
-      "bytes": 1382,
+      "bytes": 1019,
       "path": "docs/current_implementation_notes.md",
-      "sha256": "1ceb08775def1dae0c81bfb789ea4bbabed0c396d3f19f99342497ed33301842"
+      "sha256": "254e4e4a53290c825110634adc5403ff6e5d6f5058e81329a077bc74313cc78d"
     },
     {
       "bytes": 4014,
@@ -101,9 +101,9 @@
       "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
     },
     {
-      "bytes": 4366,
+      "bytes": 4536,
       "path": "replays/README.md",
-      "sha256": "fa6032f408a0f6dba96f95b7ad8097b3f19f2ff42df1e584e82f565bf5487a77"
+      "sha256": "cadcd2b5cfb03aa3920ee2e1ee01d7c0618635f39a493ad5422c131477ed0658"
     },
     {
       "bytes": 2343,
@@ -174,6 +174,46 @@
       "bytes": 4718,
       "path": "replays/qilin/core/summarize_pair.py",
       "sha256": "c3131c42462222b06cf61592f91a36f4271c8859a9958b2cc43e4a68d93aff8e"
+    },
+    {
+      "bytes": 2745,
+      "path": "replays/qilin/local_repairs/README.md",
+      "sha256": "2aa520c61724af2d6edad1ec6194029f3f0a97cf94e3ec7555e01268e9db1ec3"
+    },
+    {
+      "bytes": 13454,
+      "path": "replays/qilin/local_repairs/core/model.patch",
+      "sha256": "d3f8cc860023bb9e984d40cdca741b8a2905e716340579af3a104c09807000a0"
+    },
+    {
+      "bytes": 2462,
+      "path": "replays/qilin/local_repairs/core/model_hashes.json",
+      "sha256": "2619d80a5a8f31cb51827eba3412ba6f58f9d3badff4cfcd7f6ecc8127635b15"
+    },
+    {
+      "bytes": 9696,
+      "path": "replays/qilin/local_repairs/core/run_pair.py",
+      "sha256": "2f74f92e5de688c898c51523e10f3b5dff804f09512fc4820fbd5bd410bda67a"
+    },
+    {
+      "bytes": 14934,
+      "path": "replays/qilin/local_repairs/six_hour/model.patch",
+      "sha256": "f0e9e255e4214757c14b0a475ffdfab8027dce3d579d69bd783217582aeeef59"
+    },
+    {
+      "bytes": 2462,
+      "path": "replays/qilin/local_repairs/six_hour/model_hashes.json",
+      "sha256": "69c0a2263d962199e67987d9d56a1987aa0653a05bfddca9215ce689f713b953"
+    },
+    {
+      "bytes": 9763,
+      "path": "replays/qilin/local_repairs/six_hour/run_pair.py",
+      "sha256": "bfdb9fdc112c07a2e0289a410b62bf1646e782b36d748934c8a144900f244974"
+    },
+    {
+      "bytes": 6539,
+      "path": "replays/qilin/local_repairs/test_model_repairs.py",
+      "sha256": "172d2dc71efb3444c7c3737ab060cef5395b670a0eb08b7b22383d6ec7b89433"
     },
     {
       "bytes": 5295,
@@ -446,9 +486,9 @@
       "sha256": "99e0c98317e1fdb90f9c327d3df45d3603a27dcb961006ca0792a5f64b26e2d7"
     },
     {
-      "bytes": 59627,
+      "bytes": 59628,
       "path": "scripts/__pycache__/run_kuaisar_delivery_policy_control_audit.cpython-312.pyc",
-      "sha256": "3f6ec35d86e236d66fcecada8ef01ac399edb19c5a44004a409e402b934bb703"
+      "sha256": "9e7f980f4e62914f489d0e0f4fc32f3a1e7de28023eea77a7d0079b22600d9ed"
     },
     {
       "bytes": 3780,
@@ -568,7 +608,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "05443e17f095e78bb61a77ac0311c5aeab22c4ccfd35780a44ecf5fd171a4794",
+  "package_fingerprint": "9a7490af304461d1f27bb5850f4cd369e9ac5be6b7c5481e538f3ab318c65f1b",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
