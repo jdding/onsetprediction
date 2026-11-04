@@ -2,9 +2,9 @@
 
 This version fixes classification train/inference consistency and content
 padding. It has passed seven CPU regression checks for each variant and the
-full prepared-data label-access checks. It has not been fitted; no new APs,
-model-ranking conclusion or GPU/CUDA equivalence claim is attached to it.
-Existing results/current files describe the archived implementation.
+full prepared-data label-access checks. The twelve formal fits are complete; verified results and summary commands
+are in results/repaired_20261105/. Existing results/current files describe the
+archived manuscript snapshot.
 
 Classification uses the same raw query proportion in training and inference.
 The auxiliary intensity retains its separately named min/max normalization.
@@ -33,8 +33,8 @@ After the training backend is available, rerun both arms with the same three
 seeds into fresh output directories. Do not resume archived model weights or
 mix old and new arms. The runner's source/input identity prevents such resume.
 Use the recorded Python 3.13 / PyTorch 2.7.1 training runtime; local CPU
-regressions used Python 3.9 / PyTorch 2.8.0. CUDA and archived-checkpoint
-equivalence still require verification on the training backend.
+regressions used Python 3.9 / PyTorch 2.8.0. All twelve archived checkpoints reproduced full test predictions exactly
+in the pinned CUDA runtime; cross-version CPU/CUDA equality is not claimed.
 
 ```bash
 for seed in 20261028 20261029 20261030; do

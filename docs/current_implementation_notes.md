@@ -1,17 +1,21 @@
-# Current implementation and reproduction notes
+# Implementation and evidence versions
 
-The locally tested neural repair candidate is in replays/qilin/local_repairs/.
-It fixes query-ratio classification consistency and content masking/pooling,
-including word padding and the temporal-encoding axis. Seven CPU regressions
-pass per variant; prepared-data controls pass on both populations. No new
-training results are claimed. Existing aggregate scores remain tied to the
-archived implementation. Absolute neural performance and its timing-baseline
-ranking await the new paired runs. Complete archived-checkpoint/CUDA inference
-equivalence has not yet been verified.
+The scorer/padding repair is fitted and verified. New paired results are in
+results/repaired_20261105/, with the matching code in replays/qilin/local_repairs/.
+All twelve fits completed and their selected checkpoints, source/input hashes,
+predictions and metrics passed readback. Seven regression checks per variant
+also pass in the original training environment. The event-time/as-of gap and
+as-of-versus-timing ordering remain in both populations.
 
-Native KuaiSAR state follows log row order, including recommendation rows with
-the same timestamp. Query ranking assigns exact ties their midpoint rank before
-reciprocation. These definitions preserve the reported numerical results.
+results/current/ is the prior compiled-manuscript snapshot, retained until the
+paper is updated. Its archived neural implementation remains reproducible via
+the original replay paths. The new repair uses shared raw-ratio classification,
+separate auxiliary normalization, Boolean content masks, valid pooling,
+word-padding exclusion and embedding-axis temporal encoding.
 
-The native CSV reconstruction, all 99 model-matrix comparisons and the portable
-input check passed. Fresh fitting on reconstructed native inputs is deferred.
+Native KuaiSAR CSV reconstruction and all fifty refits now reproduce the
+previous prediction arrays and metrics exactly. Native state follows log row
+order, including same-timestamp recommendation rows. Query ranking uses
+reciprocal midpoint rank for exact ties. Neither wording correction changes
+the archived numerical results. Cross-version CPU/CUDA bitwise equivalence is
+not claimed; original-runtime checkpoint replay passed exactly.

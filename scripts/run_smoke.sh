@@ -7,3 +7,5 @@ python3 scripts/check_artifact.py
 python3 scripts/make_summary_tables.py
 
 python3 scripts/check_current_evidence.py
+
+python3 scripts/check_repaired_evidence.py
