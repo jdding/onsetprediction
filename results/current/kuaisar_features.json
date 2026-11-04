@@ -1,162 +1,234 @@
 {
-  "kuaisar_f2s_primary_chronological": {
-    "n": 180000,
-    "positives": 673,
-    "users": 9846,
-    "metrics": {
-      "observable_state_H": {
-        "ap": 0.02767532440055733,
-        "auc": 0.7911402870983587,
-        "precision_1pct": 0.052222222222222225,
-        "recall_1pct": 0.13967310549777118
-      },
-      "state_plus_cardinality_Hn": {
-        "ap": 0.05390460261504981,
-        "auc": 0.844979268740394
-      },
-      "state_plus_shuffled_cardinality_Hn_null": {
-        "ap": 0.027378527659854636,
-        "auc": 0.7913514903348677
-      },
-      "state_cardinality_context_HnC": {
-        "ap": 0.058548785882457696,
-        "auc": 0.8550407938891813
-      },
-      "state_cardinality_matched_context_shuffle_HnC_null": {
-        "ap": 0.05412039059410334,
-        "auc": 0.8474273313004672
-      },
-      "frequency": {
-        "ap": 0.011266256764344697,
-        "auc": 0.6894456034979919,
-        "precision_1pct": 0.023333333333333334,
-        "recall_1pct": 0.06240713224368499
-      }
+  "status": "RUN_COMPLETE",
+  "identity": {
+    "config": {
+      "colsample_bytree": 0.85,
+      "learning_rate": 0.035,
+      "max_depth": 4,
+      "min_child_weight": 8,
+      "n_estimators": 220,
+      "reg_lambda": 3.0,
+      "subsample": 0.85
     },
-    "contrasts": {
-      "state_frequency": {
-        "main": "observable_state_H",
-        "ref": "frequency",
-        "delta": 0.016409067636212634,
-        "ci95": [
-          0.010650586872450813,
-          0.023849500414965058
-        ]
-      },
-      "cardinality_state": {
-        "main": "state_plus_cardinality_Hn",
-        "ref": "observable_state_H",
-        "delta": 0.02622927821449248,
-        "ci95": [
-          0.01819159455216373,
-          0.03697568818754278
-        ]
-      },
-      "cardinality_shuffle": {
-        "main": "state_plus_cardinality_Hn",
-        "ref": "state_plus_shuffled_cardinality_Hn_null",
-        "delta": 0.026526074955195177,
-        "ci95": [
-          0.018458091270324533,
-          0.03737550087115853
-        ]
-      },
-      "context_shuffle": {
-        "main": "state_cardinality_context_HnC",
-        "ref": "state_cardinality_matched_context_shuffle_HnC_null",
-        "delta": 0.004428395288354356,
-        "ci95": [
-          -0.001703788948798577,
-          0.009987153987257247
-        ]
-      }
-    },
-    "bootstrap": {
-      "draws": 1000,
-      "seed": 20261028,
-      "unit": "user",
-      "estimand": "AP of fixed mean prediction scores",
-      "training_variance": "per-seed AP separately"
+    "seeds": [
+      20260715,
+      20260722,
+      20260723,
+      20260724,
+      20260725
+    ],
+    "runtime": {
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "sklearn": "1.8.0",
+      "xgboost": "3.4.1"
     }
   },
-  "kuaisar_f2s_second_chronological": {
-    "n": 180000,
-    "positives": 680,
-    "users": 10792,
-    "metrics": {
-      "observable_state_H": {
-        "ap": 0.028715940207369384,
-        "auc": 0.760687392568002,
-        "precision_1pct": 0.05611111111111111,
-        "recall_1pct": 0.14852941176470588
-      },
-      "state_plus_cardinality_Hn": {
-        "ap": 0.06142263269095584,
-        "auc": 0.8215423790528927
-      },
-      "state_plus_shuffled_cardinality_Hn_null": {
-        "ap": 0.027834148473422568,
-        "auc": 0.7599414331592551
-      },
-      "state_cardinality_context_HnC": {
-        "ap": 0.06597290464664035,
-        "auc": 0.8285527064662581
-      },
-      "state_cardinality_matched_context_shuffle_HnC_null": {
-        "ap": 0.0637335984029721,
-        "auc": 0.8228328751754996
-      },
-      "frequency": {
-        "ap": 0.011270734573541639,
-        "auc": 0.6630520856569262,
-        "precision_1pct": 0.025,
-        "recall_1pct": 0.0661764705882353
-      }
+  "n": 180000,
+  "positives": 673,
+  "users": 9846,
+  "ap": {
+    "frequency": 0.011051674076588424,
+    "state": 0.027964396020530854,
+    "state_count": 0.05363739688647079,
+    "count_shuffle": 0.0281871233150938,
+    "category": 0.05449053433500409,
+    "category_shuffle": 0.053211094804241986,
+    "category_profile": 0.05450007514226163,
+    "category_profile_shuffle": 0.05319319058788343,
+    "joint": 0.05660489627117536,
+    "joint_shuffle": 0.05391142752193475
+  },
+  "auc": {
+    "frequency": 0.689385108202684,
+    "state": 0.7935375074269555,
+    "state_count": 0.8458147144858623,
+    "count_shuffle": 0.7936510738586073,
+    "category": 0.8496799255323713,
+    "category_shuffle": 0.8473133340024467,
+    "category_profile": 0.8507703240225293,
+    "category_profile_shuffle": 0.8461379554070045,
+    "joint": 0.856619707839293,
+    "joint_shuffle": 0.8478279168776911
+  },
+  "per_seed_ap": {
+    "frequency": [
+      0.010821657499673702,
+      0.01031584480220122,
+      0.010406206483211103,
+      0.010490214191526544,
+      0.011399237270376596
+    ],
+    "state": [
+      0.027243982569234545,
+      0.0282210132537336,
+      0.027638848440452446,
+      0.027863459674948812,
+      0.027588813266407473
+    ],
+    "state_count": [
+      0.05274211739705194,
+      0.05507951560152465,
+      0.05266496123199576,
+      0.05276879702677957,
+      0.05400246876286285
+    ],
+    "count_shuffle": [
+      0.02723060329127856,
+      0.03001497157928565,
+      0.02735813058575285,
+      0.026725951691324336,
+      0.02832883790860826
+    ],
+    "category": [
+      0.05344779987265146,
+      0.053939991177644794,
+      0.05468840559508467,
+      0.05537919653833211,
+      0.05325732571342571
+    ],
+    "category_shuffle": [
+      0.05047438723600698,
+      0.05131799247920612,
+      0.05318006398359585,
+      0.05702823387574132,
+      0.052674690987104006
+    ],
+    "category_profile": [
+      0.055983205911326384,
+      0.05308644035618539,
+      0.05321966660348619,
+      0.05475768632414736,
+      0.05439128632926272
+    ],
+    "category_profile_shuffle": [
+      0.05000411633063648,
+      0.05088220017799171,
+      0.05136962671461953,
+      0.052763970966943144,
+      0.05459634449886474
+    ],
+    "joint": [
+      0.056131071798755636,
+      0.055897960624941775,
+      0.05540498062383113,
+      0.05644130071752706,
+      0.055783098691435835
+    ],
+    "joint_shuffle": [
+      0.05176382358675028,
+      0.05189952113235123,
+      0.05345548711291475,
+      0.053893102180778606,
+      0.05210811451527052
+    ]
+  },
+  "contrasts": {
+    "state_frequency": {
+      "main": "state",
+      "ref": "frequency",
+      "delta": 0.01691272194394243,
+      "ci95": [
+        0.0113273859567554,
+        0.02414752986370731
+      ]
     },
-    "contrasts": {
-      "state_frequency": {
-        "main": "observable_state_H",
-        "ref": "frequency",
-        "delta": 0.017445205633827746,
-        "ci95": [
-          0.010936641800536539,
-          0.025975645724589384
-        ]
-      },
-      "cardinality_state": {
-        "main": "state_plus_cardinality_Hn",
-        "ref": "observable_state_H",
-        "delta": 0.03270669248358646,
-        "ci95": [
-          0.02298920657329785,
-          0.045326423764001464
-        ]
-      },
-      "cardinality_shuffle": {
-        "main": "state_plus_cardinality_Hn",
-        "ref": "state_plus_shuffled_cardinality_Hn_null",
-        "delta": 0.03358848421753327,
-        "ci95": [
-          0.02390911471660659,
-          0.04647875204227946
-        ]
-      },
-      "context_shuffle": {
-        "main": "state_cardinality_context_HnC",
-        "ref": "state_cardinality_matched_context_shuffle_HnC_null",
-        "delta": 0.0022393062436682487,
-        "ci95": [
-          -0.004892554070169455,
-          0.009677856279690252
-        ]
-      }
+    "cardinality_state": {
+      "main": "state_count",
+      "ref": "state",
+      "delta": 0.025673000865939936,
+      "ci95": [
+        0.017962631079189894,
+        0.035856031213668885
+      ]
     },
-    "bootstrap": {
-      "draws": 1000,
-      "seed": 20261028,
-      "unit": "user",
-      "estimand": "AP of fixed mean prediction scores",
-      "training_variance": "per-seed AP separately"
+    "cardinality_shuffle": {
+      "main": "state_count",
+      "ref": "count_shuffle",
+      "delta": 0.02545027357137699,
+      "ci95": [
+        0.018087195415237123,
+        0.036032248872843974
+      ]
+    },
+    "category_alignment": {
+      "main": "category",
+      "ref": "category_shuffle",
+      "delta": 0.0012794395307621012,
+      "ci95": [
+        -0.0026062482386456586,
+        0.005524388265456813
+      ]
+    },
+    "category_added": {
+      "main": "category",
+      "ref": "state_count",
+      "delta": 0.0008531374485332976,
+      "ci95": [
+        -0.0025950207244313846,
+        0.0046206500369306335
+      ]
+    },
+    "profile_alignment": {
+      "main": "category_profile",
+      "ref": "category_profile_shuffle",
+      "delta": 0.0013068845543781973,
+      "ci95": [
+        -0.0034810304529789894,
+        0.005930873656950827
+      ]
+    },
+    "profile_added": {
+      "main": "category_profile",
+      "ref": "category",
+      "delta": 9.540807257540918e-06,
+      "ci95": [
+        -0.0017186008392742565,
+        0.0017350902242045366
+      ]
+    },
+    "logged_response_added": {
+      "main": "joint",
+      "ref": "category_profile",
+      "delta": 0.0021048211289137336,
+      "ci95": [
+        -0.0016219809968030495,
+        0.005770388029421183
+      ]
+    },
+    "joint_alignment": {
+      "main": "joint",
+      "ref": "joint_shuffle",
+      "delta": 0.0026934687492406115,
+      "ci95": [
+        -0.0022719682225721817,
+        0.008159037980900728
+      ]
     }
-  }
+  },
+  "bootstrap": {
+    "draws": 1000,
+    "unit": "user",
+    "seed": 20261028,
+    "estimand": "AP of fixed five-seed mean scores"
+  },
+  "old_state_count_max_abs_errors": {
+    "20260715": 0.3385431170463562,
+    "20260722": 0.3798138201236725,
+    "20260723": 0.45740044116973877,
+    "20260724": 0.33382734656333923,
+    "20260725": 0.40564244985580444
+  },
+  "score_sha256": "67b0e188365e531cf9e0d11aff5933d0915eb184e24309d314867b59482cfa0e",
+  "budget_1pct": {
+    "state": {
+      "precision": 0.05444444444444444,
+      "recall": 0.14561664190193166
+    },
+    "frequency": {
+      "precision": 0.02,
+      "recall": 0.05349182763744428
+    }
+  },
+  "provenance": "Fixed R50 primary population, frozen configuration and five seeds; all compared inputs refit in the recorded runtime."
 }

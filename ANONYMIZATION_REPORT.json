@@ -1,7 +1,32 @@
 {
   "blocked": false,
-  "finding_count": 0,
-  "findings": [],
-  "verdict": "pass",
-  "warnings": 0
+  "finding_count": 3,
+  "findings": [
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "PAPER_B_DATA_SPEC_R2S50_20260722.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "replays/kuaisar/category_context/TRANSFER_MANIFEST.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    }
+  ],
+  "verdict": "warn",
+  "warnings": 3
 }

@@ -66,3 +66,11 @@ event-time, as-of, and timing-only models.
 KUAISAR_RAW="$KUAISAR_SNAPSHOT" python replays/kuaisar/prepare_kuaisar_transfer.py data/kuaisar_transfer.npz
 python replays/kuaisar/run_kuaisar_transfer.py data/kuaisar_transfer.npz runs/kuaisar_transfer
 ```
+
+## Native KuaiSAR item-category comparison
+
+The [category replay](kuaisar/category_context/) separates the current item's
+category from row-order profiles and logged responses. All primary feature
+contrasts share five fresh fits in one runtime. Its documented prepared-input
+prerequisites differ from the raw-log fixed-horizon check above. The current
+aggregate result is results/current/kuaisar_features.json.

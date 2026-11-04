@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "path": "PAPER_B_DATA_SPEC_R2S50_20260722.json",
+      "bytes": 8789,
+      "sha256": "3a1ae6e32b161f3786b68cbfa53e02089076903560d7f314cb9f1e0387b77b85"
+    },
+    {
+      "path": "scripts/run_pb_r2s50_delivery_policy_control_audit.py",
+      "bytes": 42218,
+      "sha256": "b6939567ae33b701acf438bd26497d78ee5c6d27b7efac3783853a458b48e3b4"
+    },
+    {
+      "path": "scripts/run_pb_r2s47b_kuaisar_reduced_audit.py",
+      "bytes": 27301,
+      "sha256": "ba7752ea826d3bad73b43d9947ddb2935f5c10769d0bcafb42480faf13366152"
+    },
+    {
+      "path": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+      "bytes": 15839,
+      "sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74"
+    },
+    {
+      "path": "reports/pb_r2s50/scores_kuaisar_f2s_primary_chronological.npz",
+      "bytes": 19151551,
+      "sha256": "e64798a0bf2db006e297903b82321b5221ce83c8af143405d7093feb974f786a"
+    },
+    {
+      "path": "provenance/kuaisar_feed2search/data/processed/r146_feed_to_search_dataset.parquet",
+      "bytes": 23970163,
+      "sha256": "b70a2318b403e7adc1bac090ca224a665b3c01c786b09a70b33fcf7de16d6fbe"
+    },
+    {
+      "path": "provenance/kuaisar_feed2search/data/processed/pb_r2s50_synchronized_recommendation_group_cardinality.parquet",
+      "bytes": 11109115,
+      "sha256": "9bc50d3b6c3fe92fa4edc0a2e128f77fd645930f018b231d2a73ef3fa680adb9"
+    },
+    {
+      "path": "provenance/kuaisar_feed2search/data/processed/pb_r2s50_synchronized_recommendation_group_cardinality.provenance.json",
+      "bytes": 1158,
+      "sha256": "f29daaa85cdf79f876cbb37deecd47973ce58943a8b5687048ac11a7ef36f49c"
+    },
+    {
+      "path": "replays/kuaisar/category_context/run_category_audit.py",
+      "bytes": 10802,
+      "sha256": "7608dc4ca26c7356d1c8e3aa3cc2e7f13d2356c52f291e78e3a8d6bd3b9c0abd"
+    },
+    {
+      "path": "replays/kuaisar/category_context/run_common_category_audit.py",
+      "bytes": 9807,
+      "sha256": "735967f2ad16e0cf1b14237f13fb0863ffcb48fea40850ea97cfc105276c8c6c"
+    }
+  ]
+}

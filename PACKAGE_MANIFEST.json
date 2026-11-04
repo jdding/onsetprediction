@@ -16,6 +16,11 @@
       "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458"
     },
     {
+      "bytes": 8789,
+      "path": "PAPER_B_DATA_SPEC_R2S50_20260722.json",
+      "sha256": "3a1ae6e32b161f3786b68cbfa53e02089076903560d7f314cb9f1e0387b77b85"
+    },
+    {
       "bytes": 6935,
       "path": "README.md",
       "sha256": "b45ca5a6013a4fc9c57abff56364dfb4e8299ee0c6d68784a2da3862484671f9"
@@ -91,9 +96,29 @@
       "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
     },
     {
-      "bytes": 3773,
+      "bytes": 4185,
       "path": "replays/README.md",
-      "sha256": "1db95c9e380249fc965c9a91d79d8eed212f7d0125bfff8c7d0b53291a4881a3"
+      "sha256": "ac67836c1d8c5b48fdc5551f85b9ff01f80a1c3afaccfa36724795bb7a4988d8"
+    },
+    {
+      "bytes": 1479,
+      "path": "replays/kuaisar/category_context/README.md",
+      "sha256": "593168e1b9736c613222afa4646736b81b81a3a72c634f9d92fdfe9ab904be5a"
+    },
+    {
+      "bytes": 2057,
+      "path": "replays/kuaisar/category_context/TRANSFER_MANIFEST.json",
+      "sha256": "abbbe7030a11b66a09625fcede4f7ba5f4e30812a1058c7d9aaf509779edc125"
+    },
+    {
+      "bytes": 10802,
+      "path": "replays/kuaisar/category_context/run_category_audit.py",
+      "sha256": "7608dc4ca26c7356d1c8e3aa3cc2e7f13d2356c52f291e78e3a8d6bd3b9c0abd"
+    },
+    {
+      "bytes": 9807,
+      "path": "replays/kuaisar/category_context/run_common_category_audit.py",
+      "sha256": "735967f2ad16e0cf1b14237f13fb0863ffcb48fea40850ea97cfc105276c8c6c"
     },
     {
       "bytes": 3391,
@@ -181,19 +206,24 @@
       "sha256": "b3a3e975c64cedc0ebefe546fb27cdd4ca73900c6733dcb3b598ccdd73e8fd92"
     },
     {
+      "bytes": 15839,
+      "path": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
+      "sha256": "3476dd2c5ff9f903fe581faf1d869895721b72cd43de9dbcf1d7f95fca7b0d74"
+    },
+    {
       "bytes": 55,
       "path": "requirements.txt",
       "sha256": "36e2db14759eacda6e79c123542e4c7aaed1472df81503b9876ca357a290076d"
     },
     {
-      "bytes": 1240,
+      "bytes": 1245,
       "path": "results/current/fig2_predictable_attributable_source.csv",
-      "sha256": "eff027642593447cd7c9eba398391b04c8e1c85cb65ceba90fa6188bffc322c6"
+      "sha256": "dddae6b465016e9f162799949eb7cf58587750ef337e81995ff2410687ff0c43"
     },
     {
-      "bytes": 4553,
+      "bytes": 5772,
       "path": "results/current/kuaisar_features.json",
-      "sha256": "02463a09dac2282a8ee42cd0e5893acd51187e366a09d8e40922e45121ec561b"
+      "sha256": "3b6ed7db3277e6410a54da08e7b64d673a417d63c4b3059c20dae65a5b2f889d"
     },
     {
       "bytes": 1320,
@@ -421,9 +451,9 @@
       "sha256": "11b71954d150d55357e3e2502b9d490cf0ccc4332be7acaf0b3b1528e28dfc35"
     },
     {
-      "bytes": 1497,
+      "bytes": 2765,
       "path": "scripts/check_current_evidence.py",
-      "sha256": "b62239f2f534d0c5c20e6bc24d0f8fd5ac08d37da017edccc52641c8eeaab79a"
+      "sha256": "1a42e6262bf95d88537de92ddf2207f64101a199a01bcb3ad0a1e4daade3ad24"
     },
     {
       "bytes": 2528,
@@ -454,6 +484,16 @@
       "bytes": 29577,
       "path": "scripts/run_pb_r2s23_clean_state_time_baseline.py",
       "sha256": "61a9d3cc7dbd7c196a3f505f8f7a44903b82b801e6cfebce84df6aabe783ee01"
+    },
+    {
+      "bytes": 27301,
+      "path": "scripts/run_pb_r2s47b_kuaisar_reduced_audit.py",
+      "sha256": "ba7752ea826d3bad73b43d9947ddb2935f5c10769d0bcafb42480faf13366152"
+    },
+    {
+      "bytes": 42218,
+      "path": "scripts/run_pb_r2s50_delivery_policy_control_audit.py",
+      "sha256": "b6939567ae33b701acf438bd26497d78ee5c6d27b7efac3783853a458b48e3b4"
     },
     {
       "bytes": 19083,
@@ -503,7 +543,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "be1d35bdfe5a0677e157d7f1a36eb2a4e2338c74e6d31d12386a9ad0900a5628",
+  "package_fingerprint": "f9ca55a1e4162782e7d4734d2449e416c4ac10aad119aaff14d90bdef4ed6e03",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
