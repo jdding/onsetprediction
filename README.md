@@ -13,6 +13,16 @@ admissible when the prediction is made.
 
 ## Current manuscript evidence
 
+The current neural results use the fitted scorer/content-padding repair:
+core AP 0.571/0.252/0.302 and six-hour AP 0.602/0.269/0.336
+(event-time/strict/timing). The matching portable model is in
+replays/qilin/local_repairs/. Three-seed AP and paired-user intervals are
+available in results/current/, with verified receipts in results/repaired_20261105/.
+The previous manuscript snapshot is in results/archive_20261104/.
+Native raw-CSV reconstruction and all fifty refits reproduced the recorded
+predictions exactly. The anonymous mirror must be refreshed separately.
+
+
 Start with [the replay guide](replays/README.md) and [the aggregate results](results/current/).
 The corrected Qilin comparison holds the observed events fixed and varies the
 availability of their labels. The six-hour run uses a bounded Qilin cohort. The fixed-horizon KuaiSAR

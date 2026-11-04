@@ -1,67 +1,151 @@
 {
   "status": "PASS",
+  "variant": "six_hour",
+  "n": 10335,
+  "positives": 2345,
+  "users": 2263,
   "seeds": [
     20261028,
     20261029,
     20261030
   ],
-  "bootstrap_replicates": 2000,
-  "window_hours": 6,
-  "min_observed_history_hours": 6,
-  "scope": "bounded inputs, minimum observed age, and eligible mature cohort",
-  "timing_sha256": "fb7b4499a301e91d449516e37543d712cddabc08d02fdc086de94b078c61aaeb",
-  "receipt_sha256": {
-    "official_20261028": "a0c750ce9543d5b8afcd9ae0b271396ca232d0e98d6788be478d3a9c99aefa44",
-    "official_20261029": "b1a4ed7aad6902834b70921fe212570df762e2185ecadef5a3ccb1a9c1ec4729",
-    "official_20261030": "150891f88a23e536d40af91f687b1e6de176c6a2ed064eb0e987d172bb8bbe0e",
-    "strict_20261028": "1e895cbff1ce169bd9fea6fe1497de75bd39845458107b042c35c7c34512df6d",
-    "strict_20261029": "af9ad5f4784938f9ff1ec3e9c5e61b49b3d8787275e258e954be1d84414c8266",
-    "strict_20261030": "3b64894b14defeac4230e7ec9039f27e5988c2582a1eb57b915b9fd0a50bdfda"
-  },
-  "n": 10335,
-  "positives": 2345,
-  "users": 2263,
-  "ap": {
-    "timing": 0.3361587560697433,
-    "official": 0.5916819644794039,
-    "strict": 0.26374654802719427
-  },
-  "per_seed_ap": {
-    "timing": [
-      0.3361587560697433
-    ],
-    "official": [
-      0.5707969426973643,
-      0.5907780700851321,
-      0.6134708806557155
-    ],
-    "strict": [
-      0.291547744462337,
-      0.2536011626023543,
-      0.24609073701689146
-    ]
+  "bootstrap_draws": 2000,
+  "estimand": "mean of per-seed APs, fixed scores, paired user bootstrap",
+  "models": {
+    "timing": {
+      "mean_ap": 0.3361587560697433,
+      "per_seed_ap": [
+        0.3361587560697433
+      ],
+      "seed_sd": null,
+      "ci95": [
+        0.29256367429252017,
+        0.3810816076742904
+      ],
+      "auc_mean": 0.6572883481750909
+    },
+    "official": {
+      "mean_ap": 0.6023265041001642,
+      "per_seed_ap": [
+        0.6484388247952373,
+        0.6254306215644964,
+        0.533110065940759
+      ],
+      "seed_sd": 0.0610371267146713,
+      "ci95": [
+        0.5443362970976948,
+        0.6506844579912909
+      ],
+      "auc_mean": 0.7922218693765216
+    },
+    "strict": {
+      "mean_ap": 0.26852238050651356,
+      "per_seed_ap": [
+        0.2886284825158542,
+        0.2626138688480701,
+        0.25432479015561643
+      ],
+      "seed_sd": 0.01789884660808989,
+      "ci95": [
+        0.2325280422260513,
+        0.3043527881793855
+      ],
+      "auc_mean": 0.548155966101906
+    }
   },
   "contrasts": {
     "official_minus_strict": {
-      "delta": 0.32793541645220964,
+      "mean_ap": 0.33380412359365064,
+      "per_seed_ap": [
+        0.3598103422793831,
+        0.36281675271642627,
+        0.2787852757851426
+      ],
+      "seed_sd": 0.04767142578695143,
       "ci95": [
-        0.2894607567594166,
-        0.36247015921333264
+        0.2935589218564809,
+        0.36688031713563524
       ]
     },
     "official_minus_timing": {
-      "delta": 0.2555232084096606,
+      "mean_ap": 0.2661677480304209,
+      "per_seed_ap": [
+        0.31228006872549396,
+        0.28927186549475303,
+        0.19695130987101572
+      ],
+      "seed_sd": 0.0610371267146713,
       "ci95": [
-        0.2185397777776916,
-        0.2900903085418002
+        0.22498387779236076,
+        0.3033496821273812
       ]
     },
     "strict_minus_timing": {
-      "delta": -0.07241220804254905,
+      "mean_ap": -0.06763637556322975,
+      "per_seed_ap": [
+        -0.04753027355388911,
+        -0.07354488722167324,
+        -0.0818339659141269
+      ],
+      "seed_sd": 0.01789884660808989,
       "ci95": [
-        -0.09954958618804002,
-        -0.04482939708946915
+        -0.09536870992092833,
+        -0.040588712636273935
       ]
     }
-  }
+  },
+  "receipts": {
+    "official_seed_20261028": {
+      "receipt_sha256": "035918261105efbb149dd0ca51a6f4f47495802e27e0b5aa831467135b5e5d37",
+      "score_sha256": "cac67cb4b056ae07ebaa3fb14a46f24de9e15f3c08ff1d18d6107f31abe07c5c",
+      "best_sha256": "502c6bd377bcf1bd085d2ed0d81c99f2d60a35a4c8736348955ae40a64b6fcc7",
+      "best_epoch": 22,
+      "epochs": 27
+    },
+    "official_seed_20261029": {
+      "receipt_sha256": "28d6eecb244e5600eb19c021397b2875f64a5cecfb0f46604edfb4a8e0b2131a",
+      "score_sha256": "438503e2b8b78c068389deb2b2ed92e7c56eb5385cc19a3498eda2e76b470522",
+      "best_sha256": "e1395e957cb725bd0735265f4adec921d5d862c9370bba33687628c877dfb744",
+      "best_epoch": 19,
+      "epochs": 24
+    },
+    "official_seed_20261030": {
+      "receipt_sha256": "65bb24b9bf30fedf0b7b9f8e4dd48fd5021620dfcc2fb676e580d6b80ba6e162",
+      "score_sha256": "5d9d87b2eb460173af3a698eae4ffb0cd79f44f395472f85f0a6727a2922ced8",
+      "best_sha256": "d037c8a6301f056de606c348118993f60e41d0e3e12c65835b637a091a8dda96",
+      "best_epoch": 15,
+      "epochs": 20
+    },
+    "strict_seed_20261028": {
+      "receipt_sha256": "5b6e03399fd898b4603d9de0ada5815e55a54f73102d3d2bede4f5f8ba77d113",
+      "score_sha256": "5fa4ef0e1791754ea1719c9822b02aa69d24bfb715c70b58b3ce76328427a724",
+      "best_sha256": "da7a1da3a2667bc9ab7f41fbfe70c6e33b1a173f43cde94f395df890628c7c97",
+      "best_epoch": 12,
+      "epochs": 17
+    },
+    "strict_seed_20261029": {
+      "receipt_sha256": "8d34d1f33d74db4033af58f2e91f81782c1a685946c50a115bf3790dfebfb4d6",
+      "score_sha256": "b3b4219ae0006b6b978c802b774e3deeb2d6a2622f860c9477ef918cea8fa35f",
+      "best_sha256": "0cadad5230b857b196eb8ca1321b0f7249f2703560ee4a910653eaa14682422c",
+      "best_epoch": 1,
+      "epochs": 6
+    },
+    "strict_seed_20261030": {
+      "receipt_sha256": "54941f079ae9a621d5504ca9d182e97265c660f609bcd3f2e858d0a61de0584f",
+      "score_sha256": "e81d31b131b55e78c5117768c5a255d34a0fc66e7fa1c358fd2f7b0fc81ca099",
+      "best_sha256": "073d0eb9f4aa517b685b9de89f213a33d22e94ac31911e781101491c81449f1b",
+      "best_epoch": 1,
+      "epochs": 6
+    }
+  },
+  "timing_sha256": "fb7b4499a301e91d449516e37543d712cddabc08d02fdc086de94b078c61aaeb",
+  "model_source_sha256": "0c6219836f20adad842f4f4750c4111ce20cdb699d01ac75b8e4f5ee9a39734f",
+  "ap": {
+    "timing": 0.3361587560697433,
+    "official": 0.6023265041001642,
+    "strict": 0.26852238050651356
+  },
+  "window_hours": 6,
+  "min_observed_history_hours": 6,
+  "scope": "Joint six-hour lookback and minimum observed-user-age condition"
 }

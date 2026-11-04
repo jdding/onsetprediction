@@ -1,38 +1,31 @@
 {
-  "figure": "fig1_r2s_audit_schematic",
-  "layout": "two-tier unresolved-label timeline and state-contract audit path without subpanel labels",
-  "temporal_interface": [
-    "prior feed anchor t_j",
-    "current recommendation anchor t_i",
-    "prior label resolution r_j after t_i",
-    "downstream query surface after source controls"
-  ],
-  "state_contract": {
-    "official_contract": "admit prior-label state when t_j < t_i",
-    "strict_contract": "exclude the prior label when r_j > t_i",
-    "shared_endpoint": "onset prediction at t_i"
+  "schema": "onsetcheck.mechanism_triptych.v1",
+  "panels": {
+    "a": {
+      "dataset": "Qilin",
+      "timeline": [
+        "10:00:00 prior feed",
+        "10:00:20 predict now",
+        "10:00:35 later search"
+      ],
+      "comparison": "same observed event; eventual positive label versus pending label",
+      "session_start": "retained input states coincide in the reconstructed population"
+    },
+    "b": {
+      "dataset": "KuaiSAR",
+      "contrasts": [
+        "behavior versus behavior plus synchronized count",
+        "current category versus exact-count matched shuffle"
+      ]
+    },
+    "c": {
+      "dataset": "Qilin",
+      "contrasts": [
+        "same next query, current versus shuffled slate ranking",
+        "same slate/user, next versus prior query score"
+      ]
+    }
   },
-  "source_localization_controls": [
-    "propensity",
-    "timing/state",
-    "delivery policy",
-    "label/content",
-    "semantic/query"
-  ],
-  "evaluated_model_interfaces": [
-    "continuous time",
-    "sequence",
-    "transparent state readers"
-  ],
-  "attribution_rule": "context credit only after controls",
-  "paper_readout": [
-    "the upper path makes t_j < t_i < r_j explicit",
-    "official event-time and strict resolution rules are alternative state interfaces for the same onset endpoint",
-    "source localization precedes downstream context attribution"
-  ],
-  "source_documents": [
-    "AUDIT_PAPER_SPEC.json",
-    "WRITING_NAMING_GUIDE.md",
-    "FIGURE_TABLE_SPEC.md"
-  ]
+  "cross_panel_edges": [],
+  "performance_values": []
 }

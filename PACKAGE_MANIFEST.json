@@ -21,9 +21,9 @@
       "sha256": "3a1ae6e32b161f3786b68cbfa53e02089076903560d7f314cb9f1e0387b77b85"
     },
     {
-      "bytes": 6935,
+      "bytes": 7504,
       "path": "README.md",
-      "sha256": "b45ca5a6013a4fc9c57abff56364dfb4e8299ee0c6d68784a2da3862484671f9"
+      "sha256": "26759412e43a2acac8812e893592fdf232cc59bf78ff589c67095a15c547396f"
     },
     {
       "bytes": 903,
@@ -51,9 +51,9 @@
       "sha256": "cc586547d041b4395eb1afb5ff32357da8cf9db46c8f489de07bf9f63ad2d82a"
     },
     {
-      "bytes": 1302,
+      "bytes": 1313,
       "path": "docs/current_implementation_notes.md",
-      "sha256": "9c580187f1154110b046f85b9e95bc4ff984cadd0789fd83445bfb52f74e2529"
+      "sha256": "655afef808256a4062973eede7e805d748239314fb1266e66bcf517f201cf509"
     },
     {
       "bytes": 4014,
@@ -101,9 +101,9 @@
       "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
     },
     {
-      "bytes": 4680,
+      "bytes": 4686,
       "path": "replays/README.md",
-      "sha256": "e381f59c865aee4601ccc7ba4dfc3afc0a9a2d42b9fce772184218acb2a38eda"
+      "sha256": "863603c58f84e2c7e2b706ce7b61ebdbb95826b113c28dac4902dd717cb8d23d"
     },
     {
       "bytes": 2343,
@@ -176,9 +176,9 @@
       "sha256": "c3131c42462222b06cf61592f91a36f4271c8859a9958b2cc43e4a68d93aff8e"
     },
     {
-      "bytes": 2806,
+      "bytes": 2847,
       "path": "replays/qilin/local_repairs/README.md",
-      "sha256": "e2a6f603ff5f5d41ac82821a61c639fd22e365bdb42afb8aad5a86dcee30ce5c"
+      "sha256": "82b78696aa911f0919b6fc1363f8987a0dbec73bd17739f324f8ba8a9d9dc51f"
     },
     {
       "bytes": 13454,
@@ -271,9 +271,39 @@
       "sha256": "36e2db14759eacda6e79c123542e4c7aaed1472df81503b9876ca357a290076d"
     },
     {
+      "bytes": 146,
+      "path": "results/archive_20261104/README.md",
+      "sha256": "0bcf8e50b4ea047791202704197cd83563055cfd5d74142069b2508db507e4ca"
+    },
+    {
       "bytes": 1245,
-      "path": "results/current/fig2_predictable_attributable_source.csv",
+      "path": "results/archive_20261104/fig2_predictable_attributable_source.csv",
       "sha256": "dddae6b465016e9f162799949eb7cf58587750ef337e81995ff2410687ff0c43"
+    },
+    {
+      "bytes": 10898,
+      "path": "results/archive_20261104/qilin_history_time_strata.json",
+      "sha256": "80e5e32ca710881fc32eb8055e3462c4e9bdbab028c2a8cae40b8b1813b369c5"
+    },
+    {
+      "bytes": 2775,
+      "path": "results/archive_20261104/qilin_matched_pair.json",
+      "sha256": "9cb99d89c98f7e7b30770bf9bf44a1d92f5464d4007b2d84b6514d115ff6f67e"
+    },
+    {
+      "bytes": 1841,
+      "path": "results/archive_20261104/qilin_six_hour.json",
+      "sha256": "074bd5c2da6148ae00015091a8c8a66583d0d8288a68fea746f4c55e33f9dcf7"
+    },
+    {
+      "bytes": 1061,
+      "path": "results/current/README.md",
+      "sha256": "640eff7b580872a2c156a1eb417f432413ff98d851a15c1578e5f249e6e4ebdf"
+    },
+    {
+      "bytes": 1242,
+      "path": "results/current/fig2_predictable_attributable_source.csv",
+      "sha256": "4dd04615ab45e02b09e262bc8473c054056239fb0e546ae6b333c5613b3c4283"
     },
     {
       "bytes": 5772,
@@ -301,14 +331,14 @@
       "sha256": "7e9366e6d4700563bd19ac1f52081462c5f805f14cab795a9de0189bc229e8c9"
     },
     {
-      "bytes": 10898,
+      "bytes": 9505,
       "path": "results/current/qilin_history_time_strata.json",
-      "sha256": "80e5e32ca710881fc32eb8055e3462c4e9bdbab028c2a8cae40b8b1813b369c5"
+      "sha256": "0ecb89b8b4948a1651cf10b6e2d106441d3ac2c488b62f6f0194d940a5bd25bd"
     },
     {
-      "bytes": 2775,
+      "bytes": 4526,
       "path": "results/current/qilin_matched_pair.json",
-      "sha256": "9cb99d89c98f7e7b30770bf9bf44a1d92f5464d4007b2d84b6514d115ff6f67e"
+      "sha256": "2d5b2e4b283a0519116e4a29b08fc5854dda21d836c5b9f8e58f6d3278ded643"
     },
     {
       "bytes": 1839,
@@ -316,9 +346,9 @@
       "sha256": "d3399d5739e43abfff4ef39b94854239ad44acfdf86393f57fe3d1327a12ec05"
     },
     {
-      "bytes": 1841,
+      "bytes": 4719,
       "path": "results/current/qilin_six_hour.json",
-      "sha256": "074bd5c2da6148ae00015091a8c8a66583d0d8288a68fea746f4c55e33f9dcf7"
+      "sha256": "6dbde22fa195bbed9d365f49049003c02909589c704ab1f3a19947c637c9da83"
     },
     {
       "bytes": 1147,
@@ -331,14 +361,14 @@
       "sha256": "7b72e569d7ff335cb008bac399950d4c990d86e654b40b3f4fa6742071775804"
     },
     {
-      "bytes": 1244,
+      "bytes": 862,
       "path": "results/figure_source/fig1_r2s_audit_schematic_source.json",
-      "sha256": "7a58a7bd5f34f62948aef0860c359e294b1640798320f7e689d1023b73812a76"
+      "sha256": "bbd8a1ab4aea70783f59e3c4306ab622190141afe96f42b69f00c45ccf399a22"
     },
     {
-      "bytes": 1050,
+      "bytes": 1242,
       "path": "results/figure_source/fig2_predictable_attributable_source.csv",
-      "sha256": "d63500530c940c4442a62af127ccfce5df3abf53a63c1b0e604ad0eaff9ef326"
+      "sha256": "4dd04615ab45e02b09e262bc8473c054056239fb0e546ae6b333c5613b3c4283"
     },
     {
       "bytes": 889,
@@ -391,9 +421,9 @@
       "sha256": "2795dfa0aef875fca2c8ed7112db1ca69c772a84f8738594b285354f406fa63c"
     },
     {
-      "bytes": 1559,
+      "bytes": 1533,
       "path": "results/repaired_20261105/README.md",
-      "sha256": "af8f0e5891fcbbd3f873f36aa669e71c6528b532cbce5b99acc76072a58a591e"
+      "sha256": "0538c0152ca78806d95db4a0754fe312d38f165dc5bca939132cffcf8093529b"
     },
     {
       "bytes": 163,
@@ -521,9 +551,9 @@
       "sha256": "99e0c98317e1fdb90f9c327d3df45d3603a27dcb961006ca0792a5f64b26e2d7"
     },
     {
-      "bytes": 59631,
+      "bytes": 59635,
       "path": "scripts/__pycache__/run_kuaisar_delivery_policy_control_audit.cpython-312.pyc",
-      "sha256": "26e9521184192a3fd215006a7e176a317b67af6bde83d00c84288bbab59dfd87"
+      "sha256": "0d361f12b171af7ff9265f873b8b4e0550e3ab14b41fa1dba9d7279e710307cc"
     },
     {
       "bytes": 3780,
@@ -648,7 +678,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "27e34f82f1b197ffa0e0ab8cf2c551eca6c0cdecdff2ee0a7bdac1d34b1cd593",
+  "package_fingerprint": "d7fe6ee102b04215f6aad1b98ddb65355d0b9ad7292df0954cafbe83ffd1087f",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"

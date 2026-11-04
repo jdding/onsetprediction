@@ -7,9 +7,9 @@ predictions and metrics passed readback. Seven regression checks per variant
 also pass in the original training environment. The event-time/as-of gap and
 as-of-versus-timing ordering remain in both populations.
 
-results/current/ is the prior compiled-manuscript snapshot, retained until the
-paper is updated. Its archived neural implementation remains reproducible via
-the original replay paths. The new repair uses shared raw-ratio classification,
+results/current/ now uses these repaired aggregates; the previous snapshot
+is in results/archive_20261104/. Its archived neural implementation remains
+reproducible via the original replay paths. The new repair uses shared raw-ratio classification,
 separate auxiliary normalization, Boolean content masks, valid pooling,
 word-padding exclusion and embedding-axis temporal encoding.
 

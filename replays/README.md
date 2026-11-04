@@ -1,7 +1,7 @@
 # Prediction-time replay
 
 [Verified repaired results](../results/repaired_20261105/) are available separately
-from the previous manuscript snapshot in results/current/.
+and match the current manuscript aggregates in results/current/.
 
 For new paired neural runs, use the [locally tested repair candidate](qilin/local_repairs/).
 The original Qilin commands below reconstruct the archived implementation and its scores.

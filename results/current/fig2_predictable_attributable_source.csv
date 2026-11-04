@@ -2,7 +2,7 @@ panel,dataset,measure,kind,low,high,point,readout,strict,official,strict_low,str
 a,KuaiSAR,state vs frequency,ci,0.0113273859567554,0.02414752986370731,0.01691272194394243,behavioral signal,,,,,,
 a,KuaiSAR cardinality,count vs state,ci,0.017962631079189894,0.035856031213668885,0.025673000865939936,delivery-pattern proxy,,,,,,
 a,Qilin,behavior vs prior,ci,0.039516168150670855,0.12781789977092237,0.0831617751693132,behavioral signal,,,,,,
-b,Qilin dense,NHP-OAM,contract_pair,,,,"mean of 3 validation-selected APs, matched observed events and auxiliary targets",0.23811102596379205,0.5905231618818657,0.2146383666308761,0.2644375814247646,0.5264507102567663,0.6503300672209076
+b,Qilin dense,NHP-OAM,contract_pair,,,,"mean of 3 validation-selected APs, matched observed events and auxiliary targets",0.25212532446482877,0.571485260819473,0.2207829204944006,0.287884680417434,0.504525393476549,0.6341887015621857
 b,Qilin dense,HGBDT,contract_pair,,,,transparent reader,0.302701613620464,0.7920551913431191,0.26063305622057814,0.35356082301887715,0.7503720958115512,0.828950944535913
 b,Qilin session start,HGBDT,contract_pair,,,,all prior slots resolved,0.15287336746701596,0.15287336746701596,,,,
 c,KuaiSAR,category vs exact-count shuffle,ci,-0.0026062482386456586,0.005524388265456813,0.0012794395307621012,item category only,,,,,,

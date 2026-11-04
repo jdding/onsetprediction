@@ -13,8 +13,8 @@ models and reproduced every score array and metric exactly. Twelve archived
 neural checkpoints also reproduced their full test score arrays exactly in
 the original CUDA runtime.
 
-results/current/ remains the previous compiled-manuscript numerical snapshot.
-These repaired results are a separate version until manuscript integration.
+results/current/ now uses these repaired aggregates. The previous manuscript
+snapshot is retained in results/archive_20261104/.
 No raw user rows, weights or private paths are included here.
 
 After rebuilding the model and fitting the runs described in the repair README,

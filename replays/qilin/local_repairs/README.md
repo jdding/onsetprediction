@@ -3,8 +3,8 @@
 This version fixes classification train/inference consistency and content
 padding. It has passed seven CPU regression checks for each variant and the
 full prepared-data label-access checks. The twelve formal fits are complete; verified results and summary commands
-are in results/repaired_20261105/. Existing results/current files describe the
-archived manuscript snapshot.
+are in results/repaired_20261105/. Current manuscript aggregates use this repaired model; archived results
+are retained in results/archive_20261104/.
 
 Classification uses the same raw query proportion in training and inference.
 The auxiliary intensity retains its separately named min/max normalization.
