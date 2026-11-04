@@ -17,22 +17,44 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--raw-inputs", type=Path,
+                        help="Directory produced by prepare_native_kuaisar.py; no historical score bank required")
+    parser.add_argument("--check-inputs", action="store_true", help="Validate population and model matrices without fitting")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     assert not (args.out / "complete.json").exists(), "Completed result already exists."
-    manifest = Path(__file__).with_name("TRANSFER_MANIFEST.json")
-    sources = json.loads(manifest.read_text())["files"]
-    for entry in sources:
-        path = ROOT / entry["path"]
-        assert path.stat().st_size == entry["bytes"] and sha(path) == entry["sha256"], entry["path"]
     spec = json.loads((ROOT / "PAPER_B_DATA_SPEC_R2S50_20260722.json").read_text())
     entry = spec["datasets"][0]
-    assert sha(ROOT / entry["path"]) == entry["sha256"]
-    cardinality_path = ROOT / spec["sources"]["derived_cardinality"]["path"]
-    provenance = json.loads(cardinality_path.with_suffix(".provenance.json").read_text())
-    assert sha(cardinality_path) == provenance["output_sha256"]
-    assert provenance["spec_sha256"] == sha(ROOT / "PAPER_B_DATA_SPEC_R2S50_20260722.json")
-    frame = pd.read_parquet(ROOT / entry["path"], columns=original.BASE_COLUMNS + original.STATE + original.CONTEXT_RAW)
+    old_scores = None
+    if args.raw_inputs:
+        reconstruction_path = args.raw_inputs / "RECONSTRUCTION.json"
+        reconstruction = json.loads(reconstruction_path.read_text())
+        assert reconstruction["status"] == "PASS"
+        assert reconstruction["raw_sha256"]["rec_inter.csv"] == spec["sources"]["shared_raw_recommendations"]["sha256"]
+        data_path, cardinality_path = (args.raw_inputs / name for name in ("features.parquet", "counts.parquet"))
+        for path in (data_path, cardinality_path):
+            assert sha(path) == reconstruction["outputs"][path.name]["sha256"]
+        sources = [{"path": "raw_reconstruction/" + path.name, "bytes": path.stat().st_size, "sha256": sha(path)}
+                   for path in (reconstruction_path, data_path, cardinality_path)]
+        for path in (Path(__file__), Path(original.__file__),
+                     ROOT / "scripts/run_pb_r2s47b_kuaisar_reduced_audit.py",
+                     ROOT / "PAPER_B_DATA_SPEC_R2S50_20260722.json",
+                     ROOT / "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json"):
+            sources.append({"path": str(path.relative_to(ROOT)), "bytes": path.stat().st_size, "sha256": sha(path)})
+    else:
+        manifest = Path(__file__).with_name("TRANSFER_MANIFEST.json")
+        sources = json.loads(manifest.read_text())["files"]
+        for source in sources:
+            path = ROOT / source["path"]
+            assert path.stat().st_size == source["bytes"] and sha(path) == source["sha256"], source["path"]
+        data_path = ROOT / entry["path"]
+        assert sha(data_path) == entry["sha256"]
+        cardinality_path = ROOT / spec["sources"]["derived_cardinality"]["path"]
+        provenance = json.loads(cardinality_path.with_suffix(".provenance.json").read_text())
+        assert sha(cardinality_path) == provenance["output_sha256"]
+        assert provenance["spec_sha256"] == sha(ROOT / "PAPER_B_DATA_SPEC_R2S50_20260722.json")
+        old_scores = np.load(ROOT / "reports/pb_r2s50/scores_kuaisar_f2s_primary_chronological.npz")
+    frame = pd.read_parquet(data_path, columns=original.BASE_COLUMNS + original.STATE + original.CONTEXT_RAW)
     cardinality = pd.read_parquet(cardinality_path)
     assert not cardinality.duplicated(["user_id", "timestamp_ms"]).any()
     frame = frame.merge(cardinality, on=["user_id", "timestamp_ms"], how="left", validate="many_to_one")
@@ -41,10 +63,11 @@ def main():
     parts = {split: frame.loc[frame.split.eq(split)].reset_index(drop=True)
              for split in ("train", "validation", "test")}
     assert {key: len(part) for key, part in parts.items()} == entry["expected_split_rows"]
-    old_scores = np.load(ROOT / "reports/pb_r2s50/scores_kuaisar_f2s_primary_chronological.npz")
     test = parts["test"]
-    for key in ("user_id", "timestamp_ms", "label_enter"):
-        np.testing.assert_array_equal(test[key], old_scores[key])
+    assert int(test.label_enter.sum()) == entry["expected_test_positives"]
+    if old_scores is not None:
+        for key in ("user_id", "timestamp_ms", "label_enter"):
+            np.testing.assert_array_equal(test[key], old_scores[key])
     config = json.loads((ROOT / "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json").read_text())["partitions"][0]["selected_config"]
     seeds = spec["reader"]["paired_seed_rows"]
     identity = {"sources": sources, "config": config, "seeds": seeds,
@@ -61,6 +84,15 @@ def main():
     response_index = len(original.STATE) + 1
     full_key = "state_cardinality_context_HnC"
     assert actual["train"][full_key].shape[1] == 50
+    if args.check_inputs:
+        write_json(args.out / "INPUT_CHECK.json", {
+            "status": "PASS", "model_fitting_performed": False, "identity": identity,
+            "population": {key: {"rows": len(part), "positives": int(part.label_enter.sum())}
+                           for key, part in parts.items()},
+            "matrix_shapes": {split: {key: list(value.shape) for key, value in matrices.items()}
+                              for split, matrices in actual.items()}})
+        print(json.dumps({"status": "INPUT_CHECK_PASS", "model_fitting_performed": False}), flush=True)
+        return
     banks = {key: [] for key in ("frequency", "state", "state_count", "count_shuffle",
                                  "category", "category_shuffle", "category_profile",
                                  "category_profile_shuffle", "joint", "joint_shuffle")}
@@ -104,8 +136,9 @@ def main():
         for key in banks:
             assert scores[key].shape == (len(test),) and np.isfinite(scores[key]).all()
             banks[key].append(scores[key])
-        old = old_scores[f"score__state_plus_cardinality_Hn__seed_{seed}"]
-        replay[str(seed)] = float(np.abs(old - scores["state_count"]).max())
+        if old_scores is not None:
+            old = old_scores[f"score__state_plus_cardinality_Hn__seed_{seed}"]
+            replay[str(seed)] = float(np.abs(old - scores["state_count"]).max())
         print(json.dumps({"completed_seed": seed}), flush=True)
     banks = {key: np.column_stack(value) for key, value in banks.items()}
     means = {key: value.mean(axis=1).astype(float) for key, value in banks.items()}

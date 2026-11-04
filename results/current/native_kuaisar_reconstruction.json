@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "raw_sha256": {
+    "rec_inter.csv": "ce57500386705c0ba5d3ed0af9d163cb4f3d310b235817b0da65d7a3a1db524f",
+    "src_inter.csv": "1a9821ccd64102947e9e1dbef1efc45ed5b059cfed6a91829e15f70060b4e257",
+    "item_features.csv": "7cd279b665a1e2f40856347cf82afd34c9433c39ed74102ae31a29ab2c49ac4d"
+  },
+  "builder_sha256": "f56b13a4bba0151ed90829524b7fb3524d041678d00b85af1014c8e6f62c95c4",
+  "construction": {
+    "events": 10664332,
+    "recommendation_rows": 7493101,
+    "search_rows": 3171231,
+    "train_cut": 1685241144326,
+    "validation_cut": 1685350439373,
+    "seed": 20260613,
+    "anchors_per_split": 180000,
+    "split_rows": {
+      "test": 180000,
+      "train": 180000,
+      "validation": 180000
+    },
+    "split_positives": {
+      "test": 673,
+      "train": 808,
+      "validation": 792
+    }
+  },
+  "comparison": {},
+  "outputs": {
+    "features.parquet": {
+      "sha256": "934747f3e60ea46971fc17e49a09ded185f2ef8edd9588b61544f9886e1bd93c",
+      "rows": 540000,
+      "columns": [
+        "user_id",
+        "timestamp_ms",
+        "split",
+        "label_enter",
+        "past_search_log",
+        "past_rec_log",
+        "past_search_rate",
+        "minutes_since_last_search_log",
+        "recent_rec_30m_log",
+        "recent_search_24h_log",
+        "hour_sin",
+        "hour_cos",
+        "source_profile_max_log",
+        "current_positive",
+        "current_cat",
+        "cat_profile_log"
+      ]
+    },
+    "counts.parquet": {
+      "sha256": "cfe8480a600af2bfb12750195cf5e3073b4604e215c5a4d567af05e5caf8c2b1",
+      "rows": 1626632,
+      "columns": [
+        "user_id",
+        "timestamp_ms",
+        "synchronized_rec_group_cardinality"
+      ]
+    }
+  },
+  "scope": "All columns used by the current ten native-endpoint variants, with keys, labels and row order. Unused historical future-query and sequence columns omitted.",
+  "seconds": 24.893587112426758
+}

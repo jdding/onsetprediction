@@ -1,5 +1,8 @@
 # Prediction-time replay
 
+Read [current implementation notes](../docs/current_implementation_notes.md)
+for the unresolved neural scoring/masking issues and the reconstruction scope.
+
 [Current aggregate results](../results/current/) contain the corrected neural
 comparison, the bounded-history run, the matched time and coverage strata,
 the conservative tail check, and the independent KuaiSAR endpoint.
@@ -69,8 +72,8 @@ python replays/kuaisar/run_kuaisar_transfer.py data/kuaisar_transfer.npz runs/ku
 
 ## Native KuaiSAR item-category comparison
 
-The [category replay](kuaisar/category_context/) separates the current item's
-category from row-order profiles and logged responses. All primary feature
-contrasts share five fresh fits in one runtime. Its documented prepared-input
-prerequisites differ from the raw-log fixed-horizon check above. The current
-aggregate result is results/current/kuaisar_features.json.
+The [native replay](kuaisar/category_context/) reconstructs the current feature
+and synchronized-count tables directly from three public KuaiSAR_final CSVs.
+It requires no author-prepared feature table or historical prediction bank.
+The primary category comparison excludes the current response and row-order
+category profile. The current aggregate is results/current/kuaisar_features.json.
