@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "reason": "Increase Monte Carlo precision because the original lower endpoint is close to zero; no model or target changes.",
+  "replicates": 50000,
+  "users": 977,
+  "mean": 0.004580969834482251,
+  "ci95": [
+    3.0195024476704292e-05,
+    0.009182610569241531
+  ],
+  "primary_2000": {
+    "mean": 0.0045809698344822505,
+    "per_seed": [
+      0.008003010015892762,
+      0.0021855132891350094,
+      0.003554386198418981
+    ],
+    "ci95": [
+      5.8455748160916956e-05,
+      0.009243171864235695
+    ],
+    "users": 977
+  },
+  "bootstrap_seed": 20260617
+}

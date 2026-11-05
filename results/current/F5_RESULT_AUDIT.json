@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "cases": {
+    "slice32_aligned": {
+      "status": "PASS",
+      "targets": 14787,
+      "users": 487,
+      "ap": {
+        "timing": 0.04392351079359072,
+        "official": 0.7942317562316622,
+        "strict": 0.04385552618967009
+      },
+      "direct_weighted_bootstrap_checks": 24,
+      "model_hashes": "PASS",
+      "score_keys_and_labels": "PASS"
+    },
+    "slice32_legacy": {
+      "status": "PASS",
+      "targets": 14787,
+      "users": 487,
+      "ap": {
+        "timing": 0.0443821665320082,
+        "official": 0.7914492179826275,
+        "strict": 0.04751206985846257
+      },
+      "direct_weighted_bootstrap_checks": 24,
+      "model_hashes": "PASS",
+      "score_keys_and_labels": "PASS"
+    },
+    "full_aligned": {
+      "status": "PASS",
+      "targets": 487065,
+      "users": 15527,
+      "ap": {
+        "timing": 0.17511896768779958,
+        "official": 0.8892450240500327,
+        "strict": 0.17552524077834952
+      },
+      "direct_weighted_bootstrap_checks": 24,
+      "model_hashes": "PASS",
+      "score_keys_and_labels": "PASS"
+    },
+    "full_legacy": {
+      "status": "PASS",
+      "targets": 487065,
+      "users": 15527,
+      "ap": {
+        "timing": 0.17327476861313276,
+        "official": 0.8891966300708435,
+        "strict": 0.16592425415305748
+      },
+      "direct_weighted_bootstrap_checks": 24,
+      "model_hashes": "PASS",
+      "score_keys_and_labels": "PASS"
+    }
+  },
+  "scope": "Independent AP/AUC, keys/labels and 8 direct weighted bootstrap draws per arm; full 2000-CI recomputation not claimed here.",
+  "source_sha256": "900ca3ea6b517f98e8139e13ee45458605ca4c4944c4e2a711c3beb43b1124b3"
+}

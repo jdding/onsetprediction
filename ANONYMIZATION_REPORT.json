@@ -1,6 +1,6 @@
 {
   "blocked": false,
-  "finding_count": 3,
+  "finding_count": 10,
   "findings": [
     {
       "category": "naming",
@@ -25,8 +25,64 @@
       "path": "reports/pb_r2s47b/PB_R2S47B_KUAISAR_REDUCED_AUDIT.json",
       "pattern": "file_name_not_lowercase",
       "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F5_CHECKPOINT_REPLAY.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F5_FULL_BOOTSTRAP_AUDIT.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F5_RESULT_AUDIT.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F7_BOOTSTRAP_PRECISION.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F7_CHECKPOINT_REPLAY.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F7_POOLING_VERIFIED.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
+    },
+    {
+      "category": "naming",
+      "excerpt": "Prefer lowercase snake_case or kebab-case names.",
+      "line": 0,
+      "path": "results/current/F7_RESULT_AUDIT.json",
+      "pattern": "file_name_not_lowercase",
+      "severity": "warn"
     }
   ],
   "verdict": "warn",
-  "warnings": 3
+  "warnings": 10
 }

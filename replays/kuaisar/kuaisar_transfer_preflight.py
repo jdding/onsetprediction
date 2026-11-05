@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Check coverage for a fixed-horizon KuaiSAR replay, without fitting models."""
 from pathlib import Path
-import os
 import json
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = Path(os.environ.get("KUAISAR_RAW", "data/kuaisar/KuaiSAR_final"))
+RAW = ROOT.parent / "shared_data/datasets/kuaisar/KuaiSAR_final"
 HORIZON_MS = 30 * 60 * 1000
 USER_MODULUS = 32
 HISTORY = 10

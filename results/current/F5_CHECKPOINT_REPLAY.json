@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "fits_replayed": 12,
+  "records": [
+    {
+      "case": "slice32_aligned",
+      "arm": "timing",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "slice32_aligned",
+      "arm": "official",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "slice32_aligned",
+      "arm": "strict",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "slice32_legacy",
+      "arm": "timing",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "slice32_legacy",
+      "arm": "official",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "slice32_legacy",
+      "arm": "strict",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_aligned",
+      "arm": "timing",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_aligned",
+      "arm": "official",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_aligned",
+      "arm": "strict",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_legacy",
+      "arm": "timing",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_legacy",
+      "arm": "official",
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "full_legacy",
+      "arm": "strict",
+      "max_abs_error": 0.0
+    }
+  ],
+  "source_sha256": "b51663e81dd26a781c71169c56b4404e4ac90acb502e6d72882f73a2976a2ce7"
+}

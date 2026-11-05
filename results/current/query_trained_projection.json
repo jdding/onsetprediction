@@ -1,0 +1,91 @@
+{
+  "status": "RUN_COMPLETE",
+  "identity": {
+    "source_sha256": "d0507d4418da4c31348ea4c0158b3c3b74c2503c7e176252fac4543a5b552f3e",
+    "inputs": {
+      "pairs.npz": "a6dddddb6525008c0605e928ab0ff1476fe7cd4e75d73ad13530690cb7c28417",
+      "query.npy": "8a79895ae985ba7490ffacb11055dd379981b837f82ca2de5fb1f066d4a11653",
+      "note.npy": "1b615c6918cc95b7164467740a935548457f2c3e7bb977af1c505a4525d8f6b2"
+    },
+    "dimension": 128,
+    "temperature": 0.07,
+    "runtime": {
+      "python": "3.13.11",
+      "torch": "2.7.1+cu118",
+      "numpy": "2.3.5"
+    }
+  },
+  "selected": [
+    {
+      "seed": 20261028,
+      "lr": 0.0001,
+      "selected_epoch": 9,
+      "validation_user_mrr": 0.15493186021899244,
+      "checkpoint_sha256": "5de14735e58daccb03c4a251df8660974ed2fa8d2090e165ebbec9f3b4210d3b",
+      "score_sha256": "6fe1f91b11fd04beb9795c5f4ae96898b4e29f765fcbc78680b97ca5474afc0c"
+    },
+    {
+      "seed": 20261029,
+      "lr": 0.0001,
+      "selected_epoch": 2,
+      "validation_user_mrr": 0.1611779097787362,
+      "checkpoint_sha256": "11789c81e57a2cfb9604df713785cc42e4835b2d318023ac3560b6b9281c5064",
+      "score_sha256": "b5c7d4864a11f7bc7ef22877ed5da668cc794849995bebc08cf9aaa2515833b5"
+    },
+    {
+      "seed": 20261030,
+      "lr": 0.0001,
+      "selected_epoch": 5,
+      "validation_user_mrr": 0.1461613470249446,
+      "checkpoint_sha256": "c1faba9ffe351d7474a30ae0b49b87cb02911e877c2d289b571545493a34bc2d",
+      "score_sha256": "9b6f7568008130fe1329c350e290a72b0bad247bbf69f1c6c2ef18e86de13f16"
+    }
+  ],
+  "test_targets": 1504,
+  "swap_targets": 1023,
+  "mean_seed_user_mrr": 0.1548360040655607,
+  "seed_sd_user_mrr": 0.014943983807266166,
+  "mean_seed_row_mrr": 0.15415659334726722,
+  "contrasts": {
+    "vs_recent": {
+      "mean": 0.09526665032466654,
+      "per_seed": [
+        0.1125030757890481,
+        0.08735687244477221,
+        0.08594000274017934
+      ],
+      "ci95": [
+        0.08227470337625083,
+        0.10842773969747718
+      ],
+      "users": 1452
+    },
+    "vs_shuffle": {
+      "mean": 0.06342502141426405,
+      "per_seed": [
+        0.07463492704783944,
+        0.06158889052229663,
+        0.05405124667265611
+      ],
+      "ci95": [
+        0.051050760071580936,
+        0.0756512593160319
+      ],
+      "users": 1452
+    },
+    "same_user_score_margin": {
+      "mean": 0.0045809698344822505,
+      "per_seed": [
+        0.008003010015892762,
+        0.0021855132891350094,
+        0.003554386198418981
+      ],
+      "ci95": [
+        5.8455748160916956e-05,
+        0.009243171864235695
+      ],
+      "users": 977
+    }
+  },
+  "scope": "One shared trained projection over frozen E5, max-item score; fixed 1504/1023 populations; no causal claim."
+}

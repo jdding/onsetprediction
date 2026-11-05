@@ -1,49 +1,127 @@
 {
   "status": "RUN_COMPLETE",
-  "input_sha256": "c992c62373cc5b8892aca85f08fbcd42f9522d647f22e39307bbb49aa63ea273",
-  "source_sha256": "c9b91001dbb44de991b2f5d9469c656dc4b2b5c6dc7fe1adad5e1f000c7d8e40",
-  "n_test_users": 486,
-  "n_test_pending_anchors": 12653,
+  "identity": {
+    "input_sha256": "869d95053273c3d942f010c95dcfe3969c1c6dbc629577ebfd9087187f49874c",
+    "preprocessing_receipt_sha256": "9d1b9a362ab4add6b2907670be360628d5070ff36b233aa79f920ee2744df94a",
+    "source_sha256": "d71d2c48983bb8eecbc694e4f99970686d03a4b9e9e216bdaf42df8c345c651f",
+    "population": "full",
+    "config": {
+      "max_iter": 180,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.04,
+      "l2_regularization": 0.08
+    },
+    "seed": 20261028,
+    "bootstrap_replicates": 2000,
+    "runtime": {
+      "python": "3.13.11",
+      "numpy": "2.3.5",
+      "sklearn": "1.8.0"
+    }
+  },
+  "n_test_users": 15527,
   "counts": {
     "train": {
-      "n": 29345,
-      "positives": 2033
+      "n": 966240,
+      "positives": 74719
     },
     "valid": {
-      "n": 4697,
-      "positives": 360
+      "n": 155929,
+      "positives": 11389
     },
     "test": {
-      "n": 14782,
-      "positives": 495
+      "n": 487065,
+      "positives": 24136
     }
   },
   "test_ap": {
-    "timing": 0.04471955474754549,
-    "official": 0.7903547563767557,
-    "strict": 0.04560412060136282
+    "timing": 0.17511896768779958,
+    "official": 0.8892450240500327,
+    "strict": 0.17552524077834952
+  },
+  "test_auc": {
+    "timing": 0.742240142233354,
+    "official": 0.9782621035445749,
+    "strict": 0.7491752245839683
+  },
+  "ap_ci95": {
+    "timing": [
+      0.14717843599701558,
+      0.20890241980518856
+    ],
+    "official": [
+      0.8795818044818957,
+      0.8985179979236356
+    ],
+    "strict": [
+      0.1475840614968581,
+      0.21067699064442952
+    ]
   },
   "contrasts": {
     "official_minus_strict": {
-      "delta_ap": 0.7447506357753928,
+      "delta_ap": 0.7137197832716832,
       "ci95": [
-        0.6753112723619197,
-        0.7917433246655269
+        0.6829413827702122,
+        0.7374763524220562
       ]
     },
     "strict_minus_timing": {
-      "delta_ap": 0.0008845658538173262,
+      "delta_ap": 0.0004062730905499412,
       "ci95": [
-        -0.006122335494869795,
-        0.005740668027588126
+        -0.005038337476393569,
+        0.008107678737629258
       ]
     }
   },
-  "score_sha256": "d30167d78d8c1a47dd16b4c8d668a0bd034e4df9a295d49ef21ae315deb01619",
-  "model_sha256": {
-    "timing": "aacad61fe5bfc8f4d2c5324291f8620c1bbbb5f1e3119c3e8460f2d9509cd1e8",
-    "official": "ecae9a800a3408205d782b653e3b59121162b7d8743b90db82d21872d55c997e",
-    "strict": "d5f3143c9b96627f0678cdd3f7741ad0a95ffdeb7592ccf8cbe4bd945820de31"
+  "budgets": {
+    "timing": {
+      "0.01": {
+        "precision": 0.37569287620611785,
+        "recall": 0.07582035134239311,
+        "lift": 7.5814903359849515
+      },
+      "0.05": {
+        "precision": 0.24570912375790424,
+        "recall": 0.2479284057010275,
+        "lift": 4.958415411134555
+      }
+    },
+    "official": {
+      "0.01": {
+        "precision": 1.0,
+        "recall": 0.2018147166058999,
+        "lift": 20.180021544580708
+      },
+      "0.05": {
+        "precision": 0.8079986860474665,
+        "recall": 0.8152966523036128,
+        "lift": 16.305430892430778
+      }
+    },
+    "strict": {
+      "0.01": {
+        "precision": 0.3545473208786697,
+        "recall": 0.07155286708650978,
+        "lift": 7.154772573904924
+      },
+      "0.05": {
+        "precision": 0.2478853576414552,
+        "recall": 0.25012429565793837,
+        "lift": 5.00233185779066
+      }
+    }
   },
-  "bootstrap_replicates": 2000
+  "fit_sec": {
+    "timing": 15.833692789077759,
+    "official": 22.13907265663147,
+    "strict": 21.406680583953857
+  },
+  "model_sha256": {
+    "timing": "0311d77f0763a360aefaa69269edd657295a37df8ae2e008052276b1ca6cdd5b",
+    "official": "a417e66dd970ecaffa3498d3c59232f0ef8ad7f2c0fcd627cc86247836501e0a",
+    "strict": "390a06b7ee7df46524bb9539ae3e168270c0c6b1de7a1964362d5c23cea40346"
+  },
+  "score_sha256": "5b1c43ed66fe4f7cc23b2b5ec98dc2630b1ff54f4399febaf3e8be110bf8408d",
+  "elapsed_sec": 118.46491885185242
 }

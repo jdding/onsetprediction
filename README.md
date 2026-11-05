@@ -154,3 +154,14 @@ population and audit contract.
 
 See `ARTIFACT_QUICKSTART.md` for the shortest review route and
 `ARTIFACT_MANIFEST.md` for the complete inclusion boundary.
+
+## Expanded and trained follow-ups
+
+Current fixed-horizon KuaiSAR results now use 487,065 test anchors / 15,527
+users. Both the original one-in-32 population and the full population use
+the same time boundaries in the sensitivity report. The learned query study
+adds a shared projection over frozen E5; lexical/frozen-E5 results remain.
+See replays/kuaisar/full_horizon/ and replays/qilin/query_projection/.
+Independent score/CI recalculation and exact selected-checkpoint inference
+receipts are in results/current/. The historical fixed-horizon slice is
+retained in results/archive_before_followup_20261105/.

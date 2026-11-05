@@ -20,7 +20,7 @@ assert q["status"] == s["status"] == w["status"] == "PASS"
 assert k["status"] == "RUN_COMPLETE"
 assert q["n_test"] == s["core"]["n"] == 13934
 assert s["full_test"] == 28363 and w["n"] == 10335
-assert k["counts"]["test"]["n"] == 14782
+assert k["counts"]["test"]["n"] == 487065
 assert read("qilin_full_test_tail")["excluded"] == 2
 for model, values in q["models"].items():
     assert math.isclose(values["mean_ap"], s["core"]["ap"][model], abs_tol=1e-12)
@@ -54,3 +54,13 @@ for panel, measure, key in (("a", "state vs frequency", "state_frequency"),
     assert math.isclose(float(row["low"]), contrast["ci95"][0], abs_tol=1e-12)
     assert math.isclose(float(row["high"]), contrast["ci95"][1], abs_tol=1e-12)
 print("CURRENT_EVIDENCE_PASS")
+
+p = read("query_trained_projection")
+assert p["status"] == "RUN_COMPLETE" and p["test_targets"] == 1504 and p["swap_targets"] == 1023
+assert len(p["selected"]) == 3
+assert k["n_test_users"] == 15527
+assert math.isclose(k["test_ap"]["official"], 0.8892450240500327, abs_tol=1e-12)
+assert k["contrasts"]["official_minus_strict"]["ci95"][0] > 0
+for name in ("F5_FULL_BOOTSTRAP_AUDIT", "F5_CHECKPOINT_REPLAY", "F7_RESULT_AUDIT", "F7_CHECKPOINT_REPLAY"):
+    assert read(name)["status"] == "PASS"
+print("FOLLOWUP_EVIDENCE_PASS")
