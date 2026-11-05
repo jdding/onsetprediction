@@ -1,3 +1,7 @@
+# Current Short entry point
+
+See [the Short evidence guide](../docs/wsdm_short_evidence.md) for the four paired populations and current input rules.
+
 # Prediction-time replay
 
 [Verified repaired results](../results/repaired_20261105/) are available separately

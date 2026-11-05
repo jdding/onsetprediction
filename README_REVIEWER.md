@@ -1,25 +1,18 @@
-# Reviewer Route
+# Reviewer quickstart
 
-This anonymous package supports the R-to-S onset and source-
-localization audit reported in the paper. Start with the complete
-evidence map in `README.md`, or run the self-contained smoke path:
+Current paper: **Auditing Prediction-Time Label Availability in Search-after-Recommendation**.
+
+Read [the Short evidence map](docs/wsdm_short_evidence.md), then run:
 
 ```bash
 bash scripts/run_smoke.sh
 ```
 
-Expected markers are `BRIDGE_FIXTURE_PASS` and
-`ARTIFACT_SMOKE_PASS`. Then inspect:
+The check ends with `SHORT_EVIDENCE_PASS`. The route uses packaged aggregate
+evidence and synthetic fixtures. Use [the replay guide](replays/README.md)
+for the external-data/model environment and full reproduction.
 
-1. `derived/key_readouts.csv` for the compact result index;
-2. `derived/model_contract_ladder_compact.csv` for the Qilin
-   official-versus-strict evidence chain;
-3. `results/table_source/kuaisar_registered_learnability.csv` and
-   `kuaisar_delivery_policy_controls.csv` for the reduced cross-log
-   audit; and
-4. `results/table_source/onset_source_localization_card.csv` for the
-   filled reporting unit.
-
-No GPU, private data, or third-party Python package is needed for
-this route. External-data provenance replay is documented in
-`scripts/README_PROVENANCE.md`.
+[The exact Short readouts](results/current/wsdm_short_summary.json) include
+the four paired populations and existing AUC estimates, with source hashes.
+Historical count/query material remains in the repository and is indexed
+by [the earlier guide](docs/archive/readme_before_short.md).

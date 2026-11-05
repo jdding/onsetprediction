@@ -1,0 +1,146 @@
+{
+  "schema": "onsetprediction.wsdm_short_summary.v1",
+  "paper_title": "Auditing Prediction-Time Label Availability in Search-after-Recommendation",
+  "paired_populations": [
+    {
+      "id": "qilin_dense",
+      "population": "Qilin dense",
+      "reader": "NHP-OAM",
+      "n": 13934,
+      "positives": 2832,
+      "users": 3070,
+      "fits": 3,
+      "ap": {
+        "event_time": 0.571485260819473,
+        "resolved": 0.25212532446482877,
+        "timing": 0.302315460537543
+      },
+      "auc": {
+        "event_time": 0.777853311113418,
+        "resolved": 0.5513797320158463,
+        "timing": 0.6351344543203393
+      },
+      "event_minus_resolved": {
+        "delta_ap": 0.31935993635464427,
+        "ci95": [
+          0.26846640756739615,
+          0.362635640225144
+        ]
+      },
+      "source": "results/current/qilin_matched_pair.json"
+    },
+    {
+      "id": "qilin_start",
+      "population": "Qilin session start",
+      "reader": "HGBDT",
+      "n": 4824,
+      "positives": 627,
+      "users": 2685,
+      "fits": 1,
+      "ap": {
+        "event_time": 0.15287336746701596,
+        "resolved": 0.15287336746701596,
+        "timing": 0.14685640589394033
+      },
+      "auc": {
+        "event_time": 0.5737401097997012,
+        "resolved": 0.5737401097997012,
+        "timing": 0.5602708929709419
+      },
+      "event_minus_resolved": {
+        "delta_ap": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "source": "results/current/qilin_session_start.json"
+    },
+    {
+      "id": "qilin_six_hour",
+      "population": "Qilin six-hour",
+      "reader": "NHP-OAM",
+      "n": 10335,
+      "positives": 2345,
+      "users": 2263,
+      "fits": 3,
+      "ap": {
+        "event_time": 0.6023265041001642,
+        "resolved": 0.26852238050651356,
+        "timing": 0.3361587560697433
+      },
+      "auc": {
+        "event_time": 0.7922218693765216,
+        "resolved": 0.548155966101906,
+        "timing": 0.6572883481750909
+      },
+      "event_minus_resolved": {
+        "delta_ap": 0.33380412359365064,
+        "ci95": [
+          0.2935589218564809,
+          0.36688031713563524
+        ]
+      },
+      "source": "results/current/qilin_six_hour.json"
+    },
+    {
+      "id": "kuaisar_30min",
+      "population": "KuaiSAR30minutes",
+      "reader": "HGBDT",
+      "n": 487065,
+      "positives": 24136,
+      "users": 15527,
+      "fits": 1,
+      "ap": {
+        "event_time": 0.8892450240500327,
+        "resolved": 0.17552524077834952,
+        "timing": 0.17511896768779958
+      },
+      "auc": {
+        "event_time": 0.9782621035445749,
+        "resolved": 0.7491752245839683,
+        "timing": 0.742240142233354
+      },
+      "event_minus_resolved": {
+        "delta_ap": 0.7137197832716832,
+        "ci95": [
+          0.6829413827702122,
+          0.7374763524220562
+        ]
+      },
+      "source": "results/current/kuaisar_fixed_horizon.json"
+    }
+  ],
+  "qilin_dense_hgbdt": {
+    "ap": {
+      "event_time": 0.7920551913431191,
+      "resolved": 0.302701613620464,
+      "timing": 0.302315460537543
+    },
+    "auc": {
+      "event_time": 0.9100565906840219,
+      "resolved": 0.6336725988191674,
+      "timing": 0.6351344543203393
+    },
+    "event_minus_resolved": {
+      "delta_ap": 0.4893535777226551,
+      "ci95": [
+        0.4539798819895979,
+        0.5174576722404359
+      ]
+    },
+    "source": "results/current/qilin_transparent_asof.json"
+  },
+  "reporting": {
+    "AP_intervals": "paired2000-draw user bootstrap conditional on fitted scores",
+    "AUC": "existing point estimates; intervals displayed in manuscript refer to AP",
+    "cross_population": "interpret AP within each paired row"
+  },
+  "source_sha256": {
+    "results/current/kuaisar_fixed_horizon.json": "716498ebd9c776cd2d1e5698e3bc973135f3c83e3b76297cb4fa70c898e10fa9",
+    "results/current/qilin_matched_pair.json": "2d5b2e4b283a0519116e4a29b08fc5854dda21d836c5b9f8e58f6d3278ded643",
+    "results/current/qilin_session_start.json": "9cb679e9ff5a565da993b2e7261e3ddf015ecfcbb5c738916a34b439551119a9",
+    "results/current/qilin_six_hour.json": "6dbde22fa195bbed9d365f49049003c02909589c704ab1f3a19947c637c9da83",
+    "results/current/qilin_transparent_asof.json": "ee4534d627efa78256c1ee6226eaa6e5722a30e6a9b3cfd5ed068ff4139cffa5"
+  }
+}

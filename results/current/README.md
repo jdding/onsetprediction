@@ -1,3 +1,7 @@
+# Current Short readouts
+
+Start with [wsdm_short_summary.json](wsdm_short_summary.json) and [the evidence guide](../../docs/wsdm_short_evidence.md). These map the label-availability comparisons and restored AUC point estimates. The additional frozen results below preserve the extended analyses.
+
 # Current manuscript evidence
 
 The neural aggregates now describe the fitted scorer/content-padding repair.
