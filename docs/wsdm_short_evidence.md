@@ -3,11 +3,12 @@
 This guide corresponds to **Auditing Prediction-Time Label Availability in
 Search-after-Recommendation**, WSDM 2027 Short.
 
-## Four paired populations
+## Table 2. Five paired comparisons across four populations
 
 | Population / reader | Test anchors | Event-time AP | Resolved AP | Timing AP | Event minus resolved AP [95% CI] |
 |---|---:|---:|---:|---:|---|
 | Qilin dense / NHP-OAM |13,934|0.571|0.252|0.302|+0.319[0.268,0.363]|
+| Qilin dense / HGBDT |13,934|0.792|0.303|0.302|+0.489[0.454,0.517]|
 | Qilin session start / HGBDT |4,824|0.153|0.153|0.147|0.000[0.000,0.000]|
 | Qilin six-hour / NHP-OAM |10,335|0.602|0.269|0.336|+0.334[0.294,0.367]|
 | KuaiSAR 30 minutes / HGBDT |487,065|0.889|0.176|0.175|+0.714[0.683,0.737]|
@@ -24,6 +25,20 @@ On dense Qilin anchors, NHP-OAM AUC is 0.778 with event-time labels,
 The corresponding HGBDT AUCs are 0.910, 0.634 and 0.635.
 These are existing point estimates; the intervals displayed in the Short
 refer to AP.
+
+## Table 3. History-only encoders on dense Qilin
+
+| Variant | AP [95% CI] | Seed SD | AUC |
+|---|---:|---:|---:|
+| SASRec | 0.244 [0.202, 0.294] | 0.007 | 0.562 |
+| TiSASRec | 0.221 [0.201, 0.245] | 0.003 | 0.518 |
+| THP | 0.233 [0.209, 0.260] | 0.003 | 0.533 |
+| SAHP | 0.232 [0.209, 0.258] | 0.009 | 0.535 |
+
+AP and AUC average three validation-selected fits. AP intervals condition on
+these fits, and SD reports AP variation across seeds. The four encoders use
+observed histories and the same 13,934 test anchors as the dense comparison.
+[Exact values](../results/current/qilin_sequence_models.json)
 
 ## Sources
 

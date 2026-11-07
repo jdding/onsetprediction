@@ -106,9 +106,9 @@
       "sha256": "1c85fa55dd100fbf91af99dc3bee87b67122d663d7d01ab5d7cd631bfe55b7e0"
     },
     {
-      "bytes": 4178,
+      "bytes": 4884,
       "path": "docs/wsdm_short_evidence.md",
-      "sha256": "7d51b098c67a89d62107abaa07a856e11a8f05d29b377a797686028d5b90022e"
+      "sha256": "fe690f561293b42d237983de3003ce01848f6c0bbc4ee99afc83632efa7a3130"
     },
     {
       "bytes": 5447,
@@ -838,7 +838,7 @@
     "private correspondence",
     "local workspace metadata"
   ],
-  "package_fingerprint": "ca89e9cf6cf9a7f32dc679625cd7fa6842d8fdc0879984a863b6215181d0f538",
+  "package_fingerprint": "9d8490038ffa5cdfa543d798073e5505e1cbf4036df348554c8973bc0c170959",
   "package_name": "onsetprediction",
   "reviewer_surface": "anonymous code and evidence package",
   "schema": "onsetprediction.review_artifact_manifest.v1"
