@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "targets": 1504,
-  "swaps": 1023,
-  "seeds": 3,
-  "scope": "Independent ranks, swap margins, keys and all 2000 user-bootstrap CIs.",
-  "source_sha256": "25a318bf7e9c96d51444c4c9bc3727869fb28b3119f27bbc2b4d03faa976a998"
-}

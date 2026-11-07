@@ -1,17 +1,11 @@
 {
-  "package_dir": ".",
-  "smoke": {
-    "argv": [
-      "scripts/run_smoke.sh"
-    ],
-    "command": "",
-    "cwd": ".",
-    "duration_sec": 1.335,
-    "mode": "argv",
-    "returncode": 0,
-    "status": "pass",
-    "stderr_tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.020s\n\nOK\n",
-    "stdout_tail": "BRIDGE_FIXTURE_PASS\nWROTE derived/fixture_prior_label_audit.json\nARTIFACT_SMOKE_PASS\nWROTE derived/key_readouts.csv\nWROTE derived/model_contract_ladder_compact.csv\nCURRENT_EVIDENCE_PASS\nFOLLOWUP_EVIDENCE_PASS\nREPAIRED_EVIDENCE_PASS\nSHORT_EVIDENCE_PASS\n",
-    "timeout_sec": 120
-  }
+  "status": "PASS",
+  "command": "bash scripts/run_smoke.sh",
+  "stdout": [
+    "BRIDGE_FIXTURE_PASS",
+    "WROTE derived/fixture_prior_label_audit.json",
+    "SHORT_EVIDENCE_PASS"
+  ],
+  "scope": "Synthetic fixture and frozen aggregate validation with Python 3",
+  "full_dataset_replay_run_for_this_release": false
 }

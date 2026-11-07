@@ -1,4 +1,0 @@
-comparison,metric,n,users,estimate,ci_low,ci_high,main_source,paper_use
-MRR: slate vs. user recent,delta_mrr,1504,1452,0.096873,0.082782,0.111967,PB_R2S10_STRICT,slate utility survives the user-recent reference
-MRR: slate vs. shuffled slate,delta_mrr,1504,1452,0.083049,0.069596,0.096974,PB_R2S10_STRICT,slate utility survives fixed-point-free context derangement
-Semantic margin: true vs. same-user swap,semantic_margin,1023,977,0.004809,-0.001970,0.011901,PB_R2S10_STRICT,query-specific current-feed attribution is not established

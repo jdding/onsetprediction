@@ -1,0 +1,10 @@
+{
+  "comparison": "same observed event; eventual positive label versus pending label",
+  "dataset": "Qilin",
+  "session_start": "retained input states coincide in the reconstructed population",
+  "timeline": [
+    "10:00:00 prior feed",
+    "10:00:20 predict now",
+    "10:00:35 later search"
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "endpoint": "search onset after a recommendation anchor",
-  "main_contrast": "observable pre-anchor state minus frequency-only reference",
-  "population": "frozen chronological KuaiSAR partitions",
-  "schema": "r2s_audit.kuaisar_registered_learnability.v1",
-  "scope": "reduced scalar learnability and source localization within KuaiSAR",
-  "uncertainty": "user-clustered bootstrap"
-}

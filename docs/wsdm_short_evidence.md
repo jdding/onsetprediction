@@ -5,7 +5,7 @@ Search-after-Recommendation**, WSDM 2027 Short.
 
 ## Table 2. Five paired comparisons across four populations
 
-| Population / reader | Test anchors | Event-time AP | Resolved AP | Timing AP | Event minus resolved AP [95% CI] |
+| Population / predictor | Test anchors | Event-time AP | Resolved AP | Timing AP | Event minus resolved AP [95% CI] |
 |---|---:|---:|---:|---:|---|
 | Qilin dense / NHP-OAM |13,934|0.571|0.252|0.302|+0.319[0.268,0.363]|
 | Qilin dense / HGBDT |13,934|0.792|0.303|0.302|+0.489[0.454,0.517]|
@@ -15,8 +15,8 @@ Search-after-Recommendation**, WSDM 2027 Short.
 
 Each row compares inputs within its own endpoint and population. NHP-OAM
 rows average AP over three validation-selected fits. Intervals are paired
-2,000-draw user bootstraps conditional on fitted scores. The session-start
-timing AP is 0.147; both label-augmented readers score 0.153.
+2,000-draw user bootstraps conditional on fitted scores. At session start,
+the timing predictor scores 0.147 AP and both label-augmented predictors score 0.153.
 
 ## AUC readouts
 
@@ -45,7 +45,7 @@ observed histories and the same 13,934 test anchors as the dense comparison.
 - [Short index](../results/current/wsdm_short_summary.json): exact AP/AUC,
   populations, contrasts and SHA256 links to the following sources.
 - [Qilin core](../results/current/qilin_matched_pair.json) and
-  [repaired archive](../results/repaired_20261105/qilin_core.json).
+  [checkpoint replay](../results/repaired_20261105/archive_checkpoint_replay.json).
 - [Qilin six-hour](../results/current/qilin_six_hour.json).
 - [Transparent as-of readers](../results/current/qilin_transparent_asof.json).
 - [Session start](../results/current/qilin_session_start.json).
@@ -56,6 +56,13 @@ observed histories and the same 13,934 test anchors as the dense comparison.
 The two as-of reader files retain aggregate counts, model readouts and
 paired intervals from the completed runs. They include the source-record
 hash; user-level states and score arrays stay outside the package.
+
+## Trace and boundary checks
+
+- [Dense prior-label audit](../results/current/qilin_transparent_asof.json) records the 81,625 slots, 35,200 unresolved slots and the 8,522 unresolved positive slots sharing the current target search.
+- [Session-start replay](../results/current/qilin_session_start.json) records 9,260 resolved test slots and equal label inputs.
+- [Time and coverage strata](../results/current/qilin_history_time_strata.json) and [tail check](../results/current/qilin_full_test_tail.json) describe the Qilin boundaries.
+- [Six-hour results](../results/current/qilin_six_hour.json) and [fixed-window sensitivity](../results/current/kuaisar_fixed_horizon_sensitivity.json) document the two controls.
 
 ## Input and fitting contract
 
@@ -83,7 +90,7 @@ share 27 timing/availability features and ten scalar label slots; pending is
 ## Code entry points
 
 - [Qilin reconstruction and replay](../replays/README.md).
-- [Corrected neural model](../replays/qilin/local_repairs/).
+- [Corrected neural model](../replays/qilin/local_repairs/README.md).
 - [As-of transparent reader](../scripts/run_pb_r2s55_asof_contract_replay.py).
 - [Session-start reader](../scripts/run_pb_r2s57_session_start_transfer.py).
 - [Full-population KuaiSAR replay](../replays/kuaisar/full_horizon/README.md).

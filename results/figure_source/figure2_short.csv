@@ -1,0 +1,4 @@
+panel,dataset,measure,kind,low,high,point,readout,strict,official,strict_low,strict_high,official_low,official_high
+b,Qilin dense,NHP-OAM,contract_pair,,,,"mean of 3 validation-selected APs, matched observed events and auxiliary targets",0.25212532446482877,0.571485260819473,0.2207829204944006,0.287884680417434,0.504525393476549,0.6341887015621857
+b,Qilin dense,HGBDT,contract_pair,,,,transparent reader,0.302701613620464,0.7920551913431191,0.26063305622057814,0.35356082301887715,0.7503720958115512,0.828950944535913
+b,Qilin session start,HGBDT,contract_pair,,,,all prior slots resolved,0.15287336746701596,0.15287336746701596,,,,

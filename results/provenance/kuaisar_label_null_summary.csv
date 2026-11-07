@@ -1,5 +1,0 @@
-partition,null_family,replicates,null_ap_median,null_ap_q95,null_ap_max,monte_carlo_p,actual_above_null_q95
-KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,global_train_label_permutation,99,0.003427,0.004615,0.008829,0.010,True
-KUAISAR_F2S_PRIMARY_CHRONOLOGICAL,within_user_cyclic_label_shift,99,0.016202,0.020678,0.021884,0.010,True
-KUAISAR_F2S_SECOND_CHRONOLOGICAL,global_train_label_permutation,99,0.003632,0.004544,0.005796,0.010,True
-KUAISAR_F2S_SECOND_CHRONOLOGICAL,within_user_cyclic_label_shift,99,0.018316,0.022438,0.024571,0.010,True
