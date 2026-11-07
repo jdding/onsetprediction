@@ -15,7 +15,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream", type=Path, help="NHP_OAM_OAMD directory from the pinned release")
-    parser.add_argument("variant", type=Path, help="replays/qilin/core or replays/qilin/window/six_hour")
+    parser.add_argument("variant", type=Path, help="replays/qilin/local_repairs/core or replays/qilin/local_repairs/six_hour")
     args = parser.parse_args()
     variant = args.variant.resolve()
     hashes = json.loads((variant / "model_hashes.json").read_text())

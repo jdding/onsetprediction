@@ -1,20 +1,31 @@
 # Auditing Prediction-Time Label Availability in Search-after-Recommendation
 
-Reviewer materials for the WSDM 2027 Short. The package follows the paper's feed-level label-availability audit and the fixed-window KuaiSAR check.
+Code and results for the WSDM 2027 short paper. The audit keeps the observed
+event history fixed and changes when earlier search labels enter that history.
 
-| Paper item | Evidence |
-|---|---|
-| Figure 1 and Section 3 | [Timing example](results/figure_source/figure1_short.json) and [input contract](docs/wsdm_short_evidence.md#input-and-fitting-contract) |
-| Table 1 | [Test population counts](results/current/wsdm_short_summary.json) |
-| Table 2 and Figure 2 | [Paired comparisons](docs/wsdm_short_evidence.md#table-2-five-paired-comparisons-across-four-populations) and [plot inputs](results/figure_source/figure2_short.csv) |
-| Table 3 | [History-only encoder results](results/current/qilin_sequence_models.json) |
-| Section 4.3 and Section 4.4 | [Trace and boundary checks](docs/wsdm_short_evidence.md#trace-and-boundary-checks) |
-| Full-data replay | [Qilin and KuaiSAR instructions](replays/README.md) |
+## Check the results
 
-Run the CPU-only check from the repository root.
+Run this from the repository root with Bash and Python 3. No dataset or
+third-party packages are needed.
 
 ```bash
 bash scripts/run_smoke.sh
 ```
 
-The check uses Python 3 and the bundled synthetic fixtures and aggregates. Its final marker is `SHORT_EVIDENCE_PASS`. Full-data replay requires the released datasets and the runtime listed in the replay guide. Table 3 is provided as aggregate reference evidence. File hashes and the local check receipt are in [PACKAGE_MANIFEST.json](PACKAGE_MANIFEST.json) and [REPRO_CHECK.json](REPRO_CHECK.json).
+The script checks two synthetic histories and compares the reported paired
+results with the archived aggregates. It ends with `SHORT_EVIDENCE_PASS`.
+
+| In the paper | In this repository |
+| --- | --- |
+| Figure 1 | [Timing example](results/figure_source/figure1_short.json) |
+| Table 1 | [Test populations](results/current/wsdm_short_summary.json) |
+| Table 2 and Figure 2 | [Paired AP results](docs/wsdm_short_evidence.md#table-2-five-paired-comparisons-across-four-populations) and [plot data](results/figure_source/figure2_short.csv) |
+| Table 3 | [History-only encoder aggregates](results/current/qilin_sequence_models.json) |
+| Sections 4.3–4.4 | [Slot trace and boundary checks](docs/wsdm_short_evidence.md#trace-and-boundary-checks) |
+
+## Reproduce the paired comparisons
+
+The [replay guide](replays/README.md) gives the commands for Qilin and KuaiSAR.
+Those runs require the released datasets. Table 3 is included as aggregate
+results. [File hashes](PACKAGE_MANIFEST.json) and [check output](REPRO_CHECK.json)
+are available separately.

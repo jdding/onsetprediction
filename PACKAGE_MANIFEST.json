@@ -1,7 +1,7 @@
 {
   "scope": "WSDM 2027 Short",
-  "file_count_including_manifest": 63,
-  "package_fingerprint": "62e787234c737b13c8b8b51a6536b73e7cb77219de78d884ab17aa8fc66cd552",
+  "file_count_including_manifest": 64,
+  "package_fingerprint": "66cf51ccfb8afd49b5e77274aeef1cdb6805aa9056cd50ace965c261f4adb227",
   "files": [
     {
       "path": "ANONYMIZATION_REPORT.json",
@@ -15,8 +15,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "12b1154c6b1179ee3e70ce15ea1dc7712a2bbab7179e61ce84e1d9b42cd19d20",
-      "bytes": 1470
+      "sha256": "fc35b615ee334dc796cd8c8490299a418780896d090487ff38f5be69ea1dc229",
+      "bytes": 1448
     },
     {
       "path": "README_REVIEWER.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "REPRO_CHECK.json",
-      "sha256": "5678dcde4a515ac010001263dc75a4169a956d1a54e01b729780c9b09da62135",
-      "bytes": 320
+      "sha256": "eec9b74892593eeb3318bd16a0d6298cade799ccd992d0d9e017a90aa65820af",
+      "bytes": 294
     },
     {
       "path": "docs/frozen_data_spec.json",
@@ -45,13 +45,18 @@
     },
     {
       "path": "replays/README.md",
-      "sha256": "603d972dff54bbaeae218137284d1a7e93ce823f8d3bbceea9c952ca8e057ee0",
-      "bytes": 4365
+      "sha256": "c0bb3e83bd7762a6077b40c094e818b78ce52adc9eae1cc7bba0865fa381b723",
+      "bytes": 4238
     },
     {
       "path": "replays/kuaisar/full_horizon/README.md",
-      "sha256": "083fa80a5072b28f073e6d46485e8df7d31a3ee9c7fc2d30eb849c65093b7478",
-      "bytes": 777
+      "sha256": "a63d77f4c6459a308b10d406724663c20845dfc5bfc0b729dca1f913ba1ba1f6",
+      "bytes": 1123
+    },
+    {
+      "path": "replays/kuaisar/full_horizon/budget_gate.json",
+      "sha256": "d1533839400ccde145c41ad49cf753e837e96e530ef03d57cf1869ef79fe89c1",
+      "bytes": 841
     },
     {
       "path": "replays/kuaisar/full_horizon/fit_kuaisar.py",
@@ -65,8 +70,8 @@
     },
     {
       "path": "replays/kuaisar/full_horizon/test_inputs.py",
-      "sha256": "25fd9a2e69e74620a40d505a623431a07332fe72c1b53a6f55beccba2045d0d8",
-      "bytes": 2381
+      "sha256": "f6d83c0e1d88efff5c44a242558f21e00211cc5a47a75ecafca4bb3e942f5b14",
+      "bytes": 2213
     },
     {
       "path": "replays/kuaisar/full_horizon/test_tree_resume.py",
@@ -140,8 +145,8 @@
     },
     {
       "path": "replays/qilin/prepare_model.py",
-      "sha256": "2221dab94b43c0d2568e0c825a33182cbf046d9e912c89702c98f21036d57f53",
-      "bytes": 1337
+      "sha256": "619c8ce02d09d8be430e65455abeb2d7f7e2716b9e34c2b28959acef6018c58e",
+      "bytes": 1358
     },
     {
       "path": "replays/qilin/prepare_timing.py",
@@ -150,8 +155,8 @@
     },
     {
       "path": "replays/qilin/reconstruct_logs.py",
-      "sha256": "2d6e6577d25d4c65b25c3d372ff1b61f3d28afa139e75b60659eaa7257d1c3f3",
-      "bytes": 7314
+      "sha256": "5dcff33c753b7b3300c98ca5db742c4ec015bda7dd0b838e20fdb1971c4dd663",
+      "bytes": 7350
     },
     {
       "path": "replays/requirements.txt",
@@ -265,8 +270,8 @@
     },
     {
       "path": "scripts/replay_bridge_fixture.py",
-      "sha256": "38eb1d2a01b91868cc1c87c505345f282a51e8122780ef09f64112b3cc73dc8a",
-      "bytes": 1157
+      "sha256": "7645b2a2e7984e5f4bf7ff1e7b65989000e23c1c15a7374a05400cb6d4da0cc3",
+      "bytes": 1316
     },
     {
       "path": "scripts/run_pb_r2s11_nhp_oam_bridge_smoke.py",
@@ -295,8 +300,8 @@
     },
     {
       "path": "scripts/run_smoke.sh",
-      "sha256": "e4c77e3e6cfa14f5a0cb8e78ad5edcfe6d1b1f977941863ced16710e8379854b",
-      "bytes": 388
+      "sha256": "94c98744005639c00e8d8121b43577a7ce885f3afdec61f40b3675d531043b8d",
+      "bytes": 825
     },
     {
       "path": "scripts/summarize_pb_r2s61_mature_neural_replay.py",

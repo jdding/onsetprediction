@@ -3,7 +3,7 @@
   "command": "bash scripts/run_smoke.sh",
   "stdout": [
     "BRIDGE_FIXTURE_PASS",
-    "WROTE derived/fixture_prior_label_audit.json",
+    "LABEL_FIXTURE_PASS",
     "SHORT_EVIDENCE_PASS"
   ],
   "scope": "Synthetic fixture and frozen aggregate validation with Python 3",

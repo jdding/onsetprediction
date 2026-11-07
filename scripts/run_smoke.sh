@@ -1,6 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 scripts/replay_bridge_fixture.py
-python3 scripts/audit_prior_label_observability.py --history tests/fixtures/prior_label_observability.csv --anchors tests/fixtures/prior_label_observability.csv --observable-col observable_time_ms --output derived/fixture_prior_label_audit.json
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+python3 scripts/replay_bridge_fixture.py --output "$work/bridge.json"
+fixture=tests/fixtures/prior_label_observability.csv
+python3 scripts/audit_prior_label_observability.py \
+  --history "$fixture" --anchors "$fixture" \
+  --observable-col observable_time_ms --output "$work/labels.json" >/dev/null
+python3 - "$work/labels.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1]) as file:
+    counts = json.load(file)["results"]
+expected = {"rows": 5, "total_prior_label_slots": 4, "unresolved_prior_label_slots": 2}
+actual = {key: counts[key] for key in expected}
+if actual != expected:
+    raise SystemExit(f"LABEL_FIXTURE_FAIL: {actual}")
+print("LABEL_FIXTURE_PASS")
+PY
 python3 scripts/check_short_evidence.py

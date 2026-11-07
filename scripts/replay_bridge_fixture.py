@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay strict pre-anchor OAMD positions on a tiny fixture."""
 
+import argparse
 import json
 from bisect import bisect_left
 from pathlib import Path
@@ -23,7 +24,9 @@ for anchor in fixture["anchors"]:
     })
 if actual != fixture["expected_bridge_rows"]:
     raise SystemExit(f"BRIDGE_FIXTURE_FAIL: {actual}")
-out = root / "derived/bridge_fixture_rows.json"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(actual, indent=2) + "\n")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=root / "derived/bridge_fixture_rows.json")
+args = parser.parse_args()
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(actual, indent=2) + "\n")
 print("BRIDGE_FIXTURE_PASS")

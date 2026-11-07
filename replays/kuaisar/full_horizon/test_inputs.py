@@ -1,13 +1,8 @@
 """Check label maturity against an independent small-event oracle."""
-import sys
-from pathlib import Path
 import unittest
 import numpy as np
 
-ROOT=Path(__file__).resolve().parents[3]
-sys.path.insert(0,str(ROOT/'post-rejection/20261104'))
-from prepare_kuaisar_transfer import row_features
-from prepare_kuaisar import unambiguous_anchors
+from prepare_kuaisar import row_features, unambiguous_anchors
 
 
 class EndpointTests(unittest.TestCase):

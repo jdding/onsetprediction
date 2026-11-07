@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Reconstruct the Qilin anchor/event Parquets from the released snapshot."""
+from __future__ import annotations
+
 import argparse
 import math
 from collections import defaultdict

@@ -1,6 +1,6 @@
-# Short replay guide
+# Replay the paired comparisons
 
-Run commands from the repository root. For aggregate and fixture verification, use `bash scripts/run_smoke.sh`. The full-data steps use the released data under their access terms. Install `replays/requirements.txt` in an isolated environment. The neural fitting runtime used Python 3.13 and PyTorch 2.7.1 with CUDA. The fixed-window tree checkpoints use scikit-learn 1.8.0 and NumPy 2.3.5.
+Run from the repository root with Python 3.13. Install the replay dependencies with `python -m pip install -r replays/requirements.txt`. The Qilin neural runs used PyTorch 2.7.1 with CUDA. The KuaiSAR tree runs used scikit-learn 1.8.0 and NumPy 2.3.5.
 
 ## Qilin matched pair and six-hour control
 
