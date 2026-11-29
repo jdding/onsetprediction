@@ -1,6 +1,6 @@
 {
   "status": "RUN_COMPLETE",
-  "contract": "PB_R2S55_ASOF_CONTRACT_REPLAY",
+  "contract": "qilin_dense",
   "resolution_policy": {
     "positive": "first qualifying later search in the same reconstructed session",
     "negative": "final observed event in reconstructed session plus 30 minutes",

@@ -25,6 +25,7 @@ def first_ts(details: list[dict[str, Any]], key: str) -> float | None:
 
 
 def load_stream(
+    snapshot: Path,
     name: str,
     rel_path: str,
     result_col: str,
@@ -36,7 +37,7 @@ def load_stream(
     cols = ["user_idx", "session_idx", id_col, result_col]
     if extra_cols:
         cols.extend(extra_cols)
-    df = pq.read_table(DATA_ROOT / rel_path, columns=cols).to_pandas()
+    df = pq.read_table(snapshot / rel_path, columns=cols).to_pandas()
     df["begin_time"] = df[result_col].map(lambda x: first_ts(x, ts_key))
     df["event_type"] = event_type
     df["source_dataset"] = name
@@ -126,10 +127,7 @@ def build_feed_to_search_table(events: pd.DataFrame) -> pd.DataFrame:
             if row.event_type == "S":
                 session_search[int(row.recon_session_id)] += 1
             user_last_time = float(row.begin_time)
-    df = pd.DataFrame(rows)
-    df.to_parquet(WORK_DIR / "qp1_feed_to_search_table.parquet", index=False)
-    return df
-
+    return pd.DataFrame(rows)
 
 
 def main():
@@ -137,11 +135,9 @@ def main():
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    global DATA_ROOT, WORK_DIR
-    DATA_ROOT, WORK_DIR = args.snapshot, args.output
-    WORK_DIR.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=False)
     search_train = load_stream(
-        "search_train",
+        args.snapshot, "search_train",
         "search_train/train-00000-of-00001.parquet",
         "search_result_details_with_idx",
         "search_timestamp",
@@ -150,7 +146,7 @@ def main():
         ["query", "query_from_type"],
     )
     search_test = load_stream(
-        "search_test",
+        args.snapshot, "search_test",
         "search_test/train-00000-of-00001.parquet",
         "search_result_details_with_idx",
         "search_timestamp",
@@ -159,7 +155,7 @@ def main():
         ["query", "query_from_type"],
     )
     dqa = load_stream(
-        "dqa",
+        args.snapshot, "dqa",
         "dqa/train-00000-of-00001.parquet",
         "search_result_details_with_idx",
         "search_timestamp",
@@ -168,7 +164,7 @@ def main():
         ["query", "query_from_type"],
     )
     rec_train = load_stream(
-        "recommendation_train",
+        args.snapshot, "recommendation_train",
         "recommendation_train/train-00000-of-00001.parquet",
         "rec_result_details_with_idx",
         "request_timestamp",
@@ -176,7 +172,7 @@ def main():
         "request_idx",
     )
     rec_test = load_stream(
-        "recommendation_test",
+        args.snapshot, "recommendation_test",
         "recommendation_test/train-00000-of-00001.parquet",
         "rec_result_details_with_idx",
         "request_timestamp",
@@ -184,16 +180,12 @@ def main():
         "request_idx",
     )
 
-    rec_frames = {}
-    for df in [rec_train, rec_test]:
-        for row in df.itertuples(index=False):
-            rec_frames[int(row.event_id)] = row.rec_result_details_with_idx
-
     events = pd.concat([search_train, search_test, dqa, rec_train, rec_test], ignore_index=True, sort=False)
     events = reconstruct_sessions(events)
-    events.to_parquet(WORK_DIR / "qp1_reconstructed_events.parquet", index=False)
+    events.to_parquet(args.output / "qp1_reconstructed_events.parquet", index=False)
 
-    build_feed_to_search_table(events)
+    anchors = build_feed_to_search_table(events)
+    anchors.to_parquet(args.output / "qp1_feed_to_search_table.parquet", index=False)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
-from summarize_pb_r2s61_mature_neural_replay import KEYS, SEEDS, prepare, weighted_ap
+from bootstrap_metrics import KEYS, SEEDS, prepare, weighted_ap
 
 
 def sha(path):
@@ -23,20 +23,15 @@ def main():
     p.add_argument("--variant", choices=("core", "six_hour"), required=True)
     p.add_argument("--runs", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--timing", type=Path)
-    p.add_argument("--prepared-data", type=Path)
+    p.add_argument("--timing", type=Path, required=True)
+    p.add_argument("--prepared-data", type=Path, required=True)
+    p.add_argument("--source-root", type=Path, default=ROOT,
+                   help="Checkout containing the source files recorded by the fits")
     args = p.parse_args()
     assert not args.out.exists()
-    if args.variant == "core":
-        timing_path = ROOT / "reports/pb_r2s55_asof_replay/test_scores.csv"
-        data = ROOT / "data/processed/pb_r2s56_nhp_asof_replay/official_seed_20260912"
-        expected = (13934, 2832, 3070)
-    else:
-        timing_path = ROOT / "data/processed/pb_r2s64_window_sensitivity/timing_scores.csv"
-        data = ROOT / "data/processed/pb_r2s64_window_sensitivity/data"
-        expected = (10335, 2345, 2263)
-    timing_path = args.timing or timing_path
-    data = args.prepared_data or data
+    expected = (13934, 2832, 3070) if args.variant == "core" else (10335, 2345, 2263)
+    timing_path = args.timing
+    data = args.prepared_data
     timing = pd.read_csv(timing_path, float_precision="round_trip").sort_values(KEYS[:2]).reset_index(drop=True)
     if args.variant == "six_hour":
         timing = timing.rename(columns={"score": "hgbdt__timing_only"})
@@ -77,7 +72,7 @@ def main():
         if Path(rel).name.startswith("._"):
             ignored_metadata[rel] = digest
             continue
-        assert sha(ROOT / rel) == digest, rel
+        assert sha(args.source_root / rel) == digest, rel
     for name, digest in common["inputs"].items():
         if Path(name).name.startswith("._"):
             ignored_metadata[name] = digest

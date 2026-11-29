@@ -10,10 +10,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from summarize_pb_r2s61_mature_neural_replay import KEYS, SEEDS, prepare, weighted_ap
+from bootstrap_metrics import KEYS, SEEDS, prepare, weighted_ap
 
 BOOTSTRAPS = 2000
 
@@ -55,6 +54,7 @@ def main():
     parser.add_argument("--diagnostics", type=Path, required=True)
     parser.add_argument("--timing", type=Path, required=True)
     parser.add_argument("--runs", type=Path, required=True)
+    parser.add_argument("--paired-summary", type=Path, help="Defaults to paired.json in the runs directory")
     parser.add_argument("--resolution-report", type=Path, required=True)
     parser.add_argument("--core-inputs", type=Path, required=True)
     parser.add_argument("--six-hour-inputs", type=Path, required=True)
@@ -86,7 +86,7 @@ def main():
     matched = test.merge(score, on=KEYS, how="left", validate="one_to_one")
     assert np.array_equal(matched.eligible, matched.hgbdt__timing_only.notna())
     baseline = pair_metrics(matched.loc[matched.eligible], columns)
-    expected = json.loads((args.runs / "PAIRED_SUMMARY.json").read_text())
+    expected = json.loads((args.paired_summary or args.runs / "paired.json").read_text())
     for model in columns:
         assert abs(baseline["ap"][model] - expected["models"][model]["mean_ap"]) < 1e-12
     rows = []

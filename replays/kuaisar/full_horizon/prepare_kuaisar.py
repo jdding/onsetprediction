@@ -3,15 +3,44 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 import time
 
 import numpy as np
 import pandas as pd
 
-ROOT=Path(__file__).resolve().parents[3]
-sys.path.insert(0,str(ROOT/'replays/kuaisar'))
-from prepare_kuaisar_transfer import row_features
+HORIZON_MS = 30 * 60 * 1000
+HISTORY = 10
+
+
+def row_features(t, searches, endpoint):
+    idx = np.arange(len(t))
+    previous_search = np.searchsorted(searches, t, side="left")
+    last_search = np.insert(searches, 0, -1)[previous_search]
+    prior = idx[:, None] - np.arange(1, HISTORY + 1)
+    exists = prior >= 0
+    selected = prior.clip(min=0)
+    outcome = np.append(searches, np.iinfo("int64").max)[
+        np.searchsorted(searches, t, side="right")]
+    deadline = t + HORIZON_MS
+    label = outcome <= deadline
+    resolves = np.minimum(outcome, deadline)
+    known = exists & (resolves[selected] <= t[:, None])
+    age = np.where(exists, np.log1p((t[:, None] - t[selected]) / 1000), np.nan)
+    official = np.where(exists, label[selected], np.nan)
+    strict = np.where(known, official, np.where(exists, -1., np.nan))
+    assert np.array_equal(np.isnan(official), np.isnan(strict))
+    assert np.array_equal(official[known], strict[known])
+    seconds_in_day = (t % 86_400_000) / 1000
+    angle = seconds_in_day * (2 * np.pi / 86400)
+    features = np.column_stack([
+        age, known, np.log1p(idx), np.log1p(previous_search),
+        np.log1p(idx - np.searchsorted(t, t - HORIZON_MS)),
+        np.log1p(previous_search - np.searchsorted(searches, t - HORIZON_MS)),
+        np.where(last_search >= 0, np.log1p((t - last_search) / 1000), np.nan),
+        np.sin(angle), np.cos(angle),
+    ])
+    valid = deadline <= endpoint
+    return [v[valid] for v in (t, label, resolves, features, official, strict)]
 
 
 def digest(p):
@@ -73,8 +102,6 @@ def main():
     assert np.array_equal(known,a['timing'][:,10:20].astype(bool))
     np.savez_compressed(args.out/'inputs.npz',**a)
     report={'status':'INPUTS_READY_NOT_FITTED','source_sha256':digest(Path(__file__)),
-       'legacy_feature_source_sha256':digest(ROOT/'post-rejection/20261104/prepare_kuaisar_transfer.py'),
-       'legacy_constants_source_sha256':digest(ROOT/'post-rejection/20261104/kuaisar_transfer_preflight.py'),
        'raw_sha256':{name:digest(args.raw/name) for name in ('rec_inter.csv','src_inter.csv')},
        'raw_rows':{'rec':rec_rows,'search':search_rows},'right_followup_bound_ms':end,
        'right_followup_bound_scope':'minimum of the two recorded stream maxima, not asserted collection end',

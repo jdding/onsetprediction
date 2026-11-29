@@ -12,8 +12,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_pb_r2s11_nhp_oam_full_audit import build_registered_bridge_files
-from run_pb_r2s55_asof_contract_replay import load_resolution_metadata
+from build_qilin_bridge import build_bridge
+from replay_qilin_dense import load_resolution_metadata
 
 KEYS = ["user_id", "request_time_ms"]
 WINDOW_MS = 6 * 3600 * 1000
@@ -42,14 +42,13 @@ def main():
     parser.add_argument("core", type=Path)
     parser.add_argument("six_hour", type=Path)
     parser.add_argument("--metadata", type=Path)
+    parser.add_argument("--bridge", type=Path, help="Reuse the unfiltered bridge built by build_qilin_bridge.py")
     args = parser.parse_args()
     args.core.mkdir(parents=True, exist_ok=False)
     args.six_hour.mkdir(parents=True, exist_ok=False)
-    build_registered_bridge_files(
-        anchors_path=args.anchors, events_path=args.events, out_dir=args.core,
-        variant="actual", seed=20260912, max_query_words=6,
-        max_train=None, max_valid=None, max_test=None, split_contract="global_q70_then_history",
-    )
+    bridge = args.bridge or args.core
+    if args.bridge is None:
+        build_bridge(args.anchors, args.events, args.core)
     meta, source_audit = load_resolution_metadata(args.anchors, args.events)
     meta["observable_time_ms"] = (meta.session_resolution_s * 1000).round().astype("int64")
     events = pd.read_parquet(args.events, columns=["user_idx", "begin_time"])
@@ -59,11 +58,11 @@ def main():
     anchor_rows["request_time_ms"] = (anchor_rows.begin_time * 1000).astype("int64")
     anchor_rows["observed_age_h"] = (anchor_rows.begin_time - anchor_rows.user_idx.map(earliest)) / 3600
     bounds = anchor_rows[KEYS + ["observed_age_h"]].copy()
-    bounds["eligible_6h"] = bounded_eligibility(bounds, args.core)
+    bounds["eligible_6h"] = bounded_eligibility(bounds, bridge)
     counts = {"core": {}, "six_hour": {}}
     for split in ("train", "valid", "test", "all_data"):
         filename = f"{split}.csv"
-        frame = pd.read_csv(args.core / filename)
+        frame = pd.read_csv(bridge / filename)
         columns = ["user_id", "request_time_ms", "label", "rec_pos", "src_pos", "query_pos"]
         frame = frame.merge(meta[KEYS + ["observable_time_ms"]], on=KEYS, validate="one_to_one")
         if split in ("train", "valid"):
@@ -79,7 +78,9 @@ def main():
             counts["core"][split] = [len(frame), int(frame.label.sum())]
             counts["six_hour"][split] = [len(bounded), int(bounded.label.sum())]
     for name in ("item2id.pkl", "user2id.pkl", "rec_sequence.pickle", "src_sequence.pickle", "query_sequence.pickle"):
-        shutil.copyfile(args.core / name, args.six_hour / name)
+        if args.bridge is not None:
+            shutil.copyfile(bridge / name, args.core / name)
+        shutil.copyfile(bridge / name, args.six_hour / name)
     assert counts == {
         "core": {"train": [6385, 444], "valid": [1773, 379], "test": [13934, 2832]},
         "six_hour": {"train": [4798, 359], "valid": [900, 249], "test": [10335, 2345]},

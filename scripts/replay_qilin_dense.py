@@ -1,18 +1,11 @@
 #!/usr/bin/env python3
-"""Event-driven as-of replay for transparent Qilin contract readers.
-
-This runner keeps the promoted dense-feed test anchors but replaces the
-513-minute negative-label proxy with reconstructed-session close time. It also
-requires training and validation targets to be mature at their decision
-cutoffs. It never modifies the frozen PB-R2S41 artifacts.
-"""
+"""Compare event-time, resolution-gated and timing-only predictors on dense Qilin requests."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import sys
 from bisect import bisect_left
 from pathlib import Path
 from typing import Any
@@ -26,21 +19,20 @@ from sklearn.preprocessing import StandardScaler
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / "scripts"))
-from run_pb_r2s23_clean_state_time_baseline import (  # noqa: E402
+from qilin_timing_features import (
     TIMING_FEATURES,
     add_observable_features,
     load_split_frame,
 )
 
-CONTRACT_ID = "PB_R2S55_ASOF_CONTRACT_REPLAY"
+CONTRACT_ID = "qilin_dense"
 SESSION_LEN = 10
 MODELS = ("logistic", "hgbdt")
-DEFAULT_ANCHORS = PROJECT / "provenance/qilin_feed2search/work/qp1_feed_to_search_table.parquet"
-DEFAULT_EVENTS = PROJECT / "provenance/qilin_feed2search/work/qp1_reconstructed_events.parquet"
-DEFAULT_BRIDGE = PROJECT / "data/processed/pb_r2s41_global_q70_nhp/actual_repro"
-DEFAULT_SPEC = PROJECT / "PAPER_B_DATA_SPEC_GLOBAL_Q70_20260710.json"
-DEFAULT_OUTPUT = PROJECT / "reports/pb_r2s55_asof_replay"
+DEFAULT_ANCHORS = PROJECT / "data/qilin_logs/qp1_feed_to_search_table.parquet"
+DEFAULT_EVENTS = PROJECT / "data/qilin_logs/qp1_reconstructed_events.parquet"
+DEFAULT_BRIDGE = PROJECT / "data/qilin_bridge"
+DEFAULT_SPEC = PROJECT / "docs/qilin_split.json"
+DEFAULT_OUTPUT = PROJECT / "runs/qilin_dense"
 
 
 def fail(message: str) -> None:
@@ -349,7 +341,7 @@ def main() -> None:
         fail("state export/test key drift")
     test_slots.to_csv(args.output / "state_slots.csv", index=False)
     result: dict[str, Any] = {
-        "schema": "onsetcheck.pb_r2s55_asof_contract_replay.v1",
+        "schema": "qilin.dense.v1",
         "contract": CONTRACT_ID,
         "status": "DATA_CONTRACT_PASS" if args.data_only else "RUN_COMPLETE",
         "resolution_policy": {
@@ -397,7 +389,7 @@ def main() -> None:
         result["rows"] = rows
         result["paired_deltas"] = paired
         result["bootstrap"] = bootstrap
-    result_path = args.output / "PB_R2S55_ASOF_REPLAY.json"
+    result_path = args.output / "qilin_dense.json"
     result_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps({
         "status": result["status"], "result": str(result_path),

@@ -1,64 +1,33 @@
-# Replay the paired comparisons
+# Reproduce the paired comparisons
 
-Run from the repository root with Python 3.13. Install the replay dependencies with `python -m pip install -r replays/requirements.txt`. The Qilin neural runs used PyTorch 2.7.1 with CUDA. The KuaiSAR tree runs used scikit-learn 1.8.0 and NumPy 2.3.5.
+Run the commands from the repository root. Use Python 3.13 in a virtual environment for the data replays. The package pins NumPy, pandas, scikit-learn and PyTorch. The original neural fits used CUDA.
 
-## Qilin matched pair and six-hour control
+```bash
+python -m pip install -r replays/requirements.txt
+```
 
-Set `QILIN_SNAPSHOT` to the Qilin Parquet snapshot and `NHP_OAM` to an upstream [NHP-OAM checkout](https://github.com/Jeryi-Sun/NHP_OAM) at commit `12c7962d44dc9675924f87e63031211ea6ad792d`. The model preparation command checks the patch input and output hashes.
+## Qilin
+
+Set `QILIN_SNAPSHOT` to the root of the released [Qilin dataset](https://huggingface.co/datasets/THUIR/qilin). This step reconstructs one anchor per logged recommendation request, then builds the chronological splits before applying the fitting-target maturity rule. Use fresh output directories for preparation.
 
 ```bash
 python replays/qilin/reconstruct_logs.py "$QILIN_SNAPSHOT" data/qilin_logs
-python replays/qilin/prepare_inputs.py data/qilin_logs/qp1_feed_to_search_table.parquet data/qilin_logs/qp1_reconstructed_events.parquet data/nhp_mature data/nhp_six_hour --metadata data/qilin_metadata
-python replays/qilin/prepare_model.py "$NHP_OAM/NHP_OAM_OAMD" replays/qilin/local_repairs/core
-python replays/qilin/prepare_model.py "$NHP_OAM/NHP_OAM_OAMD" replays/qilin/local_repairs/six_hour
-python replays/qilin/local_repairs/core/run_pair.py --data data/nhp_mature --check-controls
-python replays/qilin/local_repairs/six_hour/run_pair.py --data data/nhp_six_hour --check-controls
-python replays/qilin/prepare_timing.py data/nhp_mature data/core_timing.csv --anchors data/qilin_logs/qp1_feed_to_search_table.parquet
-python replays/qilin/prepare_timing.py data/nhp_six_hour data/six_timing.csv --six-hour
-for seed in 20261028 20261029 20261030; do
-  for arm in official strict; do
-    python replays/qilin/local_repairs/core/run_pair.py --data data/nhp_mature --arm "$arm" --seed "$seed" --out "runs/core/${arm}_seed_$seed"
-    python replays/qilin/local_repairs/six_hour/run_pair.py --data data/nhp_six_hour --arm "$arm" --seed "$seed" --out "runs/six_hour/${arm}_seed_$seed"
-  done
-done
-python replays/qilin/local_repairs/summarize_results.py --variant core --runs runs/core --out runs/core/PAIRED_SUMMARY.json --timing data/core_timing.csv --prepared-data data/nhp_mature
-python replays/qilin/local_repairs/summarize_results.py --variant six_hour --runs runs/six_hour --out runs/six_hour/PAIRED_SUMMARY.json --timing data/six_timing.csv --prepared-data data/nhp_six_hour
+anchors=data/qilin_logs/qp1_feed_to_search_table.parquet
+events=data/qilin_logs/qp1_reconstructed_events.parquet
+python scripts/build_qilin_bridge.py "$anchors" "$events" data/qilin_bridge
 ```
 
-The `official` and `strict` script options correspond to event-time and resolved label access in the paper. The fitted neural arms share observed histories and resolved-only auxiliary supervision. Each arm restores the checkpoint selected by validation AP. The six-hour control requires established observed history and clips the supplied history to the preceding six hours.
-
-## Qilin transparent predictors and session start
-
-Build the global split bridge before filtering fitting targets for maturity. The replay scripts apply the maturity checks themselves. Run this after reconstructing the Qilin event and anchor files.
+For the two dense tabular rows and the session-start row of Table 2, run the following CPU commands. Use `--data-only` on either command to check populations and label availability without fitting predictors.
 
 ```bash
-PYTHONPATH=scripts python - <<'PY'
-from pathlib import Path
-from run_pb_r2s11_nhp_oam_full_audit import build_registered_bridge_files
-
-logs = Path("data/qilin_logs")
-bridge = Path("data/qilin_bridge")
-bridge.mkdir(parents=True, exist_ok=False)
-build_registered_bridge_files(
-    anchors_path=logs / "qp1_feed_to_search_table.parquet",
-    events_path=logs / "qp1_reconstructed_events.parquet",
-    out_dir=bridge,
-    variant="actual",
-    seed=20260912,
-    max_query_words=6,
-    max_train=None,
-    max_valid=None,
-    max_test=None,
-    split_contract="global_q70_then_history",
-)
-PY
-for reader in run_pb_r2s55_asof_contract_replay run_pb_r2s57_session_start_transfer; do
-  python "scripts/$reader.py" --anchors data/qilin_logs/qp1_feed_to_search_table.parquet --events data/qilin_logs/qp1_reconstructed_events.parquet --bridge data/qilin_bridge --spec docs/frozen_data_spec.json --output "runs/$reader"
-done
+python scripts/replay_qilin_dense.py
+python scripts/replay_qilin_session_start.py
 ```
 
-The dense trace and bounded-history checks are indexed in [the evidence guide](../docs/wsdm_short_evidence.md#trace-and-boundary-checks). The four Table 3 encoder entries provide frozen aggregate reference results.
+Read `runs/qilin_dense/qilin_dense.json` and `runs/qilin_session_start/qilin_session_start.json`. The `rows` list gives AP and AUC by model and feature set. In `paired_deltas`, `official_minus_strict` is the paired event-time minus resolved AP contrast. In `state_audit.test`, `same_future_search_slots` counts the 8,522 shared-search slots on dense Qilin. [Packaged dense results](../results/current/qilin_transparent_asof.json) · [Packaged session-start results](../results/current/qilin_session_start.json)
 
-## KuaiSAR fixed 30-minute window
+To reproduce the dense and six-hour NHP-OAM rows, continue from the same bridge with the [neural replay](qilin/neural/README.md). The [Table 3 evidence](../results/current/qilin_sequence_models.json) contains per-seed summaries for the four history-only reference encoders.
 
-Use the [full-population replay instructions](kuaisar/full_horizon/README.md). The full population and the one-in-32 sensitivity slice share the full-population time cutoffs.
+## KuaiSAR
+
+The [fixed-window replay](kuaisar/full_horizon/README.md) starts from the released interaction CSVs and builds the last row of Table 2. The full dataset and sensitivity sample share chronological cutoffs.

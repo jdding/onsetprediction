@@ -1,6 +1,6 @@
 {
   "schema": "onsetprediction.wsdm_short_summary.v1",
-  "paper_title": "Auditing Prediction-Time Label Availability in Search-after-Recommendation",
+  "paper_title": "When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions",
   "paired_populations": [
     {
       "id": "qilin_dense",
@@ -85,7 +85,7 @@
     },
     {
       "id": "kuaisar_30min",
-      "population": "KuaiSAR30minutes",
+      "population": "KuaiSAR 30 minutes",
       "reader": "HGBDT",
       "n": 487065,
       "positives": 24136,
@@ -132,15 +132,37 @@
     "source": "results/current/qilin_transparent_asof.json"
   },
   "reporting": {
-    "AP_intervals": "paired2000-draw user bootstrap conditional on fitted scores",
+    "AP_intervals": "2,000 paired user-bootstrap draws, conditional on fitted scores",
     "AUC": "existing point estimates; intervals displayed in manuscript refer to AP",
     "cross_population": "interpret AP within each paired row"
   },
   "source_sha256": {
     "results/current/kuaisar_fixed_horizon.json": "716498ebd9c776cd2d1e5698e3bc973135f3c83e3b76297cb4fa70c898e10fa9",
     "results/current/qilin_matched_pair.json": "2d5b2e4b283a0519116e4a29b08fc5854dda21d836c5b9f8e58f6d3278ded643",
-    "results/current/qilin_session_start.json": "9cb679e9ff5a565da993b2e7261e3ddf015ecfcbb5c738916a34b439551119a9",
+    "results/current/qilin_session_start.json": "2683caf3a5a243c7b839c871b15c0ac0fbb7f307536cc43ec8249a4d76468e09",
     "results/current/qilin_six_hour.json": "6dbde22fa195bbed9d365f49049003c02909589c704ab1f3a19947c637c9da83",
-    "results/current/qilin_transparent_asof.json": "ee4534d627efa78256c1ee6226eaa6e5722a30e6a9b3cfd5ed068ff4139cffa5"
+    "results/current/qilin_transparent_asof.json": "28a31ee11e8514ba00b379d9d8d482abc287f5b6a0df21cdf808188d8b40abea",
+    "results/current/qilin_sequence_models.json": "d3399d5739e43abfff4ef39b94854239ad44acfdf86393f57fe3d1327a12ec05",
+    "results/figure_source/figure2_short.csv": "281bda547a1d307421a77fe09bba386a17ee5a5fb9415ae4cd5345376b53298c"
+  },
+  "qilin_dense_logistic": {
+    "ap": {
+      "event_time": 0.6276974196510522,
+      "resolved": 0.29131776877992077,
+      "timing": 0.2922937086655837
+    },
+    "auc": {
+      "event_time": 0.872561899062316,
+      "resolved": 0.6004855655366214,
+      "timing": 0.6038797152648222
+    },
+    "event_minus_resolved": {
+      "delta_ap": 0.3363796508711314,
+      "ci95": [
+        0.29987443753655685,
+        0.3640189600651985
+      ]
+    },
+    "source": "results/current/qilin_transparent_asof.json"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "input_sha256": "869d95053273c3d942f010c95dcfe3969c1c6dbc629577ebfd9087187f49874c",
+  "source_sha256": "d71d2c48983bb8eecbc694e4f99970686d03a4b9e9e216bdaf42df8c345c651f",
+  "population": "all eligible users; same full chronological cutoffs for full and slice32",
+  "dataset_release": "KuaiSAR-small (KuaiSAR.zip)",
+  "raw_sha256": {
+    "rec_inter.csv": "ce57500386705c0ba5d3ed0af9d163cb4f3d310b235817b0da65d7a3a1db524f",
+    "src_inter.csv": "1a9821ccd64102947e9e1dbef1efc45ed5b059cfed6a91829e15f70060b4e257"
+  },
+  "raw_rows": {
+    "rec": 7493101,
+    "search": 3171231
+  }
+}

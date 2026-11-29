@@ -9,11 +9,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_pb_r2s23_clean_state_time_baseline import (
+from qilin_timing_features import (
     TIMING_FEATURES, add_observable_features, load_sequence_times, load_split_frame,
     timing_summary,
 )
-from run_pb_r2s55_asof_contract_replay import fit_scores
+from replay_qilin_dense import fit_scores
 
 KEYS = ["user_id", "request_time_ms", "label"]
 CHANNELS = ("rec", "src", "query")

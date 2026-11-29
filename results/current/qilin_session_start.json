@@ -1,6 +1,6 @@
 {
   "status": "RUN_COMPLETE",
-  "contract": "PB_R2S57_SESSION_START_TRANSFER",
+  "contract": "qilin_session_start",
   "resolution_policy": {
     "positive": "first qualifying later search in the same reconstructed session",
     "negative": "final observed event in reconstructed session plus 30 minutes",

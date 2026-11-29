@@ -1,4 +1,11 @@
 """Check label maturity against an independent small-event oracle."""
+import csv
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 import numpy as np
 
@@ -6,6 +13,32 @@ from prepare_kuaisar import row_features, unambiguous_anchors
 
 
 class EndpointTests(unittest.TestCase):
+    def test_prepare_cli_writes_inputs_and_receipt(self):
+        entry = Path(__file__).with_name("prepare_kuaisar.py").resolve()
+        base = 1_700_000_000_000
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, column, offsets in [
+                ("rec_inter.csv", "timestamp", [0, 10_000, 20_000, 3_600_000]),
+                ("src_inter.csv", "search_session_timestamp", [10_000, 35_000, 3_600_000]),
+            ]:
+                with (root / name).open("w", newline="") as file:
+                    writer = csv.writer(file)
+                    writer.writerow(["user_id", column])
+                    writer.writerows((user, base + offset) for user in (1, 32) for offset in offsets)
+
+            output = root / "prepared"
+            subprocess.run([sys.executable, str(entry), "--raw", str(root), "--out", str(output)],
+                           cwd=root, check=True, stdout=subprocess.DEVNULL)
+            receipt = json.loads((output / "INPUTS.json").read_text())
+            inputs = output / "inputs.npz"
+            self.assertEqual(receipt["input_sha256"], hashlib.sha256(inputs.read_bytes()).hexdigest())
+            self.assertEqual(receipt["source_sha256"], hashlib.sha256(entry.read_bytes()).hexdigest())
+            with np.load(inputs, allow_pickle=False) as arrays:
+                self.assertEqual(receipt["total_anchors"], 6)
+                np.testing.assert_array_equal(arrays["eligible"], arrays["time"] != base + 10_000)
+                self.assertEqual(arrays["timing"].shape, (6, 27))
+
     def test_deadlines_and_pending_slots(self):
         times=np.array([0,10000,20000,1800000,1820000],dtype=np.int64)
         searches=np.array([35000,1820000,1840000],dtype=np.int64)

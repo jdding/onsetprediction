@@ -14,18 +14,22 @@ from sklearn.metrics import average_precision_score
 from torch.utils.data import DataLoader, Subset
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[3]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_pb_r2s11_nhp_oam_full_audit import (
+from qilin_neural import (
     _scores, _to_device, configure_official, score_frame_for_split,
 )
 
-SPLITS = {"train": (6385, 444), "valid": (1773, 379), "test": (13934, 2832)}
+SPLITS = {
+    "core": {"train": (6385, 444), "valid": (1773, 379), "test": (13934, 2832)},
+    "six_hour": {"train": (4798, 359), "valid": (900, 249), "test": (10335, 2345)},
+}
 SEEDS = (20261028, 20261029, 20261030)
 
 
 def sha(path):
-    return hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def atomic_json(path, payload):
@@ -40,7 +44,7 @@ def atomic_save(path, state):
     temp.replace(path)
 
 
-def check_controls(ds_mod, model_mod, data):
+def check_controls(ds_mod, data, variant):
     official = ds_mod.MyDataset(data / "test.csv", data / "all_data.csv", reveal_unresolved=True)
     strict = ds_mod.MyDataset(data / "test.csv", data / "all_data.csv")
     unknown = 0
@@ -57,7 +61,10 @@ def check_controls(ds_mod, model_mod, data):
         assert np.array_equal(aux[:-1], np.where(r[:-1] == 3, 0, r[:-1]))
         row = strict.df.iloc[index]
         history = strict.history_by_user[row.user_id]
-        history = history[history.request_time_ms.lt(row.request_time_ms)].tail(10)
+        prior = history.request_time_ms.lt(row.request_time_ms)
+        if variant == "six_hour":
+            prior &= history.request_time_ms.ge(row.request_time_ms - 6 * 3_600_000)
+        history = history.loc[prior].tail(10)
         expected_unknown = history.observable_time_ms.gt(row.request_time_ms).to_numpy()
         assert np.array_equal(r[-(len(history)+1):-1] == 3, expected_unknown)
         unknown += int((r == 3).sum())
@@ -86,7 +93,7 @@ def train(args, ds_mod, model_mod):
         raise RuntimeError(f"Resume flag and checkpoint presence disagree: {last}")
     data = args.data
     datasets = {}
-    for split, expected in SPLITS.items():
+    for split, expected in SPLITS[args.variant].items():
         ds = ds_mod.MyDataset(data / f"{split}.csv", data / "all_data.csv",
                               reveal_unresolved=args.arm == "official")
         assert (len(ds), int(ds.df.label.sum())) == expected
@@ -97,11 +104,12 @@ def train(args, ds_mod, model_mod):
     loaders = {s: DataLoader(ds, batch_size=64 if s == "train" else 128,
                              collate_fn=ds_mod.my_collate_fn)
                for s, ds in datasets.items()}
-    paths = sorted(data.iterdir())
-    input_hashes = {p.name: sha(p) for p in paths if p.is_file()}
-    source_paths = sorted((HERE / "model").rglob("*.py")) + [
-        Path(__file__), ROOT / "scripts/run_pb_r2s11_nhp_oam_full_audit.py",
-        ROOT / "scripts/run_pb_r2s11_nhp_oam_bridge_smoke.py",
+    input_names = ("train.csv", "valid.csv", "test.csv", "all_data.csv", "user2id.pkl",
+                   "item2id.pkl", "rec_sequence.pickle", "src_sequence.pickle", "query_sequence.pickle")
+    input_hashes = {name: sha(data / name) for name in input_names}
+    source_paths = sorted((HERE / args.variant / "model").rglob("*.py")) + [
+        Path(__file__), ROOT / "scripts/qilin_neural.py",
+        ROOT / "scripts/build_qilin_bridge.py",
     ]
     source_hashes = {str(p.relative_to(ROOT)): sha(p) for p in source_paths}
     identity = {"arm": args.arm, "seed": args.seed, "smoke": args.smoke,
@@ -185,6 +193,7 @@ def train(args, ds_mod, model_mod):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=SPLITS, required=True)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--arm", choices=("official", "strict"))
@@ -199,9 +208,9 @@ def main():
         parser.error("--arm and --out are required for training")
     if args.stop_after_epoch and not args.smoke:
         parser.error("Interruption injection is smoke-only")
-    ds_mod, model_mod = configure_official(HERE / "model", args.data, 11, 20, 10, 5, 6)
+    ds_mod, model_mod = configure_official(HERE / args.variant / "model", args.data, 11, 20, 10, 5, 6)
     if args.check_controls:
-        check_controls(ds_mod, model_mod, args.data)
+        check_controls(ds_mod, args.data, args.variant)
     else:
         train(args, ds_mod, model_mod)
 

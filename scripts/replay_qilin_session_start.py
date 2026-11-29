@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Transfer the R55 transparent contract audit to session-start anchors."""
+"""Compare tabular label-access rules at the first request of each Qilin session."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from run_pb_r2s55_asof_contract_replay import (
+from replay_qilin_dense import (
     DEFAULT_ANCHORS,
     DEFAULT_BRIDGE,
     DEFAULT_EVENTS,
@@ -31,8 +31,8 @@ from run_pb_r2s55_asof_contract_replay import (
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-CONTRACT_ID = "PB_R2S57_SESSION_START_TRANSFER"
-DEFAULT_OUTPUT = PROJECT / "reports/pb_r2s57_session_start_transfer"
+CONTRACT_ID = "qilin_session_start"
+DEFAULT_OUTPUT = PROJECT / "runs/qilin_session_start"
 
 
 def fail(message: str) -> None:
@@ -113,7 +113,7 @@ def main() -> None:
     test_slots.to_csv(args.output / "state_slots.csv", index=False)
 
     result = {
-        "schema": "onsetcheck.pb_r2s57_session_start_transfer.v1",
+        "schema": "qilin.session_start.v1",
         "contract": CONTRACT_ID,
         "status": "DATA_CONTRACT_PASS" if args.data_only else "RUN_COMPLETE",
         "task": "first recommendation anchor in each reconstructed session, conditioned on prior recommendation and search history",
@@ -165,7 +165,7 @@ def main() -> None:
         result["paired_deltas"] = paired
         result["bootstrap"] = bootstrap
 
-    result_path = args.output / "PB_R2S57_SESSION_START_TRANSFER.json"
+    result_path = args.output / "qilin_session_start.json"
     result_path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps({
         "status": result["status"],

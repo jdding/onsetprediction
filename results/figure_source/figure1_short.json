@@ -3,8 +3,9 @@
   "dataset": "Qilin",
   "session_start": "retained input states coincide in the reconstructed population",
   "timeline": [
-    "10:00:00 prior feed",
+    "10:00:00 earlier feed request",
     "10:00:20 predict now",
     "10:00:35 later search"
-  ]
+  ],
+  "anchor_unit": "One recommendation request, regardless of the number of notes in its result list."
 }

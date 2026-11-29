@@ -1,5 +1,5 @@
 {
-  "conversion_function": "build_qilin_oamd_bridge.py::build_registered_bridge_files",
+  "conversion_function": "scripts/build_qilin_bridge.py::build_bridge",
   "fields": [
     {
       "oamd": "user_id",
@@ -37,12 +37,12 @@
       "rule": "official Dataset selects same-user request_time_ms < current time, takes last ten, and adds one"
     },
     {
-      "qilin": "time_to_next_search or frozen negative horizon",
+      "qilin": "first qualifying search for a positive outcome or the reconstructed session close for a negative outcome",
       "rule": "retain prior target only when its resolution time is not later than current anchor",
       "strict": "observable prior label"
     }
   ],
   "population_rule": "global chronological split first; history eligibility second",
-  "registered_entrypoint": "run_registered_nhp_oam_audit.py --split-contract global_q70_then_history",
+  "registered_entrypoint": "python scripts/build_qilin_bridge.py ANCHORS EVENTS OUTPUT",
   "schema": "r2s_audit.qilin_oamd_field_mapping.v1"
 }
