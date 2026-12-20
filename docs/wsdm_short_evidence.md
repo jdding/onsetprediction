@@ -38,3 +38,7 @@ Table 3 reports SASRec, TiSASRec, THP and SAHP on the 13,934 dense Qilin test an
 - At session start, all 9,260 retained test slots have resolved. The two HGBDT label-input matrices yield identical scores. [Session-start control](../results/current/qilin_session_start.json)
 - The six-hour Qilin control clips history to the preceding six hours and requires established observation over that period. The KuaiSAR fixed-window control uses HGBDT. [Six-hour neural results](../results/current/qilin_six_hour.json) · [KuaiSAR control](../results/current/kuaisar_fixed_horizon.json) · [KuaiSAR sensitivity settings](../results/current/kuaisar_fixed_horizon_sensitivity.json)
 - The remaining Qilin checks report coverage, elapsed observation time and behavior at the tail of the test period. [Time and coverage strata](../results/current/qilin_history_time_strata.json) · [Full-test tail](../results/current/qilin_full_test_tail.json)
+
+## Pending labels by anchor
+
+[Table 4](table4.md) groups dense test anchors by their number of pending labels. Compute AP separately by seed and group with [the replay script](../scripts/table4.py). The [aggregate file](../results/current/qilin_pending_slots.json) is sufficient to check the paper's arithmetic.

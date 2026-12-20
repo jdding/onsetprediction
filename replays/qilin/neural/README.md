@@ -43,3 +43,11 @@ python replays/qilin/audit_strata.py --diagnostics data/qilin_metadata/anchor_di
   --runs runs/core --core-inputs data/nhp_mature --six-hour-inputs data/nhp_six_hour \
   --output runs/core/strata.json
 ```
+
+## Table 4
+
+Once the six core score files exist, run the [pending-label analysis](../../../docs/table4.md) from the repository root.
+
+```bash
+python3 scripts/table4.py --data data/nhp_mature --runs runs/core
+```

@@ -1,8 +1,8 @@
 {
-  "scope": "WSDM 2027 Short reviewer code and aggregate results",
-  "file_count_including_manifest": 59,
+  "scope": "WSDM 2027 Short Paper, public code and aggregate results for Tables 1-4",
+  "file_count_including_manifest": 64,
   "fingerprint_algorithm": "SHA-256 of UTF-8 lines sorted by path, each formed as the file SHA-256, two spaces, the relative path and LF. Excludes PACKAGE_MANIFEST.json.",
-  "package_fingerprint": "53c01e188174e5237bf27366f9c298b930bfff1650e7ad7b6707667808d5527d",
+  "package_fingerprint": "796e5a34e7e9844aff647341ad3110b44ebb04ef859993d2579e704340f7f214",
   "files": [
     {
       "path": ".gitignore",
@@ -10,14 +10,19 @@
       "bytes": 106
     },
     {
+      "path": "CITATION.cff",
+      "sha256": "19378161531a9b28990679ec985118bc786bc77ebdc803f39aa030fd9e4d0d8b",
+      "bytes": 624
+    },
+    {
       "path": "LICENSE",
-      "sha256": "1d0dde41ece0f9620937f1a81a67e295ace0eae180c009d862006e8f3b288458",
-      "bytes": 1074
+      "sha256": "75566b39dd8c891fcba7408f63b82c17d0437a1a6d02991ed82b4faf5ddc302f",
+      "bytes": 1070
     },
     {
       "path": "README.md",
-      "sha256": "0a990b522fd61d54f1731501953b0391e873f50a005312286170b1c526cc42d6",
-      "bytes": 1849
+      "sha256": "71b13cd1820622f5c10b7632cb75a990fd6997a1c1193eaf6797d5025b9cbba5",
+      "bytes": 3633
     },
     {
       "path": "docs/qilin_oamd_field_mapping.json",
@@ -30,9 +35,14 @@
       "bytes": 1336
     },
     {
+      "path": "docs/table4.md",
+      "sha256": "d4dcf078e7dfd6d811454676b9700bf0e7e5a16fe09fa8999062f03f434a0455",
+      "bytes": 2451
+    },
+    {
       "path": "docs/wsdm_short_evidence.md",
-      "sha256": "f868d25fc269f3e1ad292c24ee670bb5b1906a734e872b6fb5a07ee2450de807",
-      "bytes": 4248
+      "sha256": "2eea0ecd8a91fc5895e9e55174abec3194667c3f49affcb17fd854e1b08f0350",
+      "bytes": 4561
     },
     {
       "path": "replays/README.md",
@@ -76,8 +86,8 @@
     },
     {
       "path": "replays/qilin/neural/README.md",
-      "sha256": "d5bc7badd6749d30f0198cbe12fa00635554e092fe29a35d690bc49cfb8d8687",
-      "bytes": 3391
+      "sha256": "fc95056a5a9c1d069ab5e7ae78c46b4a16dcaab6b275e19673902113ad577e7a",
+      "bytes": 3604
     },
     {
       "path": "replays/qilin/neural/core/model.patch",
@@ -195,6 +205,11 @@
       "bytes": 4526
     },
     {
+      "path": "results/current/qilin_pending_slots.json",
+      "sha256": "d6e5feb26e24e43ed55004204efaf227a3bb4abc15d497d4366da885afad3f73",
+      "bytes": 1817
+    },
+    {
       "path": "results/current/qilin_sequence_models.json",
       "sha256": "d3399d5739e43abfff4ef39b94854239ad44acfdf86393f57fe3d1327a12ec05",
       "bytes": 1839
@@ -281,8 +296,13 @@
     },
     {
       "path": "scripts/run_smoke.sh",
-      "sha256": "94c98744005639c00e8d8121b43577a7ce885f3afdec61f40b3675d531043b8d",
-      "bytes": 825
+      "sha256": "167f6fa78fbf068d959f8c59ac16e146272109425578e79b2a4c8819a648d059",
+      "bytes": 886
+    },
+    {
+      "path": "scripts/table4.py",
+      "sha256": "9ecfb803a8ae22ce89e0312083cecfb5a7fa27298036e59b2f868404566be5df",
+      "bytes": 5570
     },
     {
       "path": "tests/fixtures/prior_label_observability.csv",
@@ -293,6 +313,11 @@
       "path": "tests/fixtures/qilin_oamd_bridge_fixture.json",
       "sha256": "607e4f75998f35906d01301ec9629ece340677c0e25b51a8637eb0133e99c899",
       "bytes": 736
+    },
+    {
+      "path": "tests/test_table4.py",
+      "sha256": "6a6b61bf59e802288da80b28d89aa01d931770b3cdd7de8c0108d775455cc4af",
+      "bytes": 1583
     }
   ]
 }
