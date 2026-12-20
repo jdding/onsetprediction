@@ -2,6 +2,8 @@
 
 ## Test populations
 
+[Qilin split counts](qilin_split.json) distinguish history eligibility from target maturity. Of 7,534 eligible training requests (578 positive), 6,385 (444 positive) have resolved by the training cutoff. Validation retains 1,773 of 2,998 (379 of 581 positive). All 13,934 eligible test requests remain in the evaluation.
+
 | Table 1 population | Anchors | Positives | Users |
 | --- | ---: | ---: | ---: |
 | Qilin dense | 13,934 | 2,832 | 3,070 |
@@ -37,6 +39,7 @@ Table 3 reports SASRec, TiSASRec, THP and SAHP on the 13,934 dense Qilin test an
 - Of 81,625 retained dense test-history slots, 35,200 have unresolved labels. All 8,522 unresolved positive slots point to the same future search as the corresponding prediction target. [Dense slot audit and tabular comparisons](../results/current/qilin_transparent_asof.json)
 - At session start, all 9,260 retained test slots have resolved. The two HGBDT label-input matrices yield identical scores. [Session-start control](../results/current/qilin_session_start.json)
 - The six-hour Qilin control clips history to the preceding six hours and requires established observation over that period. The KuaiSAR fixed-window control uses HGBDT. [Six-hour neural results](../results/current/qilin_six_hour.json) · [KuaiSAR control](../results/current/kuaisar_fixed_horizon.json) · [KuaiSAR sensitivity settings](../results/current/kuaisar_fixed_horizon_sensitivity.json)
+- [Recorded-time ties](../results/current/qilin_timestamp_tie.json) affect four historical slots in one positive test anchor. Excluding it leaves 13,933 anchors and a mean AP gap of 0.31936 (95% paired interval 0.26844 to 0.36264). Moving that positive to rank one, with every other score fixed, yields at most 0.2592 gated AP across seeds. These are test-time checks. [Replay with saved scores](../replays/qilin/neural/README.md#timestamp-sensitivity)
 - The remaining Qilin checks report coverage, elapsed observation time and behavior at the tail of the test period. [Time and coverage strata](../results/current/qilin_history_time_strata.json) · [Full-test tail](../results/current/qilin_full_test_tail.json)
 
 ## Pending labels by anchor

@@ -39,5 +39,24 @@
       "positive_rate": 0.2032438639299555,
       "users": 3070
     }
-  }
+  },
+  "populations_stage": "Before checking target maturity. The history-rich rows already require prior activity.",
+  "mature_populations": {
+    "train_as_of_q60": {
+      "rows": 6385,
+      "positives": 444
+    },
+    "valid_as_of_q70": {
+      "rows": 1773,
+      "positives": 379
+    },
+    "test": {
+      "rows": 13934,
+      "positives": 2832,
+      "users": 3070
+    },
+    "dropped_train_unmature": 1149,
+    "dropped_valid_unmature": 1225
+  },
+  "maturity_rule": "Keep training targets resolved by q60 and validation targets resolved by q70. Use all eligible test anchors. These are the counts in Section 4.1."
 }

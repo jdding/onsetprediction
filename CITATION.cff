@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the WSDM 2027 Short Paper linked to this software."
 type: software
-title: "OnsetCheck: Search-Onset Prediction Audit"
+title: "When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions"
 authors:
   - family-names: Ding
     given-names: Jiandong

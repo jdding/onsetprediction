@@ -16,7 +16,7 @@ Follow the [Qilin preparation guide](../replays/README.md#qilin) and the [neural
 python3 scripts/table4.py --data data/nhp_mature --runs runs/core
 ```
 
-To save the per-seed group APs, add `--out runs/core/pending_slots.json` with a new filename. The script prints the local values and exits with an error if they differ at paper precision. A refit can change the scores across software or hardware configurations.
+To save the per-seed group APs, add `--out runs/core/pending_slots.json` with a new filename. The script rejects invalid predictions, mismatched labels, duplicate keys or changed group counts. A refit can change the APs across software or hardware configurations. If only the printed scores differ, it prints `TABLE4_REPLAY_DIFFERENT_SCORES` and preserves the local result. Add `--strict-paper-check` to make that difference an error. The no-argument check of the released aggregates always requires an exact match at paper precision.
 
 - `all_data.csv` contains eligible requests with user_id, request_time_ms, label and observable_time_ms. The test anchors come from `test.csv`.
 - Each `{official,strict}_seed_{20261028,20261029,20261030}/test_scores.csv` must have the same user, timestamp and target keys as the test split, plus a finite score. The script joins by key and rejects duplicates.

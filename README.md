@@ -20,6 +20,10 @@ The script uses synthetic examples and released **aggregate** results. It prints
 
 ## Reproduce the paper
 
+In the scripts and result files, `official` means **event-time access** and `strict` means **resolution-gated access**. The latter includes labels resolved exactly at the recorded prediction time. `timing` uses behavioral timing features alone.
+
+Start in [docs](docs/wsdm_short_evidence.md) for the paper tables. [scripts](scripts/) contains the checks and score replays, [replays](replays/) contains data preparation and training, [results](results/current/) holds aggregate evidence, and [tests](tests/) contains synthetic fixtures and regression tests.
+
 | Paper | Inputs and commands |
 | --- | --- |
 | Figure 1 | [Worked example of label availability](results/figure_source/figure1_short.json) |
@@ -40,7 +44,16 @@ For the full replays, follow the [installation and data instructions](replays/RE
 | Qilin session starts · HGBDT | 0.153 | 0.153 | 0.147 |
 | KuaiSAR 30-minute window · HGBDT | 0.889 | 0.176 | 0.175 |
 
-At session starts all retained labels have resolved. The KuaiSAR control tests a fixed outcome window with a tree model. The neural ranking result is specific to the evaluated Qilin populations. These offline comparisons do not measure production prevalence or user impact.
+At session starts all retained labels have resolved. The KuaiSAR control tests a fixed outcome window with a tree model. The neural ranking result is specific to the evaluated Qilin populations. Table 3 provides per-seed summaries and archived intervals for the four reference encoders. Its check recomputes means and standard deviations from those summaries. Training scripts for these encoders are outside this release.
+
+## Tests
+
+The quick start includes nine standard-library tests. With the [replay dependencies](replays/README.md) installed, run nine more on synthetic KuaiSAR data. The [Qilin model checks](replays/qilin/neural/README.md#model-tests) cover seven cases for each patched variant. Together these 32 tests require no private records or trained weights.
+
+```bash
+python3 -B -m unittest discover -s tests
+OMP_NUM_THREADS=1 python3 -B -m unittest discover -s replays/kuaisar/full_horizon
+```
 
 ## Citation
 

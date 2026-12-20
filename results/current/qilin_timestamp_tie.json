@@ -1,58 +1,107 @@
 {
   "status": "PASS",
+  "scope": "Dense Qilin. Exclude test requests tied with a search or a historical resolution on the recorded millisecond clock. Hold all fits fixed.",
+  "seeds": [
+    20261028,
+    20261029,
+    20261030
+  ],
+  "score_sha256": {
+    "official_seed_20261028": "f734d51fd1684ed9b865844294a11b2f5728793f8ea882f9894e85a83864c84b",
+    "official_seed_20261029": "e9506ac063dc76a7e5da9aa630e90a44ab19fab44caea807d7d8441b45fc8fc3",
+    "official_seed_20261030": "7639041a22c39a8c4dd0c6d1eb5e41e36301f5af6cede9a7a8635c606d7e7879",
+    "strict_seed_20261028": "2568e1f25f6e2b280f2a146def0c1507365f2e26334b0c826cd84c26c4bb91f0",
+    "strict_seed_20261029": "09d43a030245225fe5e8865c0d55866a636e530e370f0add87ee5589c9a2ed32",
+    "strict_seed_20261030": "5fe1b4b07aaacd08da11ce4ecaf9da74569dfe6d61fc5c73caf688576670d00c"
+  },
+  "timing_sha256": "6cba93c5e703b6538ca871d6ab0bdd30d0796b113518c0e0b359d7debbad8630",
   "equal_timestamp": {
     "train": {
       "slots": 3,
-      "anchors": 1
+      "anchors": 1,
+      "target_ties": 1,
+      "both": 1
     },
     "valid": {
       "slots": 0,
-      "anchors": 0
+      "anchors": 0,
+      "target_ties": 1,
+      "both": 0
     },
     "test": {
       "slots": 4,
-      "anchors": 1
+      "anchors": 1,
+      "target_ties": 1,
+      "both": 1
     }
   },
-  "test_rows_after_excluding_tied": 13933,
-  "per_seed_ap": {
+  "baseline_per_seed_ap": {
     "timing": [
-      0.30231195057517324
+      0.302315460537543
     ],
     "official": [
-      0.6286221500132999,
-      0.5094533604632517,
-      0.6336406687421987
+      0.5993551750211277,
+      0.5224248459022777,
+      0.5926757615350136
     ],
     "strict": [
-      0.2607407760102853,
-      0.22963075015347573,
-      0.2238193555272061
+      0.2582872493612479,
+      0.2502528208613179,
+      0.24783590317192047
     ]
+  },
+  "test_rows_after_excluding_tied": 13933,
+  "positives_after_excluding_tied": 2831,
+  "users_after_excluding_tied": 3070,
+  "per_seed_ap": {
+    "timing": [
+      0.3023119505751732
+    ],
+    "official": [
+      0.5992307247668247,
+      0.5225347933493956,
+      0.5927213090373179
+    ],
+    "strict": [
+      0.2582907311025563,
+      0.2502647103896729,
+      0.2478498343127929
+    ]
+  },
+  "mean_ap": {
+    "timing": 0.3023119505751732,
+    "official": 0.5714956090511794,
+    "strict": 0.2521350919350074
   },
   "contrasts": {
     "official_minus_strict": {
-      "mean_delta_ap": 0.3525084325092611,
+      "mean_delta_ap": 0.31936051711617197,
       "ci95": [
-        0.29952396367793044,
-        0.397998545122059
-      ]
-    },
-    "strict_minus_timing": {
-      "mean_delta_ap": -0.06424832334485087,
-      "ci95": [
-        -0.09859241663528878,
-        -0.03483325661274809
+        0.26843509565848905,
+        0.3626360012342921
       ]
     },
     "official_minus_timing": {
-      "mean_delta_ap": 0.28826010916441025,
+      "mean_delta_ap": 0.26918365847600617,
       "ci95": [
-        0.23369856929385915,
-        0.3396894939023709
+        0.2114120425507857,
+        0.32209269363479526
+      ]
+    },
+    "strict_minus_timing": {
+      "mean_delta_ap": -0.0501768586401658,
+      "ci95": [
+        -0.08042627110917887,
+        -0.022184914244041697
       ]
     }
   },
   "bootstrap_replicates": 2000,
-  "scope": "evaluation sensitivity; fitted weights held fixed"
+  "bootstrap_unit": "user",
+  "maximum_absolute_change_in_mean_ap": 1.034823170631416e-05,
+  "full_test_gated_ap_if_tied_positive_ranked_first": [
+    0.25917612696896253,
+    0.2510216942180283,
+    0.2486755792289403
+  ]
 }

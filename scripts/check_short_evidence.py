@@ -51,8 +51,76 @@ def tabular_comparison(label, row, source, model):
     return check_comparison(label, row, metrics, gap["delta_ap"], gap["delta_ap_ci95"])
 
 
+def check_ties(tie, core):
+    """Link the one-row sensitivity analysis to the exact Table 2 fits."""
+    hashes = {name: run["score_sha256"] for name, run in core["receipts"].items()}
+    check(tie["seeds"] == core["seeds"] and tie["score_sha256"] == hashes
+          and tie["timing_sha256"] == core["timing_sha256"], "Tie analysis uses different scores")
+    for split, slots in (("train", 3), ("valid", 0), ("test", 4)):
+        n = int(slots > 0)
+        check(tie["equal_timestamp"][split] == dict(slots=slots, anchors=n, target_ties=1, both=n),
+              f"Unexpected {split} ties")
+    check(tie["test_rows_after_excluding_tied"] == core["n"] - 1
+          and tie["positives_after_excluding_tied"] == core["positives"] - 1
+          and tie["users_after_excluding_tied"] == core["users"], "Unexpected exclusion cohort")
+    check(tie["bootstrap_replicates"] == 2000 and tie["bootstrap_unit"] == "user",
+          "Unexpected bootstrap design")
+    ap = tie["per_seed_ap"]
+    changes = []
+    for arm in METRICS.values():
+        model = core["models"][arm]
+        baseline = tie["baseline_per_seed_ap"][arm]
+        check(len(baseline) == len(ap[arm]) == len(model["per_seed_ap"]), "Inconsistent seed count")
+        for before, after, original in zip(baseline, ap[arm], model["per_seed_ap"]):
+            same(before, original, f"{arm} baseline AP")
+            check(0 <= after <= 1 and abs(after - before) < 0.001, f"{arm} exclusion AP drift")
+        same(mean(ap[arm]), tie["mean_ap"][arm], f"{arm} exclusion mean")
+        changes.append(abs(mean(ap[arm]) - model["mean_ap"]))
+    same(max(changes), tie["maximum_absolute_change_in_mean_ap"], "Change after exclusion")
+    check(max(changes) < 0.00002, "Unexpected sensitivity to one anchor")
+    for a, b in (("official", "strict"), ("official", "timing"), ("strict", "timing")):
+        gap = tie["contrasts"][f"{a}_minus_{b}"]
+        delta = mean(ap[a]) - mean(ap[b])
+        same(delta, gap["mean_delta_ap"], f"{a} minus {b}")
+        lo, hi = gap["ci95"]
+        check(lo <= delta <= hi, "Unexpected tie interval")
+    bounds = tie["full_test_gated_ap_if_tied_positive_ranked_first"]
+    check(len(bounds) == 3 and round(max(bounds), 3) == 0.259, "Unexpected test-only bound")
+    for k, bound in enumerate(bounds):
+        check(ap["official"][k] > ap["timing"][0] > ap["strict"][k]
+              and core["models"]["strict"]["per_seed_ap"][k] <= bound < core["models"]["timing"]["mean_ap"],
+              "Unexpected ordering after exclusion or rescoring")
+
+
+def check_boundaries():
+    split = read("docs/qilin_split.json")
+    mature = read("results/current/qilin_transparent_asof.json")["maturity_counts"]
+    check(split["mature_populations"] == mature, "Mature population mismatch")
+    for part, key in (("train", "train_as_of_q60"), ("valid", "valid_as_of_q70"), ("test", "test")):
+        before = split["populations"]["QILIN_NHP_GLOBAL_Q70_HISTORY_RICH_" + part.upper()]
+        check(before["rows"] - mature[key]["rows"] == mature.get(f"dropped_{part}_unmature", 0)
+              and before["positives"] >= mature[key]["positives"], f"{part} maturity counts")
+    tail = read("results/current/qilin_full_test_tail.json")
+    strata = read(tail["source"])
+    detail = strata["tail_sensitivity"]
+    check(tail["full_test"] == strata["full_test"] == split["populations"]["QILIN_F2S_Q70_FULL_TEST"]["rows"]
+          and tail["excluded"] == detail["split_counts"]["test"] == 2
+          and tail["retained"] == tail["full_test"] - 2, "Unexpected test-tail counts")
+    for cohort in ("core", "six_hour"):
+        check(tail["in_test_by_cohort"][cohort] == detail["cohort_memberships"][cohort]["test"] == 0,
+              f"Tail cases in {cohort}")
+    check_ties(read("results/current/qilin_timestamp_tie.json"), read("results/current/qilin_matched_pair.json"))
+    print("QILIN_BOUNDARIES_PASS")
+
+
 def main():
     summary = read("results/current/wsdm_short_summary.json")
+    required = {"docs/qilin_split.json"} | {
+        f"results/current/qilin_{name}.json" for name in (
+            "timestamp_tie", "matched_pair", "transparent_asof", "full_test_tail",
+            "history_time_strata", "pending_slots")
+    }
+    check(required <= summary["source_sha256"].keys(), "Missing Qilin source checksum")
     for filename, checksum in summary["source_sha256"].items():
         check(hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == checksum,
               f"Source checksum differs: {filename}")
@@ -135,6 +203,7 @@ def main():
     check(trace["unresolved_positive_slots"] == trace["same_future_search_slots"] == 8522,
           "Unexpected positive-slot trace")
     print(f"\nFigure 2 and slot trace verified ({trace['same_future_search_slots']:,} shared-search slots).")
+    check_boundaries()
     print("SHORT_EVIDENCE_PASS")
 
 

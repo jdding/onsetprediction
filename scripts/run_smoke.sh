@@ -22,5 +22,5 @@ if actual != expected:
 print("LABEL_FIXTURE_PASS")
 PY
 python3 scripts/check_short_evidence.py
-python3 -B tests/test_table4.py
+python3 -B -m unittest discover -s tests
 python3 -B scripts/table4.py

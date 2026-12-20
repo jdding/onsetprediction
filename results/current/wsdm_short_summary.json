@@ -143,7 +143,12 @@
     "results/current/qilin_six_hour.json": "6dbde22fa195bbed9d365f49049003c02909589c704ab1f3a19947c637c9da83",
     "results/current/qilin_transparent_asof.json": "28a31ee11e8514ba00b379d9d8d482abc287f5b6a0df21cdf808188d8b40abea",
     "results/current/qilin_sequence_models.json": "d3399d5739e43abfff4ef39b94854239ad44acfdf86393f57fe3d1327a12ec05",
-    "results/figure_source/figure2_short.csv": "281bda547a1d307421a77fe09bba386a17ee5a5fb9415ae4cd5345376b53298c"
+    "results/figure_source/figure2_short.csv": "281bda547a1d307421a77fe09bba386a17ee5a5fb9415ae4cd5345376b53298c",
+    "docs/qilin_split.json": "0d79c0be836cd47bbc5dbf0eb474d98b3ff8385c05feb9dfca26323e57e6f4c8",
+    "results/current/qilin_timestamp_tie.json": "35ce9ad556a7f8707f7fd34fa95c53bbdef86aa5a80b3980a58edd1f023b2d9c",
+    "results/current/qilin_history_time_strata.json": "0ecb89b8b4948a1651cf10b6e2d106441d3ac2c488b62f6f0194d940a5bd25bd",
+    "results/current/qilin_full_test_tail.json": "a9c629523c8c15de59a6cdf05c65d239b081247e6a24fb950cba357124958026",
+    "results/current/qilin_pending_slots.json": "d6e5feb26e24e43ed55004204efaf227a3bb4abc15d497d4366da885afad3f73"
   },
   "qilin_dense_logistic": {
     "ap": {

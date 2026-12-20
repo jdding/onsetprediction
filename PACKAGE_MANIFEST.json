@@ -1,8 +1,8 @@
 {
   "scope": "WSDM 2027 Short Paper, public code and aggregate results for Tables 1-4",
-  "file_count_including_manifest": 64,
+  "file_count_including_manifest": 66,
   "fingerprint_algorithm": "SHA-256 of UTF-8 lines sorted by path, each formed as the file SHA-256, two spaces, the relative path and LF. Excludes PACKAGE_MANIFEST.json.",
-  "package_fingerprint": "796e5a34e7e9844aff647341ad3110b44ebb04ef859993d2579e704340f7f214",
+  "package_fingerprint": "057e95d939f79c734dc5e4fff7ebdf49adaa1ba345303d54ebbe46e3b7cdbdf4",
   "files": [
     {
       "path": ".gitignore",
@@ -11,8 +11,8 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "19378161531a9b28990679ec985118bc786bc77ebdc803f39aa030fd9e4d0d8b",
-      "bytes": 624
+      "sha256": "2716154ef1548142fd8326c39ff4ddadd4edd12d344ef4b11e8f735ed22ee3e0",
+      "bytes": 677
     },
     {
       "path": "LICENSE",
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "71b13cd1820622f5c10b7632cb75a990fd6997a1c1193eaf6797d5025b9cbba5",
-      "bytes": 3633
+      "sha256": "2ea345d8ed49be267fb1051353709ad2c051d820b7dc267256e635377a67a519",
+      "bytes": 4825
     },
     {
       "path": "docs/qilin_oamd_field_mapping.json",
@@ -31,28 +31,28 @@
     },
     {
       "path": "docs/qilin_split.json",
-      "sha256": "eceb3146463445f98b290939eb253c6b0e918409e8cdff4def6f2a2f989273d0",
-      "bytes": 1336
+      "sha256": "0d79c0be836cd47bbc5dbf0eb474d98b3ff8385c05feb9dfca26323e57e6f4c8",
+      "bytes": 1956
     },
     {
       "path": "docs/table4.md",
-      "sha256": "d4dcf078e7dfd6d811454676b9700bf0e7e5a16fe09fa8999062f03f434a0455",
-      "bytes": 2451
+      "sha256": "46050b7bf8d1412009acebe5ab9c0f3d8d0cb31e5f4136c468fe145e49475e08",
+      "bytes": 2724
     },
     {
       "path": "docs/wsdm_short_evidence.md",
-      "sha256": "2eea0ecd8a91fc5895e9e55174abec3194667c3f49affcb17fd854e1b08f0350",
-      "bytes": 4561
+      "sha256": "2824365e83303a66bbda97fd2b48575985cf5b1db97a7eaf1eccf0ce158ea233",
+      "bytes": 5336
     },
     {
       "path": "replays/README.md",
-      "sha256": "884b1c372a5dae69b8eead737c05bf1172a8b8c42ac504e72ac47fb090983043",
-      "bytes": 2210
+      "sha256": "511524d50aa818f1efa073600458b6ad5368b5fb5195a1cb85866658df75f599",
+      "bytes": 2568
     },
     {
       "path": "replays/kuaisar/full_horizon/README.md",
-      "sha256": "8e3eab4ccb10ae2a215dffd4fcdd9e086a0749665104753a6d8f91f4b0e523ee",
-      "bytes": 2130
+      "sha256": "36568f9dd1110f90d34023c392d8e53bd6f3c45e0047f2fec2f9f5612e4fe8cc",
+      "bytes": 2133
     },
     {
       "path": "replays/kuaisar/full_horizon/fit_identity.json",
@@ -86,8 +86,8 @@
     },
     {
       "path": "replays/qilin/neural/README.md",
-      "sha256": "fc95056a5a9c1d069ab5e7ae78c46b4a16dcaab6b275e19673902113ad577e7a",
-      "bytes": 3604
+      "sha256": "1cbdb776a3675ca549f114a1cbf1c7aa2b296b6cf8c39c96c60adf5a28930eab",
+      "bytes": 4877
     },
     {
       "path": "replays/qilin/neural/core/model.patch",
@@ -146,18 +146,18 @@
     },
     {
       "path": "replays/requirements.txt",
-      "sha256": "8c65e515b77ee6da79cae39c27b35ecd7b68590c12c4760aa61f1317a67cbc41",
-      "bytes": 28
+      "sha256": "69c65f7998ef21ec2b7edc38a7362e1d41478293410311c4617ab2b4d61d8bf4",
+      "bytes": 23
     },
     {
       "path": "requirements.txt",
-      "sha256": "6147fca5649b0c67fa83d2c27b69778a3ce8ba231aa95173a6271ec55808980b",
-      "bytes": 68
+      "sha256": "a4c4a7aa63f648e2fef412ad90a6cc9c8cb58490e434c8aa1d7bda13df66d4f9",
+      "bytes": 81
     },
     {
       "path": "results/current/README.md",
-      "sha256": "856119709b308c2757512a5361464c71ba0b39fee91a1088eee67e30e606851d",
-      "bytes": 455
+      "sha256": "ed02e08b500e6fb4c7c688fe2635510a183908a2d2e28e24609971f12784639c",
+      "bytes": 1040
     },
     {
       "path": "results/current/kuaisar_bootstrap_checks.json",
@@ -191,8 +191,8 @@
     },
     {
       "path": "results/current/qilin_full_test_tail.json",
-      "sha256": "19656c65bcc0eb7be810d97a1c89e3acb4bf5da74d6cf09b51da5d39b601134d",
-      "bytes": 2464
+      "sha256": "a9c629523c8c15de59a6cdf05c65d239b081247e6a24fb950cba357124958026",
+      "bytes": 352
     },
     {
       "path": "results/current/qilin_history_time_strata.json",
@@ -226,8 +226,8 @@
     },
     {
       "path": "results/current/qilin_timestamp_tie.json",
-      "sha256": "eee5ff289b658f9eb3b74f076f42074c8842680e52f580357af7b8b955237e67",
-      "bytes": 1147
+      "sha256": "35ce9ad556a7f8707f7fd34fa95c53bbdef86aa5a80b3980a58edd1f023b2d9c",
+      "bytes": 2818
     },
     {
       "path": "results/current/qilin_transparent_asof.json",
@@ -236,8 +236,8 @@
     },
     {
       "path": "results/current/wsdm_short_summary.json",
-      "sha256": "00df533f537e2a596aa813d585b7ff5469944e99371708de3416e1cf490d34c8",
-      "bytes": 5071
+      "sha256": "b5d1f87564af2070832f5e9cd885d2d5cf4039cbe7bf11725bbcf5d00e440537",
+      "bytes": 5639
     },
     {
       "path": "results/figure_source/figure1_short.json",
@@ -266,8 +266,8 @@
     },
     {
       "path": "scripts/check_short_evidence.py",
-      "sha256": "da8bfc086ef281257417c8bda867e18807ad67e19d16745c7e57f7f482b844d0",
-      "bytes": 7715
+      "sha256": "f5512324646fe96f39c076f060bcfb5a4f6c820ea6017ed4404a2421d101ccf3",
+      "bytes": 11957
     },
     {
       "path": "scripts/qilin_neural.py",
@@ -295,14 +295,19 @@
       "bytes": 7444
     },
     {
+      "path": "scripts/replay_qilin_ties.py",
+      "sha256": "59749bb3f83bcbeefe1f36e939b703e6578b3ec7ed8d4cb8bc4547d2fba3ad75",
+      "bytes": 4358
+    },
+    {
       "path": "scripts/run_smoke.sh",
-      "sha256": "167f6fa78fbf068d959f8c59ac16e146272109425578e79b2a4c8819a648d059",
-      "bytes": 886
+      "sha256": "b201a6fbfc0c4f51caf8363b072f4d0817f26ae37b11a52e544ccd27c71c582e",
+      "bytes": 895
     },
     {
       "path": "scripts/table4.py",
-      "sha256": "9ecfb803a8ae22ce89e0312083cecfb5a7fa27298036e59b2f868404566be5df",
-      "bytes": 5570
+      "sha256": "5605a1481f002b494bee4e5bfc62e54286e161916538fcbc8bf42b8e22f597c1",
+      "bytes": 6394
     },
     {
       "path": "tests/fixtures/prior_label_observability.csv",
@@ -313,6 +318,11 @@
       "path": "tests/fixtures/qilin_oamd_bridge_fixture.json",
       "sha256": "607e4f75998f35906d01301ec9629ece340677c0e25b51a8637eb0133e99c899",
       "bytes": 736
+    },
+    {
+      "path": "tests/test_evidence.py",
+      "sha256": "26f185f7d8e66f3d167ee6731cb4cb0481b8f339732c4cd535fb194ac83e5383",
+      "bytes": 1781
     },
     {
       "path": "tests/test_table4.py",
