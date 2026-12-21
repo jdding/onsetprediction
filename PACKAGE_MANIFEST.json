@@ -1,8 +1,8 @@
 {
   "scope": "WSDM 2027 Short Paper, public code and aggregate results for Tables 1-4",
-  "file_count_including_manifest": 68,
+  "file_count_including_manifest": 69,
   "fingerprint_algorithm": "SHA-256 of UTF-8 lines sorted by path, each formed as the file SHA-256, two spaces, the relative path and LF. Excludes PACKAGE_MANIFEST.json.",
-  "package_fingerprint": "43c71e9b33be0c73203a32053707ecb03af639a39a21e71cac3f3f958612ba46",
+  "package_fingerprint": "72a567e647272177959bea5f2ab1b8765cb5f0d0071b5c8aa14057e15c1bccf1",
   "files": [
     {
       "path": ".gitignore",
@@ -41,28 +41,28 @@
     },
     {
       "path": "docs/reproduction.md",
-      "sha256": "b4d967056eb3f49ca60f2204e095c01ecc011485a3bbe09c1e5525a4e871ce2f",
-      "bytes": 4588
+      "sha256": "8a4ee5f3efaf7999485ad52a6a6cf072cdfbf94d7a74008ba0498a9cef5fbbd2",
+      "bytes": 4596
     },
     {
       "path": "docs/table4.md",
-      "sha256": "46050b7bf8d1412009acebe5ab9c0f3d8d0cb31e5f4136c468fe145e49475e08",
-      "bytes": 2724
+      "sha256": "04db39d93d118815a4523c545ee5f0d1d716e2c08da9a6452f5f1d77c6319dfd",
+      "bytes": 3167
     },
     {
       "path": "docs/wsdm_short_evidence.md",
-      "sha256": "2824365e83303a66bbda97fd2b48575985cf5b1db97a7eaf1eccf0ce158ea233",
-      "bytes": 5336
+      "sha256": "15b69d1a865c24665f511af12e160c90f58e739351b4f355d9688e7d56f4325e",
+      "bytes": 6455
     },
     {
       "path": "replays/README.md",
-      "sha256": "511524d50aa818f1efa073600458b6ad5368b5fb5195a1cb85866658df75f599",
-      "bytes": 2568
+      "sha256": "a720480905e14845580e2a9602efeb3d4827a136d5bc22dde9b4c1b95e9f73f8",
+      "bytes": 3530
     },
     {
       "path": "replays/kuaisar/full_horizon/README.md",
-      "sha256": "36568f9dd1110f90d34023c392d8e53bd6f3c45e0047f2fec2f9f5612e4fe8cc",
-      "bytes": 2133
+      "sha256": "b197f4f1a4301ef21758990a8771f8c6453f684004a8af4db09c32fe84365a59",
+      "bytes": 3060
     },
     {
       "path": "replays/kuaisar/full_horizon/fit_identity.json",
@@ -96,8 +96,8 @@
     },
     {
       "path": "replays/qilin/neural/README.md",
-      "sha256": "1cbdb776a3675ca549f114a1cbf1c7aa2b296b6cf8c39c96c60adf5a28930eab",
-      "bytes": 4877
+      "sha256": "be6317cf7c8f2263a3236e24827561e9718f4d9a7fed22cf33e20c2ba397f94c",
+      "bytes": 5643
     },
     {
       "path": "replays/qilin/neural/core/model.patch",
@@ -126,13 +126,13 @@
     },
     {
       "path": "replays/qilin/neural/summarize_results.py",
-      "sha256": "71f597f9ebc1ebeffe597e8022b07f2840b108f164cbaa518c344e29d26717cf",
-      "bytes": 6149
+      "sha256": "c572d82c55c5fa0c7f81d6000a26ee28d11abefdd57eb3f5d3ce94ddfaee0018",
+      "bytes": 6400
     },
     {
       "path": "replays/qilin/neural/test_model_repairs.py",
-      "sha256": "172d2dc71efb3444c7c3737ab060cef5395b670a0eb08b7b22383d6ec7b89433",
-      "bytes": 6539
+      "sha256": "611958e853720f97002634b27442b099490808b2d1fc63bd3e63cb12ccaece01",
+      "bytes": 6635
     },
     {
       "path": "replays/qilin/prepare_inputs.py",
@@ -141,8 +141,8 @@
     },
     {
       "path": "replays/qilin/prepare_model.py",
-      "sha256": "304e9b17482efa40624e59349b97dc716086c9e24e5a4ad6687a7d54cac3276e",
-      "bytes": 1344
+      "sha256": "83b4e30a74a6d78d542a1e325206dd021016296921495e02191dbe5b6ce52de5",
+      "bytes": 1355
     },
     {
       "path": "replays/qilin/prepare_timing.py",
@@ -166,8 +166,8 @@
     },
     {
       "path": "results/current/README.md",
-      "sha256": "ed02e08b500e6fb4c7c688fe2635510a183908a2d2e28e24609971f12784639c",
-      "bytes": 1040
+      "sha256": "3ac181c3623c13a12c45f20d1972f5c568895feaf74e6c34f96688a91a224abc",
+      "bytes": 2947
     },
     {
       "path": "results/current/kuaisar_bootstrap_checks.json",
@@ -260,9 +260,14 @@
       "bytes": 492
     },
     {
+      "path": "scripts/README.md",
+      "sha256": "b035059b71b090e6e2138acc01ca946a733234d382f5ba000419acf5e244773d",
+      "bytes": 2674
+    },
+    {
       "path": "scripts/audit_prior_label_observability.py",
-      "sha256": "4bb6b0aaf06d70732be60f9051a8aa80e00ab29070341ee0320c87a83089edfd",
-      "bytes": 3780
+      "sha256": "0d49ad8b2a01ce9e0d7bdde3565260181658f7638791019abe1fae51f31bba2b",
+      "bytes": 4345
     },
     {
       "path": "scripts/bootstrap_metrics.py",
@@ -276,8 +281,8 @@
     },
     {
       "path": "scripts/check_short_evidence.py",
-      "sha256": "f5512324646fe96f39c076f060bcfb5a4f6c820ea6017ed4404a2421d101ccf3",
-      "bytes": 11957
+      "sha256": "3d4c1cedea4cd56adaae4a4917f9ce4fcc509ccbc0f2a6d81e84725eab86d00c",
+      "bytes": 12116
     },
     {
       "path": "scripts/qilin_neural.py",
@@ -291,28 +296,28 @@
     },
     {
       "path": "scripts/replay_bridge_fixture.py",
-      "sha256": "7645b2a2e7984e5f4bf7ff1e7b65989000e23c1c15a7374a05400cb6d4da0cc3",
-      "bytes": 1316
+      "sha256": "688f5d4c0b789d3ce3a09626e17d28a03997a66d137d8cbf2fd2a50db03f9b7d",
+      "bytes": 1428
     },
     {
       "path": "scripts/replay_qilin_dense.py",
-      "sha256": "e9b57b2b0766498d361907c715e194af0ba919e57dd03a2a444d86ef8747e2ad",
-      "bytes": 18577
+      "sha256": "33a67cc967e85f853d564b06138e2f8c2596e5affdb72e371b425dab9404f38e",
+      "bytes": 19007
     },
     {
       "path": "scripts/replay_qilin_session_start.py",
-      "sha256": "d53a47853261e7e9d0a73e749cfeb45238d9c7dcbd2348297f19366ba22a6319",
-      "bytes": 7444
+      "sha256": "890b6f1b8836c1c56b63586eb07f31825c3b6dd100e80704344ef16db7e43157",
+      "bytes": 7874
     },
     {
       "path": "scripts/replay_qilin_ties.py",
-      "sha256": "59749bb3f83bcbeefe1f36e939b703e6578b3ec7ed8d4cb8bc4547d2fba3ad75",
-      "bytes": 4358
+      "sha256": "92f6a358b3d44c48310a653fa817ebff9004aab6c2848d189cfd0c3698c005d2",
+      "bytes": 4519
     },
     {
       "path": "scripts/run_smoke.sh",
-      "sha256": "b201a6fbfc0c4f51caf8363b072f4d0817f26ae37b11a52e544ccd27c71c582e",
-      "bytes": 895
+      "sha256": "2ed6676a17f2175947b299ebf007082420f78e960af9016a74aba6951fe77001",
+      "bytes": 1199
     },
     {
       "path": "scripts/table4.py",

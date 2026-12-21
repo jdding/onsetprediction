@@ -1,4 +1,5 @@
-"""Print the paper tables after checking them against their aggregate sources."""
+"""Display Tables 1–3 and verify the Figure 2 data and Qilin label counts."""
+import argparse
 import csv
 import hashlib
 import json
@@ -110,10 +111,11 @@ def check_boundaries():
         check(tail["in_test_by_cohort"][cohort] == detail["cohort_memberships"][cohort]["test"] == 0,
               f"Tail cases in {cohort}")
     check_ties(read("results/current/qilin_timestamp_tie.json"), read("results/current/qilin_matched_pair.json"))
-    print("QILIN_BOUNDARIES_PASS")
+    print("Qilin split cutoffs, log-end exclusions and timestamp sensitivity verified.")
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
     summary = read("results/current/wsdm_short_summary.json")
     required = {"docs/qilin_split.json"} | {
         f"results/current/qilin_{name}.json" for name in (
@@ -204,7 +206,7 @@ def main():
           "Unexpected positive-slot trace")
     print(f"\nFigure 2 and slot trace verified ({trace['same_future_search_slots']:,} shared-search slots).")
     check_boundaries()
-    print("SHORT_EVIDENCE_PASS")
+    print("Tables 1–3 agree with the released aggregates.")
 
 
 if __name__ == "__main__":

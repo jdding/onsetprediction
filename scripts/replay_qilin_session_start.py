@@ -40,15 +40,16 @@ def fail(message: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--anchors", type=Path, default=DEFAULT_ANCHORS)
-    parser.add_argument("--events", type=Path, default=DEFAULT_EVENTS)
-    parser.add_argument("--bridge", type=Path, default=DEFAULT_BRIDGE)
-    parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--bootstrap", type=int, default=2000)
-    parser.add_argument("--seed", type=int, default=20260912)
-    parser.add_argument("--data-only", action="store_true")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument("--anchors", type=Path, default=DEFAULT_ANCHORS, help="Reconstructed Qilin requests (Parquet)")
+    parser.add_argument("--events", type=Path, default=DEFAULT_EVENTS, help="Chronological event log (Parquet)")
+    parser.add_argument("--bridge", type=Path, default=DEFAULT_BRIDGE, help="Directory with model inputs")
+    parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC, help="JSON with split definitions")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Directory for the local results")
+    parser.add_argument("--bootstrap", type=int, default=2000, help="Number of paired user resamples")
+    parser.add_argument("--seed", type=int, default=20260912, help="Random seed")
+    parser.add_argument("--data-only", action="store_true",
+                        help="Report population and label counts without fitting predictors")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for path in (args.anchors, args.events, args.bridge, args.spec):

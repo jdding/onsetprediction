@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay strict pre-anchor OAMD positions on a tiny fixture."""
+"""Compute history positions for synthetic Qilin requests using only strictly earlier events."""
 
 import argparse
 import json
@@ -25,7 +25,8 @@ for anchor in fixture["anchors"]:
 if actual != fixture["expected_bridge_rows"]:
     raise SystemExit(f"BRIDGE_FIXTURE_FAIL: {actual}")
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--output", type=Path, default=root / "derived/bridge_fixture_rows.json")
+parser.add_argument("--output", type=Path, default=root / "derived/bridge_fixture_rows.json",
+                    help="Destination JSON for the computed history positions")
 args = parser.parse_args()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text(json.dumps(actual, indent=2) + "\n")

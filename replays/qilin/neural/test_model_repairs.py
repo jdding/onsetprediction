@@ -1,4 +1,4 @@
-"""CPU regression checks only; no optimizer or fitted experimental results."""
+"""Test the NHP-OAM implementation on synthetic sequences using the CPU."""
 import argparse
 import json
 from pathlib import Path
@@ -9,9 +9,9 @@ from unittest.mock import patch
 import torch
 import torch.nn.functional as F
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--model", type=Path, required=True)
-parser.add_argument("--report", type=Path, required=True)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--model", type=Path, required=True, help="Prepared NHP-OAM model directory")
+parser.add_argument("--report", type=Path, required=True, help="JSON file for the test results")
 args = parser.parse_args()
 sys.path.insert(0, str(args.model.resolve()))
 from models.NHP_OAM import NHP_OAM, ModelArgs

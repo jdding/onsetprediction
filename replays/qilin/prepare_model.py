@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the corrected model in a fresh directory from the pinned upstream copy."""
+"""Apply the Qilin patch to the pinned NHP-OAM source and verify the resulting model files."""
 import argparse
 import hashlib
 import json

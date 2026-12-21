@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count unresolved labels in a same-user prior-state window."""
+"""Measure how often earlier requests have unresolved labels at prediction time."""
 
 from __future__ import annotations
 
@@ -21,19 +21,20 @@ def as_int(value: str) -> int:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--history", type=Path, required=True)
-    parser.add_argument("--anchors", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--user-col", default="user_id")
-    parser.add_argument("--time-col", default="request_time_ms")
-    parser.add_argument("--label-col", default="label")
-    parser.add_argument("--observable-col")
-    parser.add_argument("--window-seconds", type=float)
-    parser.add_argument("--session-len", type=int, default=10)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument("--history", type=Path, required=True, help="CSV of prior requests")
+    parser.add_argument("--anchors", type=Path, required=True, help="CSV of prediction requests with binary labels")
+    parser.add_argument("--output", type=Path, required=True, help="Destination JSON with counts and rates")
+    parser.add_argument("--user-col", default="user_id", help="User identifier in both CSVs")
+    parser.add_argument("--time-col", default="request_time_ms", help="Request time in milliseconds in both CSVs")
+    parser.add_argument("--label-col", default="label", help="Binary outcome in the prediction CSV")
+    availability = parser.add_mutually_exclusive_group(required=True)
+    availability.add_argument("--observable-col", help="History column with label resolution times in milliseconds")
+    availability.add_argument("--window-seconds", type=float, help="Fixed delay from request to label availability in seconds")
+    parser.add_argument("--session-len", type=int, default=10, help="Maximum earlier requests per user and prediction")
     args = parser.parse_args()
-    if bool(args.observable_col) == bool(args.window_seconds is not None):
-        parser.error("provide exactly one of --observable-col or --window-seconds")
+    if args.observable_col == "":
+        parser.error("--observable-col needs a column name")
 
     history = read_csv(args.history)
     anchors = read_csv(args.anchors)

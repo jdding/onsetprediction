@@ -1,4 +1,4 @@
-"""Validate repaired fit receipts and recompute the fixed paired-user estimand."""
+"""Summarize three paired NHP-OAM runs per access rule and estimate AP intervals by resampling users."""
 import argparse
 import hashlib
 import json
@@ -19,12 +19,12 @@ def sha(path):
 
 
 def main():
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--variant", choices=("core", "six_hour"), required=True)
-    p.add_argument("--runs", type=Path, required=True)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--timing", type=Path, required=True)
-    p.add_argument("--prepared-data", type=Path, required=True)
+    p.add_argument("--runs", type=Path, required=True, help="Directory containing the six training runs")
+    p.add_argument("--out", type=Path, required=True, help="New JSON file for paired metrics and confidence intervals")
+    p.add_argument("--timing", type=Path, required=True, help="Timing baseline scores (CSV)")
+    p.add_argument("--prepared-data", type=Path, required=True, help="Directory containing the data used for training")
     p.add_argument("--source-root", type=Path, default=ROOT,
                    help="Checkout containing the source files recorded by the fits")
     args = p.parse_args()

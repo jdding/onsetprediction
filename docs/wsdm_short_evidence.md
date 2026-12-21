@@ -1,4 +1,17 @@
-# Paper tables and figures
+# Search-onset prediction at feed impressions
+
+[WSDM 2027 paper overview](../README.md) · [Aggregate results](../results/current/README.md) · [Reproduction guide](reproduction.md)
+
+The experiment holds observed requests and prediction targets fixed. It varies when earlier labels become visible. [Figure 1](../results/figure_source/figure1_short.json) illustrates how the same future search can determine the labels of two requests.
+
+## Reading the tables
+
+| Paper | What the comparison measures |
+| --- | --- |
+| [Table 1](#test-populations) | Which requests qualify for each evaluation |
+| [Table 2](#paired-comparisons) | How label availability changes average precision (AP) |
+| [Table 3](#history-only-encoders) | How well sequence encoders perform on the same dense test population |
+| [Table 4](table4.md) | How the AP gap varies with the number of pending labels |
 
 ## Test populations
 
@@ -28,15 +41,17 @@ KuaiSAR uses distinct user–recommendation timestamps and a fixed 30-minute out
 
 Each row uses matched histories and targets. Under event-time access, an earlier label takes its eventual value immediately. Under resolved access, it remains pending until the outcome resolves. NHP-OAM rows average AP across three validation-selected fits per arm and use HGBDT for timing. Each tabular predictor uses its own timing-only fit. Differences use unrounded AP and 2,000 paired user-bootstrap draws conditional on the fitted scores. [Exact AP, AUC and source hashes](../results/current/wsdm_short_summary.json)
 
-The dense Qilin reversal against timing occurs for each of the three neural seeds. Figure 2 shows the two dense comparisons for NHP-OAM and HGBDT and the session-start HGBDT comparison. [Per-seed neural results](../results/current/qilin_matched_pair.json) · [Figure 2 data](../results/figure_source/figure2_short.csv)
+On dense Qilin, NHP-OAM ranks above the timing baseline under event-time access and below it under resolution gating in all three seeds. Figure 2 shows the two dense comparisons for NHP-OAM and HGBDT and the session-start HGBDT comparison. [Per-seed neural results](../results/current/qilin_matched_pair.json) · [Figure 2 data](../results/figure_source/figure2_short.csv)
 
 ## History-only encoders
 
-Table 3 reports SASRec, TiSASRec, THP and SAHP on the 13,934 dense Qilin test anchors. The [table check](../scripts/check_short_evidence.py) recomputes mean AP, sample SD of AP and mean AUC from each encoder’s three per-seed values. It reads the archived AP interval. This release supplies aggregate evidence for these reference models. [Per-seed results](../results/current/qilin_sequence_models.json)
+Table 3 reports SASRec, TiSASRec, THP and SAHP on the 13,934 dense Qilin test anchors. The [summary script](../scripts/check_short_evidence.py) computes mean AP, the sample standard deviation of AP and mean AUC from three runs per encoder. It reads the archived AP intervals. Only per-seed metrics and intervals are available for these four models. [Per-seed results](../results/current/qilin_sequence_models.json)
 
 ## Trace and boundary checks
 
-- Of 81,625 retained dense test-history slots, 35,200 have unresolved labels. All 8,522 unresolved positive slots point to the same future search as the corresponding prediction target. [Dense slot audit and tabular comparisons](../results/current/qilin_transparent_asof.json)
+The counts below distinguish historical slots from prediction requests. Several requests can share the same future search.
+
+- Of 81,625 retained dense test-history slots, 35,200 have unresolved labels. All 8,522 unresolved positive slots point to the search that determines the corresponding target. Together they cover [1,710 positive predictions and 430 distinct searches](table4.md). [Dense slot audit and tabular comparisons](../results/current/qilin_transparent_asof.json)
 - At session start, all 9,260 retained test slots have resolved. The two HGBDT label-input matrices yield identical scores. [Session-start control](../results/current/qilin_session_start.json)
 - The six-hour Qilin control clips history to the preceding six hours and requires established observation over that period. The KuaiSAR fixed-window control uses HGBDT. [Six-hour neural results](../results/current/qilin_six_hour.json) · [KuaiSAR control](../results/current/kuaisar_fixed_horizon.json) · [KuaiSAR sensitivity settings](../results/current/kuaisar_fixed_horizon_sensitivity.json)
 - [Recorded-time ties](../results/current/qilin_timestamp_tie.json) affect four historical slots in one positive test anchor. Excluding it leaves 13,933 anchors and a mean AP gap of 0.31936 (95% paired interval 0.26844 to 0.36264). Moving that positive to rank one, with every other score fixed, yields at most 0.2592 gated AP across seeds. These are test-time checks. [Replay with saved scores](../replays/qilin/neural/README.md#timestamp-sensitivity)
@@ -44,4 +59,4 @@ Table 3 reports SASRec, TiSASRec, THP and SAHP on the 13,934 dense Qilin test an
 
 ## Pending labels by anchor
 
-[Table 4](table4.md) groups dense test anchors by their number of pending labels. Compute AP separately by seed and group with [the replay script](../scripts/table4.py). The [aggregate file](../results/current/qilin_pending_slots.json) is sufficient to check the paper's arithmetic.
+[Table 4](table4.md) groups dense test anchors by their number of pending labels. Compute AP separately by seed and group with [the replay script](../scripts/table4.py). The [group results](../results/current/qilin_pending_slots.json) include AP for both access rules and all three seeds.

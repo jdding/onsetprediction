@@ -1,14 +1,24 @@
-# Reproduce the paired comparisons
+# Reproducing the experiments
 
-Run the commands from the repository root. Use Python 3.13 in a virtual environment for the data replays. The [root requirements](../requirements.txt) specify the reference packages. The original neural fits used CUDA. Install the matching PyTorch build for your CUDA runtime. The smoke check uses only the Python standard library. The extra synthetic model tests have also been checked on CPU with Python 3.12, pandas 3.1.2 and PyTorch 2.15.0. PyArrow 21.0.0 was used for the local log audit. This CPU check does not establish numerical equivalence of refits.
+[Paper overview](../README.md) · [Results by research question](../results/current/README.md) · [Tables and figures](../docs/reproduction.md#paper-figures-and-tables)
+
+These instructions start from the original datasets. For a first look at the results, run `bash scripts/run_smoke.sh` from the repository root. It reads the released aggregates and uses synthetic examples, so you can skip data preparation and training.
+
+## Environment
+
+Run all commands from the repository root. The data workflows use Python 3.13 and the [reference dependencies](../requirements.txt). The Qilin tabular models and KuaiSAR experiments run on CPU. For the original NHP-OAM training setup, use a CUDA-compatible PyTorch build.
 
 ```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
 
+Keep downloaded datasets, model weights and per-request scores local. Use a fresh output directory for each data preparation run. The [synthetic tests](../docs/reproduction.md#tests) can be run separately from training.
+
 ## Qilin
 
-Set `QILIN_SNAPSHOT` to the root of the released [Qilin dataset](https://huggingface.co/datasets/THUIR/qilin). This step reconstructs one anchor per logged recommendation request, then builds the chronological splits before applying the fitting-target maturity rule. Use fresh output directories for preparation.
+Download [Qilin](https://huggingface.co/datasets/THUIR/Qilin) and set `QILIN_SNAPSHOT` to the dataset root. Each recommendation request contributes one prediction, regardless of how many notes it contains. The preprocessing code reconstructs the event stream and produces model inputs using the [Qilin field mapping](../docs/qilin_oamd_field_mapping.json).
 
 ```bash
 python3 replays/qilin/reconstruct_logs.py "$QILIN_SNAPSHOT" data/qilin_logs
@@ -17,17 +27,28 @@ events=data/qilin_logs/qp1_reconstructed_events.parquet
 python3 scripts/build_qilin_bridge.py "$anchors" "$events" data/qilin_bridge
 ```
 
-For the two dense tabular rows and the session-start row of Table 2, run the following CPU commands. Use `--data-only` on either command to check populations and label availability without fitting predictors.
+The [split definition](../docs/qilin_split.json) separates two timing decisions. Training and validation targets must resolve by the respective split cutoff. At each prediction, the access rule determines which historical labels the model can read.
+
+### Tabular comparisons
+
+Run the dense and session-start comparisons in Table 2 with the following commands. Append `--data-only` to either command to compute population and label counts without fitting a model.
 
 ```bash
 python3 scripts/replay_qilin_dense.py
 python3 scripts/replay_qilin_session_start.py
 ```
 
-Read `runs/qilin_dense/qilin_dense.json` and `runs/qilin_session_start/qilin_session_start.json`. The `rows` list gives AP and AUC by model and feature set. In `paired_deltas`, `official_minus_strict` is the paired event-time minus resolved AP contrast. In `state_audit.test`, `same_future_search_slots` counts the 8,522 shared-search slots on dense Qilin. [Packaged dense results](../results/current/qilin_transparent_asof.json) · [Packaged session-start results](../results/current/qilin_session_start.json)
+| Population | Local output | Reference values |
+| --- | --- | --- |
+| Dense requests | `runs/qilin_dense/qilin_dense.json` | [AP, AUC and shared searches](../results/current/qilin_transparent_asof.json) |
+| Session starts | `runs/qilin_session_start/qilin_session_start.json` | [Resolved histories](../results/current/qilin_session_start.json) |
 
-To reproduce the dense and six-hour NHP-OAM rows, continue from the same bridge with the [neural replay](qilin/neural/README.md). The [Table 3 evidence](../results/current/qilin_sequence_models.json) contains per-seed summaries for the four history-only reference encoders.
+In a fitted run, `rows` contains AP and AUC by predictor and feature set. In `paired_deltas`, `official_minus_strict` measures event-time AP minus resolution-gated AP. In the dense results, `state_audit.test.same_future_search_slots` counts the 8,522 pending positive slots that share a search with the prediction target.
+
+### Neural comparisons
+
+Continue with the [NHP-OAM guide](qilin/neural/README.md) for the dense and six-hour comparisons, the timestamp analysis and Table 4. The four history-only encoders in Table 3 have [per-seed results](../results/current/qilin_sequence_models.json) and archived intervals. This release does not include their training pipelines.
 
 ## KuaiSAR
 
-The [fixed-window replay](kuaisar/full_horizon/README.md) starts from the released interaction CSVs and builds the last row of Table 2. The full dataset and sensitivity sample share chronological cutoffs.
+The [KuaiSAR guide](kuaisar/full_horizon/README.md) starts from the two interaction files in KuaiSAR-small. It reproduces the HGBDT control in Table 2 and tests sensitivity to the user sample and tree configuration.

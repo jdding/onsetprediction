@@ -1,4 +1,4 @@
-"""Audit millisecond ties on Qilin using fixed predictions, without refitting."""
+"""Estimate the AP gap after excluding tied Qilin timestamps. Write the results to standard output as JSON."""
 import argparse
 import hashlib
 import json
@@ -83,8 +83,8 @@ def replay(data, runs, timing):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, required=True)
-    parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--timing", type=Path, required=True)
+    parser.add_argument("--data", type=Path, required=True, help="Prepared dense Qilin directory")
+    parser.add_argument("--runs", type=Path, required=True, help="Directory containing the six dense NHP-OAM runs")
+    parser.add_argument("--timing", type=Path, required=True, help="Timing baseline scores (CSV)")
     args = parser.parse_args()
     print(json.dumps(replay(args.data, args.runs, args.timing), indent=2))

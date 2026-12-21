@@ -1,4 +1,10 @@
-# Qilin neural comparisons
+# NHP-OAM on Qilin
+
+[Data preparation](../../README.md#qilin) · [Per-seed AP](../../../results/current/qilin_matched_pair.json) · [Six-hour results](../../../results/current/qilin_six_hour.json)
+
+The two access rules preserve the same behavioral events. The dense and six-hour experiments each pair three seeds across the two rules. Run only the dense variant (`core`) if your goal is to compute Table 4.
+
+## Prepare the inputs and model
 
 Start from the [Qilin reconstruction](../../README.md#qilin). Run the commands below from the repository root. Set `NHP_OAM` to an [upstream NHP-OAM checkout](https://github.com/Jeryi-Sun/NHP_OAM/tree/12c7962d44dc9675924f87e63031211ea6ad792d) at commit `12c7962d44dc9675924f87e63031211ea6ad792d`. Model preparation requires the `patch` executable and verifies upstream and patched file hashes.
 
@@ -14,7 +20,16 @@ python3 replays/qilin/neural/run_pair.py --variant core --data data/nhp_mature -
 python3 replays/qilin/neural/run_pair.py --variant six_hour --data data/nhp_six_hour --check-controls
 ```
 
-The control check compares the two histories slot by slot, including padding, pending labels and auxiliary supervision. Expect 13,934 dense test anchors with 35,200 pending slots, and 10,335 six-hour anchors with 26,114 pending slots.
+The control check compares histories slot by slot, including padding, pending labels and auxiliary supervision.
+
+| Variant | Test requests | Pending slots | Input directory |
+| --- | ---: | ---: | --- |
+| Dense (`core`) | 13,934 | 35,200 | `data/nhp_mature` |
+| Six-hour (`six_hour`) | 10,335 | 26,114 | `data/nhp_six_hour` |
+
+## Train and summarize
+
+The following commands run both variants. Training defaults to CUDA. For each variant, `official` uses event-time access and `strict` uses resolution gating. Both use resolved outcomes for auxiliary supervision.
 
 ```bash
 python3 replays/qilin/prepare_timing.py data/nhp_mature data/core_timing.csv --anchors "$anchors"
@@ -33,9 +48,11 @@ python3 replays/qilin/neural/summarize_results.py --variant six_hour --prepared-
   --runs runs/six_hour --timing data/six_timing.csv --out runs/six_hour/paired.json
 ```
 
-The training commands default to CUDA. `official` selects event-time access, and `strict` selects resolved access. Both retain the same observed events and train with resolved-only auxiliary targets. Each fit restores its best validation-AP checkpoint before exporting test scores. The summary checks source, input, checkpoint and score hashes and joins scores on user, anchor time and label. Compare the `models` and `contrasts` entries with the [dense results](../../../results/current/qilin_matched_pair.json) and [six-hour results](../../../results/current/qilin_six_hour.json). The [checkpoint replay](../../../results/current/qilin_checkpoint_replay.json) records independent reads of the saved fits.
+Each fit restores its best validation-AP checkpoint before exporting test scores. The files `runs/core/paired.json` and `runs/six_hour/paired.json` summarize the two experiments. The summary checks source, input, checkpoint and score hashes and joins scores on user, anchor time and label. Compare the `models` and `contrasts` entries with the [dense results](../../../results/current/qilin_matched_pair.json) and [six-hour results](../../../results/current/qilin_six_hour.json). The [checkpoint replay](../../../results/current/qilin_checkpoint_replay.json) records independent reads of the saved fits.
 
-To reproduce the additional coverage, history-age and test-tail checks using those dense scores, run the following.
+## History coverage and end of observation
+
+Use the dense predictions to examine how AP varies with history length, time under observation and proximity to the end of the log.
 
 ```bash
 python3 replays/qilin/audit_strata.py --diagnostics data/qilin_metadata/anchor_diagnostics.parquet \
@@ -46,7 +63,7 @@ python3 replays/qilin/audit_strata.py --diagnostics data/qilin_metadata/anchor_d
 
 ## Model tests
 
-Once both variants have been prepared with `prepare_model.py`, run these synthetic checks from the repository root. Only the pinned upstream source and replay dependencies are needed. Each run writes a new report.
+Once both variants have been prepared with `prepare_model.py`, run these synthetic checks from the repository root. The tests exercise the model on CPU with synthetic data. They require the pinned upstream source and replay dependencies. Each variant writes a separate JSON report.
 
 ```bash
 mkdir -p runs

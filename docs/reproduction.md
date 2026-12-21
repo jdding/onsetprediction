@@ -1,4 +1,4 @@
-# Reproduction notes
+# Reproducing the WSDM 2027 results
 
 [Paper overview](../README.md) · [Tables and figures](wsdm_short_evidence.md) · [Data preparation and model fitting](../replays/README.md)
 
@@ -6,7 +6,7 @@ Run commands from the repository root. The three workflows below require differe
 
 | Goal | Inputs | Entry point |
 | --- | --- | --- |
-| Inspect the reported numbers | Included aggregate files and synthetic examples | `bash scripts/run_smoke.sh` |
+| Explore Tables 1–4 | Included aggregate files and synthetic examples | `bash scripts/run_smoke.sh` |
 | Recompute Table 4 and the timestamp sensitivity analysis | Qilin test data and six prediction files from the dense NHP-OAM runs | [Pending-label groups](table4.md) and [tied timestamps](../replays/qilin/neural/README.md#timestamp-sensitivity) |
 | Fit the paired models | Original datasets and [replay dependencies](../requirements.txt) | [Qilin](../replays/README.md#qilin) and [KuaiSAR](../replays/kuaisar/full_horizon/README.md) |
 
@@ -41,13 +41,13 @@ The [script](../scripts/audit_prior_label_observability.py) selects strictly ear
 | Resolution-gated access | `strict` | Labels resolved by the prediction timestamp, with pending outcomes masked |
 | Timing baseline | `timing` | Behavioral timing features alone |
 
-The name `official` identifies one experimental condition in this repository. The comparison tests what happens when an app-opening model is transferred to feed impressions. It does not establish how the original system serves predictions.
+The identifier `official` refers to the event-time condition in this experiment. Our study evaluates the transfer from app openings to feed impressions. The results describe this offline setup and do not establish how deployed systems handle labels.
 
 The [Qilin field mapping](qilin_oamd_field_mapping.json) and [split counts](qilin_split.json) describe the inputs. Check training-target maturity at each split cutoff separately from historical-label availability at each prediction. The [timestamp analysis](../results/current/qilin_timestamp_tie.json) reports the effect of excluding the one dense test request tied with a search.
 
 ## Tests
 
-The smoke script uses Bash and Python 3.10 or later. It exercises the synthetic inputs, checks the aggregate files, runs the standard-library tests and prints the four paper tables. Its final success marker is `TABLE4_PASS`. The [file manifest](../PACKAGE_MANIFEST.json) records release checksums.
+Run `bash scripts/run_smoke.sh` with Python 3.10 or later to exercise the synthetic inputs, print Tables 1–4 and run the standard-library tests. For individual analyses, see the [command reference](../scripts/README.md). The [file manifest](../PACKAGE_MANIFEST.json) records SHA-256 checksums.
 
 To run the standard-library tests separately, use the first command below. The second command runs the synthetic KuaiSAR tests after [installation](../replays/README.md).
 
@@ -56,4 +56,4 @@ python3 -B -m unittest discover -s tests
 OMP_NUM_THREADS=1 python3 -B -m unittest discover -s replays/kuaisar/full_horizon
 ```
 
-For the two NHP-OAM variants, prepare the [pinned upstream source and patches](../replays/qilin/neural/README.md) and run the [model tests](../replays/qilin/neural/README.md#model-tests). The full suite has 32 tests across the standard library (9), KuaiSAR (9), dense Qilin (7) and six-hour Qilin (7). These tests use synthetic inputs and require no trained weights.
+For the two NHP-OAM variants, prepare the [pinned upstream source and patches](../replays/qilin/neural/README.md) and run the [model tests](../replays/qilin/neural/README.md#model-tests). The CPU tests cover history selection, pending labels, bootstrap weights, checkpoint recovery and neural masking. They use synthetic inputs and require no trained weights.
