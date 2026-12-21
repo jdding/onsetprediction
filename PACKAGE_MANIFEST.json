@@ -2,7 +2,7 @@
   "scope": "WSDM 2027 Short Paper, public code and aggregate results for Tables 1-4",
   "file_count_including_manifest": 68,
   "fingerprint_algorithm": "SHA-256 of UTF-8 lines sorted by path, each formed as the file SHA-256, two spaces, the relative path and LF. Excludes PACKAGE_MANIFEST.json.",
-  "package_fingerprint": "0152edccdd902e381a78ea39e002b9c2ff5441102dde7aa78058b0faf16fa267",
+  "package_fingerprint": "43c71e9b33be0c73203a32053707ecb03af639a39a21e71cac3f3f958612ba46",
   "files": [
     {
       "path": ".gitignore",
@@ -11,18 +11,18 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "2716154ef1548142fd8326c39ff4ddadd4edd12d344ef4b11e8f735ed22ee3e0",
-      "bytes": 677
+      "sha256": "dbcc95ce63c9cec981b42bff0e6665d14dd6635ead57ec78db119aa82629483c",
+      "bytes": 739
     },
     {
       "path": "LICENSE",
-      "sha256": "75566b39dd8c891fcba7408f63b82c17d0437a1a6d02991ed82b4faf5ddc302f",
-      "bytes": 1070
+      "sha256": "86ee4c60840ab6ce925ce15c451ca2c14419255bb6fec2e085b93dee0427f598",
+      "bytes": 5326
     },
     {
       "path": "README.md",
-      "sha256": "596123a11f6d79338cb06f3201f1ce83c34666e2f96f77c04fb393f0ded9df51",
-      "bytes": 5419
+      "sha256": "2273904eff505c2ddd878cc3291f5d0f3eaae42fd4d8b961e1d00a195059dbf0",
+      "bytes": 5417
     },
     {
       "path": "docs/label-timeline.svg",

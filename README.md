@@ -81,4 +81,4 @@ If you use this code or the reported results, please cite the paper.
 }
 ```
 
-[Machine-readable citation](CITATION.cff) · [MIT License](LICENSE) for the original code. Each dataset and upstream model retains its own terms.
+[Machine-readable citation](CITATION.cff) · [MITNC-1.0](LICENSE) for the original code. Each dataset and upstream model retains its own terms.

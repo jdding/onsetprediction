@@ -6,7 +6,7 @@ authors:
   - family-names: Ding
     given-names: Jiandong
 repository-code: "https://github.com/jdding/onsetprediction"
-license: MIT
+license-url: "https://github.com/jdding/onsetprediction/blob/main/LICENSE"
 preferred-citation:
   type: conference-paper
   authors:
