@@ -1,8 +1,8 @@
 {
   "scope": "WSDM 2027 Short Paper, public code and aggregate results for Tables 1-4",
-  "file_count_including_manifest": 66,
+  "file_count_including_manifest": 68,
   "fingerprint_algorithm": "SHA-256 of UTF-8 lines sorted by path, each formed as the file SHA-256, two spaces, the relative path and LF. Excludes PACKAGE_MANIFEST.json.",
-  "package_fingerprint": "057e95d939f79c734dc5e4fff7ebdf49adaa1ba345303d54ebbe46e3b7cdbdf4",
+  "package_fingerprint": "0152edccdd902e381a78ea39e002b9c2ff5441102dde7aa78058b0faf16fa267",
   "files": [
     {
       "path": ".gitignore",
@@ -21,8 +21,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "2ea345d8ed49be267fb1051353709ad2c051d820b7dc267256e635377a67a519",
-      "bytes": 4825
+      "sha256": "596123a11f6d79338cb06f3201f1ce83c34666e2f96f77c04fb393f0ded9df51",
+      "bytes": 5419
+    },
+    {
+      "path": "docs/label-timeline.svg",
+      "sha256": "ed0e36bf40dd3509104e30c433925d8b3e7f2affe450da004920b5fe9ec1f430",
+      "bytes": 2461
     },
     {
       "path": "docs/qilin_oamd_field_mapping.json",
@@ -33,6 +38,11 @@
       "path": "docs/qilin_split.json",
       "sha256": "0d79c0be836cd47bbc5dbf0eb474d98b3ff8385c05feb9dfca26323e57e6f4c8",
       "bytes": 1956
+    },
+    {
+      "path": "docs/reproduction.md",
+      "sha256": "b4d967056eb3f49ca60f2204e095c01ecc011485a3bbe09c1e5525a4e871ce2f",
+      "bytes": 4588
     },
     {
       "path": "docs/table4.md",

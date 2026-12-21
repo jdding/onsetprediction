@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="292" viewBox="0 0 1000 292" role="img" aria-labelledby="title desc">
+  <title id="title">Two feed requests share a future search</title>
+  <desc id="desc">At 10:00:20 the first request is already in the log. Its positive label resolves only when the user searches at 10:00:35. Early access exposes that label 15 seconds before the search.</desc>
+  <rect width="1000" height="292" fill="#f5f8fb" rx="12"/>
+  <path fill="#e8f1f8" d="M526 0H988Q1000 0 1000 12V172H526Z"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172d42" text-anchor="middle">
+    <g font-size="20" font-weight="bold">
+      <text x="114" y="47">First request</text>
+      <text x="835" y="47">Search</text>
+    </g>
+    <path d="M48 83H952" stroke="#879dae" stroke-width="2"/>
+    <path d="M945 77L958 83 945 89Z" fill="#879dae"/>
+    <path d="M526 0V20 M526 56V172" stroke="#155d90" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="526" y="47" font-size="20" font-weight="bold" fill="#155d90">Second request</text>
+    <circle cx="114" cy="83" r="8" fill="#172d42"/>
+    <circle cx="526" cy="83" r="14" fill="#c1ddee"/>
+    <circle cx="526" cy="83" r="8" fill="#155d90"/>
+    <path d="M835 72L846 83 835 94 824 83Z" fill="#172d42"/>
+    <g font-size="18">
+      <text x="114" y="122">10:00:00</text>
+      <rect x="445" y="104" width="162" height="57" fill="#155d90" rx="6"/>
+      <text x="526" y="126" fill="white">10:00:20</text>
+      <text x="526" y="149" fill="white" font-weight="bold">Predict now</text>
+      <text x="835" y="122">10:00:35</text>
+      <text x="835" y="148" fill="#405970">Both labels resolve</text>
+    </g>
+    <path d="M38 172H962" stroke="#bdcdda"/>
+    <g text-anchor="start">
+      <text x="44" y="214" font-size="19" font-weight="bold">First request’s label</text>
+      <text x="44" y="243" font-size="19">at prediction time</text>
+      <rect x="297" y="193" width="308" height="76" rx="7" fill="#ffebde"/>
+      <rect x="624" y="193" width="332" height="76" rx="7" fill="#dcedfa"/>
+      <g font-size="18">
+        <text x="318" y="222" fill="#873908">Event-time access</text>
+        <text x="645" y="222" fill="#105580">Resolution-gated access</text>
+      </g>
+      <g font-size="21" font-weight="bold">
+        <text x="318" y="250" fill="#873908">Positive · 15 s early</text>
+        <text x="645" y="250" fill="#105580">Pending</text>
+      </g>
+    </g>
+  </g>
+</svg>
