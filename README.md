@@ -6,6 +6,8 @@
 
 [arXiv preprint](https://arxiv.org/abs/2612.33828) · [Research digest](https://jdding.github.io/onsetcheck/) · [CPU quickstart](https://jdding.github.io/resources/#onsetcheck) · [Citation](#citation)
 
+Research guide: [Which historical search labels were actually available at prediction time?](https://jdding.github.io/research/search-label-leakage/)
+
 [Results](#results) · [Run an example](#audit-a-history) · [Reproduce the paper](#reproduce-the-paper)
 
 **OnsetCheck** detects label leakage in search-onset prediction. We ask whether a user will search after a feed impression. An earlier impression can already appear in the user’s history while its outcome is still unknown. Using that outcome too soon can change which model an offline evaluation favors.
