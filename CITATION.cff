@@ -7,11 +7,14 @@ authors:
     given-names: Jiandong
 repository-code: "https://github.com/jdding/onsetprediction"
 license-url: "https://github.com/jdding/onsetprediction/blob/main/LICENSE"
+url: "https://jdding.github.io/onsetcheck/"
 preferred-citation:
   type: conference-paper
   authors:
     - family-names: Ding
       given-names: Jiandong
   title: "When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions"
-  collection-title: "Proceedings of the 20th ACM International Conference on Web Search and Data Mining"
+  collection-title: "Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining"
   year: 2027
+  url: "https://arxiv.org/abs/2612.33828"
+  notes: "Accepted at WSDM 2027 (short paper). Assigned DOI 10.1145/3862322.3877446 is pending activation."

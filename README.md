@@ -1,12 +1,14 @@
 # When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions
 
-**[Jiandong Ding](https://jdding.github.io/)** · Fudan University
+**[Jiandong Ding](https://jdding.github.io/)** · Fudan University (paper affiliation)
 
 **Accepted at WSDM 2027 · Short Paper**
 
-[Results](#results) · [Run an example](#audit-a-history) · [Reproduce the paper](#reproduce-the-paper) · [Citation](#citation)
+[arXiv preprint](https://arxiv.org/abs/2612.33828) · [Research digest](https://jdding.github.io/onsetcheck/) · [CPU quickstart](https://jdding.github.io/resources/#onsetcheck) · [Citation](#citation)
 
-This repository contains the code and aggregate results for our study of **label leakage in search-onset prediction**. We ask whether a user will search after a feed impression. An earlier impression can already appear in the user’s history while its outcome is still unknown. Using that outcome too soon can change which model an offline evaluation favors.
+[Results](#results) · [Run an example](#audit-a-history) · [Reproduce the paper](#reproduce-the-paper)
+
+**OnsetCheck** detects label leakage in search-onset prediction. We ask whether a user will search after a feed impression. An earlier impression can already appear in the user’s history while its outcome is still unknown. Using that outcome too soon can change which model an offline evaluation favors.
 
 ## How a future search enters the history
 
@@ -71,13 +73,16 @@ The release includes aggregate results for all four tables. For the history-only
 
 If you use this code or the reported results, please cite the paper.
 
+Assigned DOI `10.1145/3862322.3877446` is pending activation. Read the [preprint on arXiv](https://arxiv.org/abs/2612.33828).
+
 ```bibtex
 @inproceedings{ding2027pending,
   author    = {Jiandong Ding},
   title     = {When Historical Labels Are Still Pending: Auditing Search-Onset Prediction at Feed Impressions},
-  booktitle = {Proceedings of the 20th ACM International Conference on Web Search and Data Mining},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining},
   year      = {2027},
-  note      = {Short paper, accepted}
+  note      = {Short paper, accepted},
+  url       = {https://arxiv.org/abs/2612.33828}
 }
 ```
 
